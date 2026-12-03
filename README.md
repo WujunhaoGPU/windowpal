@@ -6,6 +6,12 @@ A desktop companion living in your iPhone screen, with VPet animations and synch
 
 这是一个独立的实验项目，由 iPhone 原生应用、Mac 动作调度服务和 OM6 蓝牙执行器组成。不是 VPet、DJI 或其他项目的官方产品。
 
+## 实机演示
+
+[![WindowPal 实机演示：iPhone 桌宠与 DJI OM 6 联动](docs/media/windowpal-demo.jpg)](https://github.com/WujunhaoGPU/windowpal/blob/main/docs/media/windowpal-demo.mp4)
+
+[▶ 点击观看完整演示（17 秒）](https://github.com/WujunhaoGPU/windowpal/blob/main/docs/media/windowpal-demo.mp4)
+
 ## 已实现
 
 - VPet 原版角色的待机、散步、摸头、思考、睡觉、开心、攀边和跳绳。
