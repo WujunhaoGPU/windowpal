@@ -1,0 +1,33 @@
+#!/bin/bash
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+root=$(cd "$here/../.." && pwd)
+src="$root/upstream/dji-gimbal-mac-control"
+build="$root/.build/om6"
+pin=0520bc40523e476585a633fb313ee1a35ed36a77
+if [[ ! -d "$src/.git" || "$(git -C "$src" rev-parse HEAD)" != "$pin" ]]; then
+    echo "GimbalController must be checked out at $pin under upstream/dji-gimbal-mac-control" >&2
+    exit 1
+fi
+if ! git -C "$src" diff --quiet "$pin" -- Sources/Protocol Sources/Gimbal/GimbalCommand.swift Sources/Gimbal/GimbalTypes.swift; then
+    echo 'Restore the pinned protocol files in the reference checkout before building.' >&2
+    exit 1
+fi
+mkdir -p "$build"
+inputs=("$here/ProbeCommand.swift" "$here/ProbeSequence.swift" "$here/ProbeRollStream.swift" "$here/Probe.swift" "$src"/Sources/Protocol/{CRC8,CRC16,DUMLConstants,DUMLPacket,DUMLPacketBuilder,DUMLPacketParser}.swift "$src"/Sources/Gimbal/{GimbalCommand,GimbalTypes}.swift)
+exe="$build/om6-probe"
+for input in "${inputs[@]}" "$here/Info.plist" "$0"; do
+    if [[ ! -x "$exe" || "$input" -nt "$exe" ]]; then
+        tmp=$(mktemp -d "$build/compile.XXXXXX")
+        trap 'rm -rf "$tmp"' EXIT
+        xcrun swiftc -swift-version 5 -parse-as-library -module-cache-path "$build/module-cache" "${inputs[@]}" -o "$tmp/om6-probe" \
+            -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker "$here/Info.plist"
+        codesign --force --sign - --identifier local.om6desk.probe "$tmp/om6-probe" >/dev/null
+        mv -f "$tmp/om6-probe" "$exe"
+        rmdir "$tmp"
+        trap - EXIT
+        break
+    fi
+done
+export OM6_LOG_DIRECTORY="$root/.runtime/om6"
+exec "$exe" "$@"

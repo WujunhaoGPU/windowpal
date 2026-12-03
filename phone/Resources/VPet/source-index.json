@@ -1,0 +1,989 @@
+{
+  "sourceCommit": "fe7276d66122e8da986fa799244bf1989edab41a",
+  "actionCount": 11,
+  "clipCount": 27,
+  "uniquePNGCount": 140,
+  "pngBytes": 20843068,
+  "files": [
+    {
+      "texture": "textures/idle/single/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Nomal/1/_000_250.png",
+      "sourceBlob": "6340578d69daadc1a7f0ce819f52f1b86e4a07b9",
+      "sha256": "e05ce6f085ed5cf09bf8a08071264a89bd9deebe0afa9ffa8bc7727f96b84fb9",
+      "bytes": 165149
+    },
+    {
+      "texture": "textures/idle/single/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Nomal/1/_001_125.png",
+      "sourceBlob": "3a0fdcb1e6a7924154eeb7e6223d89fbff50a9be",
+      "sha256": "5a28990a4880513d88dfe6757c63b695f3056978bd2a34845547a7826a50b2ea",
+      "bytes": 179267
+    },
+    {
+      "texture": "textures/idle/single/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Nomal/1/_002_125.png",
+      "sourceBlob": "1eec9fec90521c30ee6f98d56559fc37d67546bc",
+      "sha256": "02ebba4270211fdb4b8a5a65ec6022a56d6297854869656926dc00120a30349b",
+      "bytes": 176359
+    },
+    {
+      "texture": "textures/idle/single/0003.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Nomal/1/_003_375.png",
+      "sourceBlob": "520415f8b5f73d44c0b6bc0e9d145df07a0598e2",
+      "sha256": "7415ee79b635deb83cdc62444eb2fdc82fda253405fb5223e508650adf89d0d3",
+      "bytes": 180108
+    },
+    {
+      "texture": "textures/idle/single/0004.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Nomal/1/_004_125.png",
+      "sourceBlob": "7f894674e9ff073bcf8c5a1e8577b76f58321b2e",
+      "sha256": "22328629082da59559e70813450ea35e3e2eaf307106a21131bd88bab29c796e",
+      "bytes": 190131
+    },
+    {
+      "texture": "textures/idle/single/0005.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Nomal/1/_005_250.png",
+      "sourceBlob": "f7221acc241dd8b1ff810efca6c31b1160763d0b",
+      "sha256": "e9737e64dc3f2aca63853291e9a070e47e375a260b12318e38109c30089d9c30",
+      "bytes": 186271
+    },
+    {
+      "texture": "textures/idle/single/0006.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Nomal/1/_006_125.png",
+      "sourceBlob": "3a0fdcb1e6a7924154eeb7e6223d89fbff50a9be",
+      "sha256": "5a28990a4880513d88dfe6757c63b695f3056978bd2a34845547a7826a50b2ea",
+      "bytes": 179267
+    },
+    {
+      "texture": "textures/idle/single/0007.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Nomal/1/_007_125.png",
+      "sourceBlob": "6340578d69daadc1a7f0ce819f52f1b86e4a07b9",
+      "sha256": "e05ce6f085ed5cf09bf8a08071264a89bd9deebe0afa9ffa8bc7727f96b84fb9",
+      "bytes": 165149
+    },
+    {
+      "texture": "textures/walk-left/start/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/A_Nomal/走路向左_000_125.png",
+      "sourceBlob": "4db4d096ee9d296d5849286f0441d7933a41fd48",
+      "sha256": "052695eae2a28cd9c397e9cd2a237ed6f041629602342ee6f33d089c6839089d",
+      "bytes": 146576
+    },
+    {
+      "texture": "textures/walk-left/start/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/A_Nomal/走路向左_001_125.png",
+      "sourceBlob": "c3c45859500f5c25d1ab2f3547306982fb257456",
+      "sha256": "3af6d2412a1e6c4fcf3d783eb9a51d1a23a75909cb8d640e993f8be7f0797bf7",
+      "bytes": 148992
+    },
+    {
+      "texture": "textures/walk-left/start/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/A_Nomal/走路向左_002_125.png",
+      "sourceBlob": "54b85190e784fef559abe274ae43899580a1b876",
+      "sha256": "d9fc5372580dd82805bdcb60decf4cca68877a17c07b7bf6f1ec420604eec16d",
+      "bytes": 158502
+    },
+    {
+      "texture": "textures/walk-left/loop/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/B_Nomal/走路向左_000_125.png",
+      "sourceBlob": "d5edc64dd695d7a12733df964bf462f1bdd55f48",
+      "sha256": "5a8dbe5c67933f637163f855ead39fae07879a31daa2b684d94775d68b702daa",
+      "bytes": 116846
+    },
+    {
+      "texture": "textures/walk-left/loop/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/B_Nomal/走路向左_001_125.png",
+      "sourceBlob": "5fc2f61d5f66160c2172428fec779a2eff4e4861",
+      "sha256": "1f1220fff6f5d6272e79f5f2a57ee3578f27434cd31ad80255251c20661d0dc7",
+      "bytes": 120901
+    },
+    {
+      "texture": "textures/walk-left/loop/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/B_Nomal/走路向左_002_125.png",
+      "sourceBlob": "17f2d3f3a0f6a8e7dce44f72ae384bb3dcf93520",
+      "sha256": "aadc8e0512b47fd677ebf6ccb6a9558f1d7827311cbe640abbf5ced3a25bbe25",
+      "bytes": 121211
+    },
+    {
+      "texture": "textures/walk-left/loop/0003.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/B_Nomal/走路向左_003_125.png",
+      "sourceBlob": "d8b5aa9ea497e2cb2c1fe886955b776cdda03b70",
+      "sha256": "3d82c303328b7cdd698fce8196a208a0a34c3dbd321c5571e043d06da0d2caa6",
+      "bytes": 110885
+    },
+    {
+      "texture": "textures/walk-left/loop/0004.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/B_Nomal/走路向左_004_125.png",
+      "sourceBlob": "759114e446e662e3dbc544ad63d16251e676b4d5",
+      "sha256": "69559f785cfa185afc308fe16bbd8eff9e267cae5619a8381054587b3b068c77",
+      "bytes": 122621
+    },
+    {
+      "texture": "textures/walk-left/loop/0005.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/B_Nomal/走路向左_005_125.png",
+      "sourceBlob": "46df623d0535e6b18c29f6f7970d970d64c76b1f",
+      "sha256": "094bd64486a96b1c4e7539e2bf23a4e4b53e5d417d01d8032fe95ce503e8b3cb",
+      "bytes": 124031
+    },
+    {
+      "texture": "textures/walk-left/end/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/C_Nomal/走路向左_000_125.png",
+      "sourceBlob": "c4d7f43dc3b20623ba10879a49f386f0d7082f64",
+      "sha256": "b843eb433fb414703b8c1ee60175e2ae42057ca0b2c45ffb5a93d980798d4ecc",
+      "bytes": 125790
+    },
+    {
+      "texture": "textures/walk-left/end/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/C_Nomal/走路向左_001_125.png",
+      "sourceBlob": "fdf6febba44b41bb456d2dbc72c6716838170677",
+      "sha256": "0ca34de499052e1fd2a733b8ff1fe08ab02af466e097f94a3f8cd554230e2a3c",
+      "bytes": 98288
+    },
+    {
+      "texture": "textures/walk-left/end/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/C_Nomal/走路向左_002_125.png",
+      "sourceBlob": "cd8c57bee577e5fb10dfbf60e22fc1ca19d305aa",
+      "sha256": "c2cb1ba43daa984215e1d40f5659200d5c21b42400207db1bcbba1b5ecadc86e",
+      "bytes": 155090
+    },
+    {
+      "texture": "textures/walk-left/end/0003.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/C_Nomal/走路向左_003_125.png",
+      "sourceBlob": "e5cee01227ced3821fa86397629c5695a13cdd52",
+      "sha256": "4dacf4014b9bda9607a0894797ee5db0a3326fc78cd2bfb60781fb07bfed0158",
+      "bytes": 155967
+    },
+    {
+      "texture": "textures/walk-left/end/0004.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/C_Nomal/走路向左_004_125.png",
+      "sourceBlob": "4db4d096ee9d296d5849286f0441d7933a41fd48",
+      "sha256": "052695eae2a28cd9c397e9cd2a237ed6f041629602342ee6f33d089c6839089d",
+      "bytes": 146576
+    },
+    {
+      "texture": "textures/walk-left/end/0005.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/C_Nomal/走路向左_005_125.png",
+      "sourceBlob": "1a668c3b6bbe59f53e1bccd78452f3932b04bfdf",
+      "sha256": "5835428057a18b1b76ad81f7413de772567126004d5e6ac2d9a8475a8d5fed2a",
+      "bytes": 140171
+    },
+    {
+      "texture": "textures/walk-right/start/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/A_Nomal/走路向右_000_125.png",
+      "sourceBlob": "a8fe93271f29eeb17bc3b620915a08813856b727",
+      "sha256": "260bda50a3385fa0927720feb24770c42aa879da4d329c39db2aec85f3b82c9d",
+      "bytes": 145403
+    },
+    {
+      "texture": "textures/walk-right/start/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/A_Nomal/走路向右_001_125.png",
+      "sourceBlob": "d94e7499e0fc49bca0499110416bc8efaf670fbf",
+      "sha256": "e53479979ce9fe546d0437078f5bf972d075e48b7fe6bdf1892da38cddfc4b59",
+      "bytes": 146290
+    },
+    {
+      "texture": "textures/walk-right/start/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/A_Nomal/走路向右_002_125.png",
+      "sourceBlob": "26f320f53028d44d76c11860eafba002e896721f",
+      "sha256": "d5f6a42ba08d0bdcf621b7840c38418ac57be2110dbce3fb27b9a89aa7735f9b",
+      "bytes": 157142
+    },
+    {
+      "texture": "textures/walk-right/loop/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/B_Nomal/走路向右_000_125.png",
+      "sourceBlob": "bf9a3bfe3e9c9866df09500a2d0bed97da5ae3bc",
+      "sha256": "b8e7038a0bcc5deff09aa136bcbe0373e8802db47972136f9c169d43715894f0",
+      "bytes": 112722
+    },
+    {
+      "texture": "textures/walk-right/loop/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/B_Nomal/走路向右_001_125.png",
+      "sourceBlob": "a391dd47df9fb9d86d156b6d6a6b1b430f7e7ab7",
+      "sha256": "b43bbfbd3a5b8ada28097c2f61bfc7e122443f3a519678df21c056bee57996a0",
+      "bytes": 117908
+    },
+    {
+      "texture": "textures/walk-right/loop/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/B_Nomal/走路向右_002_125.png",
+      "sourceBlob": "9783bc8502295b7936c27ce8c6a8c40b6c5efed9",
+      "sha256": "cd108294ae1f6a2a597462379a9b56785c2d7487a9118c2ce2454925cbc5f241",
+      "bytes": 118149
+    },
+    {
+      "texture": "textures/walk-right/loop/0003.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/B_Nomal/走路向右_003_125.png",
+      "sourceBlob": "452ac66a22e92bfb4f279ffee7afffe05e8fef8f",
+      "sha256": "d13d781ff7738de00c9c84afdbfbe598977e163f792d13f29889bb2b89c3cf81",
+      "bytes": 105212
+    },
+    {
+      "texture": "textures/walk-right/loop/0004.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/B_Nomal/走路向右_004_125.png",
+      "sourceBlob": "ee4a2b745aee918119d123cfccb061ba1cfb99cb",
+      "sha256": "db51b20a9e19c02417251412a27166914a0a007cd8e37c063728e543ad6a0ffa",
+      "bytes": 123126
+    },
+    {
+      "texture": "textures/walk-right/loop/0005.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/B_Nomal/走路向右_005_125.png",
+      "sourceBlob": "cdcef76c48b61182044fbddcfb5cc6d6ad953d73",
+      "sha256": "5c0bedabfd625226d0f8cc4a3135c9018e10c24aa414c12bfc5b0b6d6c92a42e",
+      "bytes": 122564
+    },
+    {
+      "texture": "textures/walk-right/end/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/C_Nomal/走路向右_000_125.png",
+      "sourceBlob": "1cc4002e3a8995dcf24fe54360783c51572cc98a",
+      "sha256": "18c4e00306d63d2e51535bbc643428f2ad49553d938c553a995fd8ab681e1e21",
+      "bytes": 121782
+    },
+    {
+      "texture": "textures/walk-right/end/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/C_Nomal/走路向右_001_125.png",
+      "sourceBlob": "316f380ff9a4726d4fd270e5a4290f24740a653b",
+      "sha256": "dd920e068a2a2c3b8697f9e9aff6333e7e945c685176654e5600a9f95f269870",
+      "bytes": 92735
+    },
+    {
+      "texture": "textures/walk-right/end/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/C_Nomal/走路向右_002_125.png",
+      "sourceBlob": "08baec59b9d036f1ae1da3607c111af315b92afa",
+      "sha256": "2aa6c88133d77f6a34934e6d386669b886d9e6f34e822cd9efaed68ea5bc337e",
+      "bytes": 152217
+    },
+    {
+      "texture": "textures/walk-right/end/0003.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/C_Nomal/走路向右_003_125.png",
+      "sourceBlob": "0c01d39e1b447da0722e6663f6cac4479d1ec19c",
+      "sha256": "5dd466a310d79b0742b9a4fe9f15fa493f50b0beeffb341e89041981cb7a428c",
+      "bytes": 152746
+    },
+    {
+      "texture": "textures/walk-right/end/0004.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/C_Nomal/走路向右_004_125.png",
+      "sourceBlob": "a8fe93271f29eeb17bc3b620915a08813856b727",
+      "sha256": "260bda50a3385fa0927720feb24770c42aa879da4d329c39db2aec85f3b82c9d",
+      "bytes": 145403
+    },
+    {
+      "texture": "textures/walk-right/end/0005.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/C_Nomal/走路向右_005_125.png",
+      "sourceBlob": "7454b5603958616fc1c4cccbd4650165e7cd6ea9",
+      "sha256": "15e56aa7d99f75a3d8c5fc33d214c3b95cbb359e1447e8e61b54f74808a64974",
+      "bytes": 137839
+    },
+    {
+      "texture": "textures/pat/start/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/A_Nomal/摸头_0_250.png",
+      "sourceBlob": "8978435d84a1d8c3cb9e5dd8f075caa11f9bc81d",
+      "sha256": "833238f4fc50d5237695ade9971ef371e2216c6a210927f9b0aad436f75e5082",
+      "bytes": 169681
+    },
+    {
+      "texture": "textures/pat/start/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/A_Nomal/摸头_1_125.png",
+      "sourceBlob": "297054cf6105fb2214abd39b911da0ef4f70f412",
+      "sha256": "e7bde4871e0b7ce409bdd807bedfad18a150f3256376358cbf58a039ee50e6cb",
+      "bytes": 186577
+    },
+    {
+      "texture": "textures/pat/loop/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/B_Nomal/摸头_000_125.png",
+      "sourceBlob": "b6a82131c316b2c1c016eae9c15ce02f6b1427a6",
+      "sha256": "c8e1c2a4579c9f3751de6ed45816f88e155afcdf4e0dfb0c9bd89de8c13b83cb",
+      "bytes": 158380
+    },
+    {
+      "texture": "textures/pat/loop/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/B_Nomal/摸头_001_125.png",
+      "sourceBlob": "ad66951601ae844d60570d23ab7e98a4bd5f8531",
+      "sha256": "0db61f48264de432075073c9aef90d586749c6eef75c8681c29cdf6163c0e681",
+      "bytes": 157776
+    },
+    {
+      "texture": "textures/pat/loop/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/B_Nomal/摸头_002_125.png",
+      "sourceBlob": "fd26a7407704f0d7d2fa1a9afa5f9764a73abe63",
+      "sha256": "9b2b760e7921afe88a43c3741dd16a0a865858b3683262a0b145f4ff61e37448",
+      "bytes": 150595
+    },
+    {
+      "texture": "textures/pat/loop/0003.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/B_Nomal/摸头_003_125.png",
+      "sourceBlob": "b6a82131c316b2c1c016eae9c15ce02f6b1427a6",
+      "sha256": "c8e1c2a4579c9f3751de6ed45816f88e155afcdf4e0dfb0c9bd89de8c13b83cb",
+      "bytes": 158380
+    },
+    {
+      "texture": "textures/pat/loop/0004.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/B_Nomal/摸头_004_125.png",
+      "sourceBlob": "19155f080f7def65f0aecb385b8714bda82307f3",
+      "sha256": "cd4e6a679fa9958e98476d26f035d4104032cb52fde36bc182206db757191837",
+      "bytes": 157719
+    },
+    {
+      "texture": "textures/pat/loop/0005.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/B_Nomal/摸头_005_250.png",
+      "sourceBlob": "fd26a7407704f0d7d2fa1a9afa5f9764a73abe63",
+      "sha256": "9b2b760e7921afe88a43c3741dd16a0a865858b3683262a0b145f4ff61e37448",
+      "bytes": 150595
+    },
+    {
+      "texture": "textures/pat/loop/0006.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/B_Nomal/摸头_006_125.png",
+      "sourceBlob": "b6a82131c316b2c1c016eae9c15ce02f6b1427a6",
+      "sha256": "c8e1c2a4579c9f3751de6ed45816f88e155afcdf4e0dfb0c9bd89de8c13b83cb",
+      "bytes": 158380
+    },
+    {
+      "texture": "textures/pat/loop/0007.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/B_Nomal/摸头_007_125.png",
+      "sourceBlob": "947c782368cacea2722672b808548a9c93e94229",
+      "sha256": "d1a6dac54f4b23a75ecdac3e4c5b88697e811b8b21167c1ba8fc0d8d868f3391",
+      "bytes": 156688
+    },
+    {
+      "texture": "textures/pat/loop/0008.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/B_Nomal/摸头_008_125.png",
+      "sourceBlob": "fd26a7407704f0d7d2fa1a9afa5f9764a73abe63",
+      "sha256": "9b2b760e7921afe88a43c3741dd16a0a865858b3683262a0b145f4ff61e37448",
+      "bytes": 150595
+    },
+    {
+      "texture": "textures/pat/loop/0009.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/B_Nomal/摸头_009_125.png",
+      "sourceBlob": "9271675a26eb3ee427375d728a38c14615471511",
+      "sha256": "6b556144efdda1c53483fee60b9c91ab34767ef521ffdff32c4acd0846732ef1",
+      "bytes": 157698
+    },
+    {
+      "texture": "textures/pat/loop/0010.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/B_Nomal/摸头_010_125.png",
+      "sourceBlob": "b6a82131c316b2c1c016eae9c15ce02f6b1427a6",
+      "sha256": "c8e1c2a4579c9f3751de6ed45816f88e155afcdf4e0dfb0c9bd89de8c13b83cb",
+      "bytes": 158380
+    },
+    {
+      "texture": "textures/pat/end/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/C_Nomal/摸头_0_125.png",
+      "sourceBlob": "5deef45d42618492069ead2e3efe9b21cc471b64",
+      "sha256": "35627647624647ceb2117de55305f1af4755baea8daf6f2f80a907c346b5b591",
+      "bytes": 153138
+    },
+    {
+      "texture": "textures/pat/end/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/C_Nomal/摸头_1_250.png",
+      "sourceBlob": "8be259b7732a45eb5ccc3cbbf46fe93a5d7c1e37",
+      "sha256": "3dec3de337295e670e55e32901894bb11a95c0a53e0ea1a3c3d5ca4b57c6c9d9",
+      "bytes": 158711
+    },
+    {
+      "texture": "textures/think/start/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Think/Nomal/A/_000_125.png",
+      "sourceBlob": "ac7594409bd1c0e497bd3bca74ef259aaba98274",
+      "sha256": "8334ee622fd7fe30e7beceab6c88988154e754b71c3cd4ee6e4dcf505585c144",
+      "bytes": 151106
+    },
+    {
+      "texture": "textures/think/start/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Think/Nomal/A/_001_125.png",
+      "sourceBlob": "c0ada7d06f57278e6628fb42cb5a17d7d04a5197",
+      "sha256": "48cddbca00dc576065df2e9e3a576fc6e911a2af8c294cf2646646c09004b2cd",
+      "bytes": 144292
+    },
+    {
+      "texture": "textures/think/loop/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Think/Nomal/B/_000_125.png",
+      "sourceBlob": "8519384e842aabe9e5e9e629ebe0861e7694278a",
+      "sha256": "b7c2a86476b07d2fe1fba87c77e165b2599dd54cd9e1a768347cce598bf11c4a",
+      "bytes": 146290
+    },
+    {
+      "texture": "textures/think/loop/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Think/Nomal/B/_001_125.png",
+      "sourceBlob": "e8d82d6b6387b784ce68608398ba149ab1bb5285",
+      "sha256": "91933035dc7c4731a0613641feead1e5803d6f612fa1dbb2afffb6b7a7343fe3",
+      "bytes": 141170
+    },
+    {
+      "texture": "textures/think/loop/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Think/Nomal/B/_002_125.png",
+      "sourceBlob": "4564f98c9289df751e8447db0437773388239a0e",
+      "sha256": "b9e91e8fc6a3c5f83d6554bbdfa1fe13d39589ca3bf15c489f5e86d549d9331a",
+      "bytes": 147219
+    },
+    {
+      "texture": "textures/think/loop/0003.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Think/Nomal/B/_003_125.png",
+      "sourceBlob": "d2e3a036f019f5aedad942a50c6eee77bedb55d8",
+      "sha256": "cd816c9480cd130f64ca04f4df9b029fc11d4820fbe16318de74f849bdce6dfb",
+      "bytes": 147489
+    },
+    {
+      "texture": "textures/think/loop/0004.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Think/Nomal/B/_004_125.png",
+      "sourceBlob": "8519384e842aabe9e5e9e629ebe0861e7694278a",
+      "sha256": "b7c2a86476b07d2fe1fba87c77e165b2599dd54cd9e1a768347cce598bf11c4a",
+      "bytes": 146290
+    },
+    {
+      "texture": "textures/think/loop/0005.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Think/Nomal/B/_005_125.png",
+      "sourceBlob": "d2e3a036f019f5aedad942a50c6eee77bedb55d8",
+      "sha256": "cd816c9480cd130f64ca04f4df9b029fc11d4820fbe16318de74f849bdce6dfb",
+      "bytes": 147489
+    },
+    {
+      "texture": "textures/think/loop/0006.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Think/Nomal/B/_006_125.png",
+      "sourceBlob": "4564f98c9289df751e8447db0437773388239a0e",
+      "sha256": "b9e91e8fc6a3c5f83d6554bbdfa1fe13d39589ca3bf15c489f5e86d549d9331a",
+      "bytes": 147219
+    },
+    {
+      "texture": "textures/think/loop/0007.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Think/Nomal/B/_007_125.png",
+      "sourceBlob": "e8d82d6b6387b784ce68608398ba149ab1bb5285",
+      "sha256": "91933035dc7c4731a0613641feead1e5803d6f612fa1dbb2afffb6b7a7343fe3",
+      "bytes": 141170
+    },
+    {
+      "texture": "textures/think/loop/0008.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Think/Nomal/B/_008_125.png",
+      "sourceBlob": "8519384e842aabe9e5e9e629ebe0861e7694278a",
+      "sha256": "b7c2a86476b07d2fe1fba87c77e165b2599dd54cd9e1a768347cce598bf11c4a",
+      "bytes": 146290
+    },
+    {
+      "texture": "textures/think/end/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Think/Nomal/C/_000_125.png",
+      "sourceBlob": "feffdec7ce480d2a82f681369cf47662f0448c1d",
+      "sha256": "f5c8317e5f319a01f353b3cf429d4f3c8f9e4b400fda2fdb2d074c7621a109b1",
+      "bytes": 144348
+    },
+    {
+      "texture": "textures/think/end/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Think/Nomal/C/_001_125.png",
+      "sourceBlob": "ac7594409bd1c0e497bd3bca74ef259aaba98274",
+      "sha256": "8334ee622fd7fe30e7beceab6c88988154e754b71c3cd4ee6e4dcf505585c144",
+      "bytes": 151106
+    },
+    {
+      "texture": "textures/sleep/start/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/A_Nomal/躺下_000_125.png",
+      "sourceBlob": "897b7e76cfdac00ff459ab7e144f9a82c3c5980f",
+      "sha256": "834f88ffeab887e0fd879c6a378b6574efcfd59371debaf548b871b7beaf2071",
+      "bytes": 105482
+    },
+    {
+      "texture": "textures/sleep/start/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/A_Nomal/躺下_001_125.png",
+      "sourceBlob": "94f25d9c0337eb4a46a53137508de8cc9d5847dc",
+      "sha256": "e083ecd752e0f9565cdcceded80193830af423ae43b36f3aa62513c1945b828f",
+      "bytes": 85346
+    },
+    {
+      "texture": "textures/sleep/start/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/A_Nomal/躺下_002_125.png",
+      "sourceBlob": "9e56cda126b31a97d34f4f60d49c1f45f7d84924",
+      "sha256": "cd83c517467f6d8b161cde3b71ba4075d897c3794ae2c2a45cfa693c6fee88ff",
+      "bytes": 90229
+    },
+    {
+      "texture": "textures/sleep/start/0003.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/A_Nomal/躺下_003_125.png",
+      "sourceBlob": "c6f6b4d9c361435ec0814befa3ed9038cfed1a93",
+      "sha256": "c415bf615ec86ea8b3578545f30706d15bf9a0c8023a9afff23c43eae0e93bfd",
+      "bytes": 64191
+    },
+    {
+      "texture": "textures/sleep/loop/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/B_Nomal/睡觉循环_000_125.png",
+      "sourceBlob": "d1032938875fb8e49a70366552dc1862af98b01d",
+      "sha256": "5077333c11937ab79d71c302bfa88529b097379e2a806bc33129642e638f37cc",
+      "bytes": 46604
+    },
+    {
+      "texture": "textures/sleep/loop/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/B_Nomal/睡觉循环_001_125.png",
+      "sourceBlob": "3890b01d6729d94b8a0a82ad4721f74dfb304a90",
+      "sha256": "a057a9bda1feaeaa226ba26d67e47b1941ac49abdafa762aa0892070b9eb30eb",
+      "bytes": 48605
+    },
+    {
+      "texture": "textures/sleep/loop/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/B_Nomal/睡觉循环_002_125.png",
+      "sourceBlob": "f54d66ca6335061ce03c5200c73de56b1ba541e6",
+      "sha256": "21325da0b812490a983c1b9057644cd925d5c2505f9327c8d6c063772b7b5520",
+      "bytes": 50473
+    },
+    {
+      "texture": "textures/sleep/loop/0003.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/B_Nomal/睡觉循环_003_125.png",
+      "sourceBlob": "daf578a90b7f65b58c5e8beb75f053885ee30f3e",
+      "sha256": "dc54fc88eceb47e9c2dbd24a8bd91b99768691c349cc2a0b0830571ebc0fd3a7",
+      "bytes": 50128
+    },
+    {
+      "texture": "textures/sleep/loop/0004.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/B_Nomal/睡觉循环_004_125.png",
+      "sourceBlob": "3c7129467909bf9d9f3e022375de65101e25e597",
+      "sha256": "7501dafd0f472ac4f5fd0477b154dce544ed8e89027ffe16b86cd34cb8f62c2e",
+      "bytes": 48818
+    },
+    {
+      "texture": "textures/sleep/loop/0005.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/B_Nomal/睡觉循环_005_125.png",
+      "sourceBlob": "b346216ae88a8668ababdf77639a744fcf4b9244",
+      "sha256": "df857778e5d32e92bbe93b4023fbc72d7b49594506d47132d99fe6e0a5805a8f",
+      "bytes": 46657
+    },
+    {
+      "texture": "textures/sleep/end/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/C_Nomal/起床_000_125.png",
+      "sourceBlob": "9188d04ff3504640aebe5f396163369b1887c274",
+      "sha256": "d9b9f5f46fcc7b14108c5033f1aa76bc2d85a77c21db6025633df6d87e6cfff1",
+      "bytes": 101284
+    },
+    {
+      "texture": "textures/sleep/end/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/C_Nomal/起床_001_125.png",
+      "sourceBlob": "5e6d1f1cb01d0df9576f786b5c6f7b5252eba837",
+      "sha256": "a01906b563855872ce6ced5ec9fcc70c3b4c72be847a63485a26defdd8d17def",
+      "bytes": 121876
+    },
+    {
+      "texture": "textures/sleep/end/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/C_Nomal/起床_002_125.png",
+      "sourceBlob": "ce66aa744460981e3756ca56081f2f95b79fcf6d",
+      "sha256": "dafccb918630617dabc1c50e76e2b3f4b4e317b356b686d480b5231cf80be3d9",
+      "bytes": 104514
+    },
+    {
+      "texture": "textures/sleep/end/0003.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/C_Nomal/起床_003_125.png",
+      "sourceBlob": "f6026ca95d2c07179a2a7c62a763e025e9f5e5a0",
+      "sha256": "48b641e7fdd43ba492fcf11aa5fc50cd3b76f65ed0ccc437d23073f316ef9c38",
+      "bytes": 112226
+    },
+    {
+      "texture": "textures/sleep/end/0004.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/C_Nomal/起床_004_125.png",
+      "sourceBlob": "cc1d681d497cc54f9109afe41b7eda00a278ef07",
+      "sha256": "899bc850718769830c4f57aae8d86d0202e916144d88e75c83f360d4654288bb",
+      "bytes": 125068
+    },
+    {
+      "texture": "textures/sleep/end/0005.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/C_Nomal/起床_005_125.png",
+      "sourceBlob": "ba5ade6e68ba103c03609c084cf8704ec7c80689",
+      "sha256": "781d66c5b3c8bbc854e8398f7aac7c97232e7fcda5e8ee7da7a1767ec58e6580",
+      "bytes": 99024
+    },
+    {
+      "texture": "textures/sleep/end/0006.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/C_Nomal/起床_006_125.png",
+      "sourceBlob": "74a0716d31f99c599fef18d5cd5cd6645af6ce3e",
+      "sha256": "08484662c1c6e6bdde888b8512c9265530e32450a07a0b75930330eeff2c8258",
+      "bytes": 140732
+    },
+    {
+      "texture": "textures/happy/single/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Happy/1/循环A_000_125.png",
+      "sourceBlob": "0e239873d3423fa898b9b0f514b020d09ac0d217",
+      "sha256": "c56c01bcdfabfe85fbc3ffe8e43772fd8c350cd5bbafbe18bd649695580631a2",
+      "bytes": 163390
+    },
+    {
+      "texture": "textures/happy/single/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Happy/1/循环A_001_125.png",
+      "sourceBlob": "ebbc1331a90073b66fd15a1e2cc0c39c926b901c",
+      "sha256": "8237f61a02efa0f00541db27359624e0ae70f9ac34b56c7816d8af50edc92638",
+      "bytes": 167729
+    },
+    {
+      "texture": "textures/happy/single/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Happy/1/循环A_002_125.png",
+      "sourceBlob": "7bad1f6fea1a4c9c7ce8656cd0fefe4c9ed7e905",
+      "sha256": "51fa2f71446f7039f6ab267e8b2ddec082aea0f488f435d0e155f29b74d46c69",
+      "bytes": 162603
+    },
+    {
+      "texture": "textures/happy/single/0003.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Happy/1/循环A_003_125.png",
+      "sourceBlob": "50b2b51cb1363d79847853ad81e6012b86b236b5",
+      "sha256": "1a661e5e32bdf93f3b6273fd2c6344c6d596c11371a3cc651ce38573da809ba8",
+      "bytes": 162618
+    },
+    {
+      "texture": "textures/happy/single/0004.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Happy/1/循环A_004_125.png",
+      "sourceBlob": "ebbc1331a90073b66fd15a1e2cc0c39c926b901c",
+      "sha256": "8237f61a02efa0f00541db27359624e0ae70f9ac34b56c7816d8af50edc92638",
+      "bytes": 167729
+    },
+    {
+      "texture": "textures/happy/single/0005.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Happy/1/循环A_005_250.png",
+      "sourceBlob": "0e239873d3423fa898b9b0f514b020d09ac0d217",
+      "sha256": "c56c01bcdfabfe85fbc3ffe8e43772fd8c350cd5bbafbe18bd649695580631a2",
+      "bytes": 163390
+    },
+    {
+      "texture": "textures/happy/single/0006.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Happy/1/循环A_006_125.png",
+      "sourceBlob": "477c0dbabc3391929568025d17a7c7dded9e7e5f",
+      "sha256": "588eae2fcacc39bdf40393f0fb8459fde56e2c2e512d6c82404d6ea03005216a",
+      "bytes": 167822
+    },
+    {
+      "texture": "textures/happy/single/0007.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Happy/1/循环A_007_125.png",
+      "sourceBlob": "b2729b6475ddda7763d904c68574d2ec324e96cb",
+      "sha256": "c0f06961c9279947350c4895c7676d888c26c942402dc68e17351fe39c119711",
+      "bytes": 172018
+    },
+    {
+      "texture": "textures/happy/single/0008.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Happy/1/循环A_008_125.png",
+      "sourceBlob": "84ee46ccb5877c30607d726c0a28702a48b2c9a5",
+      "sha256": "a34761779c74124b33f25166c995f3ba1204f0a4a4d3019603ca5ed698df5ec5",
+      "bytes": 171452
+    },
+    {
+      "texture": "textures/happy/single/0009.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Happy/1/循环A_009_125.png",
+      "sourceBlob": "0170a6439889c35967bcba45c4da72730699f70a",
+      "sha256": "33dd0463ac29c80dc99012fa16bb415c2b8b5f6f68a7d508de617d7b1b0eedf8",
+      "bytes": 172044
+    },
+    {
+      "texture": "textures/happy/single/0010.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Happy/1/循环A_010_125.png",
+      "sourceBlob": "3bafc026487d4aaa4ede1c325be6efa0dfe60db3",
+      "sha256": "bbd2ac4deb0ce8eadc0b8c4b727992773c65f14aa3ed38ec7a9e7f3b8a277a49",
+      "bytes": 171796
+    },
+    {
+      "texture": "textures/happy/single/0011.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Happy/1/循环A_011_125.png",
+      "sourceBlob": "477c0dbabc3391929568025d17a7c7dded9e7e5f",
+      "sha256": "588eae2fcacc39bdf40393f0fb8459fde56e2c2e512d6c82404d6ea03005216a",
+      "bytes": 167822
+    },
+    {
+      "texture": "textures/happy/single/0012.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Happy/1/循环A_012_250.png",
+      "sourceBlob": "0e239873d3423fa898b9b0f514b020d09ac0d217",
+      "sha256": "c56c01bcdfabfe85fbc3ffe8e43772fd8c350cd5bbafbe18bd649695580631a2",
+      "bytes": 163390
+    },
+    {
+      "texture": "textures/climb-left/start/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.left/A_Nomal/向左爬上_000_125.png",
+      "sourceBlob": "b3c8a0dc07291b96cf8bdbc042aee7bf878503f3",
+      "sha256": "2fdf53dd99100acd7e24a8d24aa235d55c2f01352c37443ce4de6173c75809c2",
+      "bytes": 201868
+    },
+    {
+      "texture": "textures/climb-left/start/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.left/A_Nomal/向左爬上_001_125.png",
+      "sourceBlob": "8f347fcf870593c79dbae3f3e93a13aca0ea59fd",
+      "sha256": "3b21f0a3e30cb6064e58a5bf6377922c5bbfa36870457421ebb824f8131132f9",
+      "bytes": 184803
+    },
+    {
+      "texture": "textures/climb-left/start/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.left/A_Nomal/向左爬上_002_125.png",
+      "sourceBlob": "5a8d1f60fc8da2c73c964683eb412096abdc66be",
+      "sha256": "bf7b41b3cc9919e840e8a926d6e2834b8665f546a2f3916f7d8a1b5f6f9466a1",
+      "bytes": 192006
+    },
+    {
+      "texture": "textures/climb-left/loop/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.left/B_Nomal/从左边爬_000_250.png",
+      "sourceBlob": "ed2829762122078dbb1031f2ddf4b7aa1597fe27",
+      "sha256": "f6923557bccb9b752fb568f2c5b118cf3415bf8e4a51499625cd1960b8283a78",
+      "bytes": 153444
+    },
+    {
+      "texture": "textures/climb-left/loop/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.left/B_Nomal/从左边爬_001_250.png",
+      "sourceBlob": "52f8e785dd4f460c3365e5fa8491838ec76179f7",
+      "sha256": "02cb472ac2c2ffc9ca2de329c03e18b1d078f29376f9f029b6381f9abe27e4fb",
+      "bytes": 157229
+    },
+    {
+      "texture": "textures/climb-left/loop/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.left/B_Nomal/从左边爬_002_250.png",
+      "sourceBlob": "2fb08da63cce504f2fb2f50f1eb0a435c2322c3b",
+      "sha256": "86bd81d42ef1f4fadfac03dd95a64611a1ef31f96b75a456214e695c6ea29733",
+      "bytes": 156119
+    },
+    {
+      "texture": "textures/climb-left/loop/0003.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.left/B_Nomal/从左边爬_003_250.png",
+      "sourceBlob": "52f8e785dd4f460c3365e5fa8491838ec76179f7",
+      "sha256": "02cb472ac2c2ffc9ca2de329c03e18b1d078f29376f9f029b6381f9abe27e4fb",
+      "bytes": 157229
+    },
+    {
+      "texture": "textures/climb-left/end/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.left/C_Nomal/_000_125.png",
+      "sourceBlob": "05a3f888220c1178dc2d6793a560db264c7fad8a",
+      "sha256": "a0e8d8ec451dda8b522fca77989a07e1770c913e2b7462902da08428d29528db",
+      "bytes": 191576
+    },
+    {
+      "texture": "textures/climb-left/end/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.left/C_Nomal/_001_125.png",
+      "sourceBlob": "d971e12908c0841678ed0ad75c57a3f7a58692f9",
+      "sha256": "cb1bc26a98bb87c0a1fcbb5a6b95c8d60b250b76562df539fdd9f97c029eb22d",
+      "bytes": 184733
+    },
+    {
+      "texture": "textures/climb-left/end/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.left/C_Nomal/_002_125.png",
+      "sourceBlob": "bfd6049144dbbc1cff0f0552e575b8e650fe25fb",
+      "sha256": "8298e953f164c4d1e76cbf48a610302b7ecba4b22c146ac0c4c71f0582cc8f88",
+      "bytes": 199954
+    },
+    {
+      "texture": "textures/climb-right/start/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.right/A_Nomal/从右爬上_000_125.png",
+      "sourceBlob": "d3b892aa85d338e4124515773a2850bb97a2b3fb",
+      "sha256": "730b2033cab515b2f536ff367d22f92e0312b0fc0a77d0c67f113e08b5daa429",
+      "bytes": 192108
+    },
+    {
+      "texture": "textures/climb-right/start/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.right/A_Nomal/从右爬上_001_125.png",
+      "sourceBlob": "a7c52f1e134734bfbb6f5e4b303c63f57753eb47",
+      "sha256": "25d440b248afe992de958d5dd668fb7136331da04c1dc58ed200e613749b5011",
+      "bytes": 173553
+    },
+    {
+      "texture": "textures/climb-right/start/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.right/A_Nomal/从右爬上_002_125.png",
+      "sourceBlob": "03312aaa8b4db498c34fea8cdd5c3a057842e0f5",
+      "sha256": "6ab958763fa9f924b31a498d19394cfa2dcfa83d3c1b2c1218ff975aa9145363",
+      "bytes": 189871
+    },
+    {
+      "texture": "textures/climb-right/loop/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.right/B_Nomal/从右边爬_000_250.png",
+      "sourceBlob": "ad257bdcb4d1346f22984570a7478183e1d91ceb",
+      "sha256": "82bbd180eb49f56d83af3720c5e2147e58994b5416e1890b3ef7dbc348e81f58",
+      "bytes": 138078
+    },
+    {
+      "texture": "textures/climb-right/loop/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.right/B_Nomal/从右边爬_001_250.png",
+      "sourceBlob": "4ad1696278848c675a7dd00f9539548b6162f4d2",
+      "sha256": "fa4d53a4c02bae7beef27a386ec74a6e92d8271942611b08a757dd4e452ec054",
+      "bytes": 144761
+    },
+    {
+      "texture": "textures/climb-right/loop/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.right/B_Nomal/从右边爬_002_250.png",
+      "sourceBlob": "cab6cf28ca33472168e0c76813b79c303be22b68",
+      "sha256": "b4054a6b1d9830b980c70885b8c7a6f12b102bb41060dbd7ecc1a8518fad4bd0",
+      "bytes": 144900
+    },
+    {
+      "texture": "textures/climb-right/loop/0003.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.right/B_Nomal/从右边爬_003_250.png",
+      "sourceBlob": "4ad1696278848c675a7dd00f9539548b6162f4d2",
+      "sha256": "fa4d53a4c02bae7beef27a386ec74a6e92d8271942611b08a757dd4e452ec054",
+      "bytes": 144761
+    },
+    {
+      "texture": "textures/climb-right/end/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.right/C_Nomal/_000_125.png",
+      "sourceBlob": "6cec4d19340f3a1c0e2508281889658f5c11cfd1",
+      "sha256": "58261b1679bbcbde90b97839d08e4aa620bde282795d50e70484359b8a79b2c7",
+      "bytes": 188288
+    },
+    {
+      "texture": "textures/climb-right/end/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.right/C_Nomal/_001_125.png",
+      "sourceBlob": "6f51f3d7802d7f9d23b60e2f07d593762143b3b2",
+      "sha256": "ec55094e46583d50468f8f3c16ce6b3cb7e774add783cbed2df89fd0f71e2eb8",
+      "bytes": 171477
+    },
+    {
+      "texture": "textures/climb-right/end/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.right/C_Nomal/_002_125.png",
+      "sourceBlob": "18da1ecdb16fcff41931992329251a2de29cff21",
+      "sha256": "4939eb64a4f5db21bcbe421b2656e694b24529d4c93e628222ab6a3f9124c140",
+      "bytes": 192011
+    },
+    {
+      "texture": "textures/rope-skipping/start/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/A/B_000_125.png",
+      "sourceBlob": "4392562778e85a016fb261535045b50471540359",
+      "sha256": "9a8e2ebb7f733d3fa462739819cc4e1b70a7b46c3827e146db638565304ecbbc",
+      "bytes": 160209
+    },
+    {
+      "texture": "textures/rope-skipping/start/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/A/B_001_125.png",
+      "sourceBlob": "93540d1acc640d0216eb7d8fb443f2271622c2e4",
+      "sha256": "1bb7ef4e920f1cfa1f5b79285ff413b2118daaaa4363c34f555d589d73a21614",
+      "bytes": 157931
+    },
+    {
+      "texture": "textures/rope-skipping/start/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/A/B_002_125.png",
+      "sourceBlob": "cd336005514fce83af94431674f69252ab54b928",
+      "sha256": "797a164cf914f974c743da695e4f5691a64be9b6695f23167833ab70c0c0fd44",
+      "bytes": 162530
+    },
+    {
+      "texture": "textures/rope-skipping/start/0003.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/A/B_003_125.png",
+      "sourceBlob": "406a4de30b3dd00c603513f086a2588c6ed79d73",
+      "sha256": "9620afb640111afb55d8e7457101ebe7eeaae578208ede3a7d6e011a070b590e",
+      "bytes": 145480
+    },
+    {
+      "texture": "textures/rope-skipping/start/0004.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/A/B_004_125.png",
+      "sourceBlob": "41d4ac7caa30aaa872610cffcf26860d56c7f10b",
+      "sha256": "b6fafb050b68b0a4cd32882a53f195ecf12033d8d54fb09b521174ec862a93c5",
+      "bytes": 152572
+    },
+    {
+      "texture": "textures/rope-skipping/start/0005.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/A/B_005_125.png",
+      "sourceBlob": "f37b5eb3f9a1b8d3956148c4c9af2e036db3692b",
+      "sha256": "d995dd48a1185e6f0c7d8e50e0d2391cf641a5c424a26280d1ada7f219e78978",
+      "bytes": 146663
+    },
+    {
+      "texture": "textures/rope-skipping/loop/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/B/1/B_000_125.png",
+      "sourceBlob": "6aadb36f616532d5559879f1bfc5acd99db69e77",
+      "sha256": "cd23949f5f436164aa4306e1392914492c3d17eaaa9097c37c239d6d83611d34",
+      "bytes": 173742
+    },
+    {
+      "texture": "textures/rope-skipping/loop/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/B/1/B_001_125.png",
+      "sourceBlob": "4530eb6001cc6a828b3bef1cc3ea5a76833ea397",
+      "sha256": "dd75422a8173f24b6874e5c6511388f1b33b487f7f6f9225e65d9b17759d870d",
+      "bytes": 191597
+    },
+    {
+      "texture": "textures/rope-skipping/loop/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/B/1/B_002_125.png",
+      "sourceBlob": "b96867056100d2a1d9b24bdebf56a0fbffa97f78",
+      "sha256": "6229a6b86c461802853c70029d09234b432c71ed0eb511685e2bcce9895d2ed4",
+      "bytes": 185740
+    },
+    {
+      "texture": "textures/rope-skipping/loop/0003.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/B/1/B_003_125.png",
+      "sourceBlob": "3507125d33c0065a8531d7739bb716d2e4138b48",
+      "sha256": "126df748e7596ec035c050a454846ab96b230df632976203681d4ed3ab9ac148",
+      "bytes": 190879
+    },
+    {
+      "texture": "textures/rope-skipping/loop/0004.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/B/1/B_004_125.png",
+      "sourceBlob": "1254e492df8cfdd18364c4c7b7ca7db8641f7bd5",
+      "sha256": "29a36d323d62d4e8347a9319483e258878c76a9eb1847427f37a2538c571dd75",
+      "bytes": 177308
+    },
+    {
+      "texture": "textures/rope-skipping/loop/0005.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/B/1/B_005_125.png",
+      "sourceBlob": "150e4a81f69663a1674dda4a11c661dbfc319167",
+      "sha256": "ddc047dbffdab2f895ce5ce1061bc90cd32e488dd5cac001cc4290f2d9e0ca65",
+      "bytes": 182655
+    },
+    {
+      "texture": "textures/rope-skipping/loop/0006.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/B/1/B_006_125.png",
+      "sourceBlob": "bf9fe7753abb7b1cda32b59585aa0037789a0ffc",
+      "sha256": "947f7a024612d477ad910462bf14dfda63994f5a556136e175bc839aa39565bf",
+      "bytes": 192311
+    },
+    {
+      "texture": "textures/rope-skipping/loop/0007.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/B/1/B_007_125.png",
+      "sourceBlob": "b96867056100d2a1d9b24bdebf56a0fbffa97f78",
+      "sha256": "6229a6b86c461802853c70029d09234b432c71ed0eb511685e2bcce9895d2ed4",
+      "bytes": 185740
+    },
+    {
+      "texture": "textures/rope-skipping/loop/0008.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/B/1/B_008_125.png",
+      "sourceBlob": "3507125d33c0065a8531d7739bb716d2e4138b48",
+      "sha256": "126df748e7596ec035c050a454846ab96b230df632976203681d4ed3ab9ac148",
+      "bytes": 190879
+    },
+    {
+      "texture": "textures/rope-skipping/loop/0009.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/B/1/B_009_125.png",
+      "sourceBlob": "6aadb36f616532d5559879f1bfc5acd99db69e77",
+      "sha256": "cd23949f5f436164aa4306e1392914492c3d17eaaa9097c37c239d6d83611d34",
+      "bytes": 173742
+    },
+    {
+      "texture": "textures/rope-skipping/loop/0010.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/B/1/B_010_125.png",
+      "sourceBlob": "93aee76da0dad44fb1276dabdc836870cd978301",
+      "sha256": "7f5f1a4269d37c5f9eb2b886d7f4ec6d526af62244a52aa51b997303a3e0a02f",
+      "bytes": 176816
+    },
+    {
+      "texture": "textures/rope-skipping/loop/0011.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/B/1/B_011_125.png",
+      "sourceBlob": "68a082c0a3b4916b60fd68c47e59d4d21c386e62",
+      "sha256": "013cab8ee0e3aa179f3a108602c25e873a50b9b70832f95ba663325cd56a2ae9",
+      "bytes": 182032
+    },
+    {
+      "texture": "textures/rope-skipping/end/0000.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/C/B_000_125.png",
+      "sourceBlob": "d3642118fc484238b29b2b97cbfdab3f33512856",
+      "sha256": "617b2417b5b79e98281a81fd6b3b698f5463bca555f362b7db89f15f48c5c1b1",
+      "bytes": 184200
+    },
+    {
+      "texture": "textures/rope-skipping/end/0001.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/C/B_001_125.png",
+      "sourceBlob": "3b64081ca74899f86ebb567939eef7d66c1d0cb6",
+      "sha256": "7b692c47d09bd862b29bd4c4ef9651b99b441128f09794e782d8f8d97eda0150",
+      "bytes": 148770
+    },
+    {
+      "texture": "textures/rope-skipping/end/0002.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/C/B_002_125.png",
+      "sourceBlob": "db158ee5c986d6d46d57beefe87c08fa93a259b3",
+      "sha256": "d99b9f5833d40d92b215cea59756f1297ceff38a55aa5051b037b934f26e7a48",
+      "bytes": 161726
+    },
+    {
+      "texture": "textures/rope-skipping/end/0003.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/C/B_003_125.png",
+      "sourceBlob": "3ecd7d7b210c2ec6d62b868b1d600a7ade114fb7",
+      "sha256": "58d3633d7feb73f9a597f3576637c0c15a77bac442638d1390f4bb3ee9200d15",
+      "bytes": 144131
+    },
+    {
+      "texture": "textures/rope-skipping/end/0004.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/C/B_004_125.png",
+      "sourceBlob": "4a1c38a00571e01ebfc994f38f3e28fdbbd55476",
+      "sha256": "a50eb80916ab69e0585d9ffe5030919939fe9be310f3456222f1a9a5dac13167",
+      "bytes": 178610
+    },
+    {
+      "texture": "textures/rope-skipping/end/0005.png",
+      "sourcePath": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/C/B_005_125.png",
+      "sourceBlob": "fcfe926feffb5b91c2f267d500ca2082af5a396f",
+      "sha256": "19c1cecf6602f85fa67328eef426bdc44fd2992aac2e89bdf41b193cac8b464d",
+      "bytes": 172819
+    }
+  ]
+}

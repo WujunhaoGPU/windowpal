@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>小小窗口 · 动作预览</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="preview.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">小小窗口</p>
+        <h1>动作带着窗口一起动</h1>
+      </div>
+      <nav class="scene-tabs" aria-label="选择动作" role="tablist">
+        <button type="button" id="tab-happy" role="tab" aria-selected="true" aria-controls="preview-panel" data-scene="happy">开心摇摆</button>
+        <button type="button" id="tab-rope" role="tab" aria-selected="false" aria-controls="preview-panel" data-scene="rope" tabindex="-1">跳绳落地</button>
+      </nav>
+    </header>
+
+    <section id="preview-panel" class="preview-panel" role="tabpanel" aria-labelledby="tab-happy">
+      <div class="scene-intro">
+        <p id="scene-description">窗口跟着头部，同方向、同节奏地左右摇摆。</p>
+        <span id="motion-summary">与头部同幅同频</span>
+      </div>
+      <div id="preview-shell" class="preview-shell">
+        <div id="theater" class="theater" aria-label="窗口动作画面">
+          <div id="stage-scale" class="stage-scale">
+            <div id="window-stage" class="window-stage">
+              <img id="pet" class="pet" alt="VPet 角色" draggable="false" hidden>
+            </div>
+          </div>
+        </div>
+        <div class="transport">
+          <div class="transport-buttons">
+            <button type="button" id="play" class="primary" disabled>播放</button>
+            <button type="button" id="replay" disabled>重播</button>
+            <button type="button" id="fullscreen">全屏观看</button>
+          </div>
+          <div class="timeline-group">
+            <label for="timeline" class="visually-hidden">播放位置</label>
+            <input id="timeline" type="range" min="0" max="5.625" step="0.001" value="0" disabled>
+            <output id="time" for="timeline">0.0 / 5.6 秒</output>
+          </div>
+        </div>
+      </div>
+      <div class="status-row">
+        <p id="phase-status" role="status" aria-live="polite">正在准备动作…</p>
+        <div class="view-options">
+          <label><input type="checkbox" id="outline">细描边</label>
+          <p class="keyboard-hint">空格播放或暂停</p>
+        </div>
+      </div>
+      <div id="phase-picker" class="phase-picker" aria-label="跳到动作阶段"></div>
+      <p id="asset-error" class="asset-error" role="alert" hidden></p>
+    </section>
+    <footer>
+      <span>角色与原版动画来自 VPet</span>
+      <a href="https://github.com/LorisYounger/VPet" target="_blank" rel="noreferrer">查看来源</a>
+    </footer>
+  </main>
+</body>
+</html>

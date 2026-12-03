@@ -1,0 +1,89 @@
+:root {
+  color-scheme: dark;
+  --page: #151619;
+  --surface: #202126;
+  --surface-hover: #2c2e34;
+  --text: #f4f3f6;
+  --secondary: #b7b8c1;
+  --border: #3b3d47;
+  --accent: #e1d9f2;
+  --accent-text: #24202c;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-synthesis: none;
+  background: var(--page);
+  color: var(--text);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { min-height: 44px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); padding: 10px 18px; cursor: pointer; line-height: 1.35; }
+button:hover { background: var(--surface-hover); }
+button:active { transform: translateY(1px); }
+button:disabled { cursor: wait; opacity: .55; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+button.primary, .scene-tabs [aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+button.primary:hover, .scene-tabs [aria-selected="true"]:hover { background: #eee7fa; }
+.page { width: min(1160px, 100%); height: 100dvh; min-height: 560px; margin: 0 auto; padding: 16px 24px; display: flex; flex-direction: column; }
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0; }
+.eyebrow { color: var(--secondary); margin: 0 0 4px; font-size: 12px; letter-spacing: .08em; }
+h1 { font-size: clamp(20px, 2.2vw, 28px); line-height: 1.3; font-weight: 600; margin: 0; letter-spacing: -.025em; }
+.scene-tabs { display: flex; gap: 8px; flex-shrink: 0; }
+.scene-tabs button { white-space: nowrap; }
+.preview-panel { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.scene-intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 12px; color: var(--secondary); font-size: 14px; line-height: 1.5; flex-shrink: 0; }
+.scene-intro p { margin: 0; }
+#motion-summary { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.preview-shell { margin-top: 4px; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.theater { position: relative; flex: 1; min-height: 160px; overflow: hidden; perspective: 1250px; isolation: isolate; }
+.stage-scale { position: absolute; width: 852px; height: 393px; top: 50%; left: 50%; transform-origin: center; transform-style: preserve-3d; }
+.window-stage { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; transform-origin: center; backface-visibility: hidden; }
+.pet { position: absolute; display: block; max-width: none; pointer-events: none; user-select: none; object-fit: fill; }
+.pet[hidden] { display: none; }
+.window-stage.with-outline .pet { filter: drop-shadow(.55px 0 0 #ddd) drop-shadow(-.55px 0 0 #ddd) drop-shadow(0 .55px 0 #ddd) drop-shadow(0 -.55px 0 #ddd); }
+.transport { display: flex; gap: 16px; align-items: center; padding-top: 8px; flex-shrink: 0; }
+.transport-buttons { display: flex; gap: 8px; flex-shrink: 0; }
+.timeline-group { flex: 1; min-width: 100px; display: flex; align-items: center; gap: 14px; }
+input[type="range"] { accent-color: var(--accent); width: 100%; min-width: 60px; height: 44px; margin: 0; cursor: pointer; }
+#time { font-size: 13px; color: var(--secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.status-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 6px; flex-shrink: 0; }
+.status-row p { margin: 0; font-size: 14px; line-height: 1.5; }
+#phase-status { color: var(--text); }
+.keyboard-hint { color: var(--secondary); }
+.view-options { display: flex; align-items: center; gap: 20px; color: var(--secondary); }
+.view-options label { display: flex; align-items: center; gap: 7px; min-height: 44px; font-size: 14px; cursor: pointer; }
+.view-options input { width: 18px; height: 18px; accent-color: var(--accent); }
+.phase-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; flex-shrink: 0; }
+.phase-picker button { border-radius: 8px; font-size: 14px; padding: 9px 15px; background: transparent; color: var(--secondary); }
+.phase-picker button:hover { background: var(--surface); color: var(--text); }
+.phase-picker button[aria-current="step"] { border-color: var(--accent); color: var(--text); background: var(--surface); }
+.asset-error { color: #f5b7b7; line-height: 1.6; }
+footer { display: flex; gap: 12px; margin-top: 12px; color: #a7a8b2; font-size: 11px; line-height: 1.6; flex-shrink: 0; }
+footer a { color: inherit; text-underline-offset: 3px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.preview-shell:fullscreen { display: flex; flex-direction: column; background: var(--page); padding: 16px max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left)); }
+.preview-shell:fullscreen .theater { height: auto; flex: 1; min-height: 0; width: 100%; }
+.preview-shell:fullscreen .transport { padding-top: 8px; }
+@media (max-width: 760px) {
+  .page { padding: 14px 18px; }
+  .scene-tabs button { padding-inline: 13px; }
+  .scene-intro { font-size: 13px; align-items: flex-start; }
+  .transport-buttons button { padding-inline: 12px; }
+  .timeline-group { gap: 10px; }
+  .keyboard-hint { display: none; }
+  .phase-picker { gap: 8px; }
+  .phase-picker button { flex: 1 1 auto; }
+}
+@media (max-width: 560px) {
+  .page { min-height: 660px; }
+  .page-header { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .scene-tabs { width: 100%; }
+  .scene-tabs button { flex: 1; }
+  .scene-intro { gap: 10px; }
+  #motion-summary { white-space: normal; text-align: right; max-width: 125px; flex-shrink: 0; }
+  .transport { flex-direction: column; align-items: stretch; gap: 2px; }
+  .transport-buttons button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active { transform: none; }
+}

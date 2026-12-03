@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "timeReference": "milliseconds from the start of the named clip; fire once when entering a frame",
+  "sourceCommit": "fe7276d66122e8da986fa799244bf1989edab41a",
+  "evidence": "Original PNG poses inspected directly; times are sums of filename frame durations, not average FPS",
+  "temporalResolutionMs": 125,
+  "rope-skipping": {
+    "sourceBaselineY": 970,
+    "sourceCanvasSize": [1000, 1000],
+    "phaseDurationMs": {"start": 750, "loop": 1500, "end": 750},
+    "start": [],
+    "loop": [
+      {"type": "landing", "timeMs": 0, "frameIndex": 0, "repeatOnly": true, "note": "Only after the previous loop's airborne frame 11; A to first B0 is already standing"},
+      {"type": "takeoff", "timeMs": 125, "frameIndex": 1, "note": "First clearly airborne bent-knee pose"},
+      {"type": "landing", "timeMs": 375, "frameIndex": 3, "note": "Feet planted, knees compressed after airborne frames 1 and 2"},
+      {"type": "takeoff", "timeMs": 625, "frameIndex": 5, "note": "Clearly airborne after the pointed-toe preparation in frame 4"},
+      {"type": "landing", "timeMs": 1000, "frameIndex": 8, "note": "Feet planted, knees compressed after airborne frames 5 through 7"},
+      {"type": "takeoff", "timeMs": 1375, "frameIndex": 11, "note": "Clearly airborne after the pointed-toe preparation in frame 10"}
+    ],
+    "end": [
+      {"type": "landing", "timeMs": 375, "frameIndex": 3, "note": "Final landing after the original rope-trip finish"},
+      {"type": "settled", "timeMs": 625, "frameIndex": 5, "note": "Standing after the finish; do not treat as another jump"}
+    ],
+    "limitations": [
+      "Contact timing is a hand-reviewed animation cue at 125ms resolution, not measured physical impact",
+      "Keep one fixed canvas baseline; do not normalize each frame's alpha bounds, which would erase jumping",
+      "Original ground-contact drawings vary by several source pixels",
+      "The original end clip depicts a rope trip and recovery",
+      "The original rope is dark and has low contrast on a pure black background"
+    ]
+  },
+  "happy": {
+    "sourceBaselineY": 970,
+    "sourceCanvasSize": [1000, 1000],
+    "phaseDurationMs": {"single": 1875},
+    "single": [
+      {"type": "lean-right", "timeMs": 375, "frameIndex": 3, "note": "Illustrated head/body lean toward screen right"},
+      {"type": "lean-left", "timeMs": 1250, "frameIndex": 9, "note": "Illustrated head/body lean toward screen left"}
+    ],
+    "limitations": ["These are illustrated pose cues, not OM6 target angles or validated hardware timings"]
+  }
+}

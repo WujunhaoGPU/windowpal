@@ -1,0 +1,594 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "previews/window-performance/assets/build_assets.py",
+  "character": "vup",
+  "displayName": "萝莉斯",
+  "source": {
+    "repository": "https://github.com/LorisYounger/VPet",
+    "commit": "fe7276d66122e8da986fa799244bf1989edab41a",
+    "plannedCommit": "fe7276d66122e8da986fa799244bf1989edab41a",
+    "matchesPlan": true,
+    "codeLicense": "Apache-2.0",
+    "assetLicense": "VPet original animation terms",
+    "licensePath": "licenses/VPet-UPSTREAM-README.md"
+  },
+  "clips": [
+    {
+      "id": "happy",
+      "phase": "single",
+      "loop": true,
+      "semantic": "happy-idle",
+      "availability": "original",
+      "sourceGraph": "default",
+      "sourceMood": "Happy",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Happy/1",
+      "frames": [
+        {
+          "texture": "textures/happy/single/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "c56c01bcdfabfe85fbc3ffe8e43772fd8c350cd5bbafbe18bd649695580631a2"
+        },
+        {
+          "texture": "textures/happy/single/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "8237f61a02efa0f00541db27359624e0ae70f9ac34b56c7816d8af50edc92638"
+        },
+        {
+          "texture": "textures/happy/single/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "51fa2f71446f7039f6ab267e8b2ddec082aea0f488f435d0e155f29b74d46c69"
+        },
+        {
+          "texture": "textures/happy/single/0003.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "1a661e5e32bdf93f3b6273fd2c6344c6d596c11371a3cc651ce38573da809ba8"
+        },
+        {
+          "texture": "textures/happy/single/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "8237f61a02efa0f00541db27359624e0ae70f9ac34b56c7816d8af50edc92638"
+        },
+        {
+          "texture": "textures/happy/single/0005.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "c56c01bcdfabfe85fbc3ffe8e43772fd8c350cd5bbafbe18bd649695580631a2"
+        },
+        {
+          "texture": "textures/happy/single/0006.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 6,
+          "sha256": "588eae2fcacc39bdf40393f0fb8459fde56e2c2e512d6c82404d6ea03005216a"
+        },
+        {
+          "texture": "textures/happy/single/0007.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 7,
+          "sha256": "c0f06961c9279947350c4895c7676d888c26c942402dc68e17351fe39c119711"
+        },
+        {
+          "texture": "textures/happy/single/0008.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 8,
+          "sha256": "a34761779c74124b33f25166c995f3ba1204f0a4a4d3019603ca5ed698df5ec5"
+        },
+        {
+          "texture": "textures/happy/single/0009.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 9,
+          "sha256": "33dd0463ac29c80dc99012fa16bb415c2b8b5f6f68a7d508de617d7b1b0eedf8"
+        },
+        {
+          "texture": "textures/happy/single/0010.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 10,
+          "sha256": "bbd2ac4deb0ce8eadc0b8c4b727992773c65f14aa3ed38ec7a9e7f3b8a277a49"
+        },
+        {
+          "texture": "textures/happy/single/0011.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 11,
+          "sha256": "588eae2fcacc39bdf40393f0fb8459fde56e2c2e512d6c82404d6ea03005216a"
+        },
+        {
+          "texture": "textures/happy/single/0012.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 12,
+          "sha256": "c56c01bcdfabfe85fbc3ffe8e43772fd8c350cd5bbafbe18bd649695580631a2"
+        }
+      ]
+    },
+    {
+      "id": "rope-skipping",
+      "phase": "start",
+      "loop": false,
+      "semantic": "rope-skipping",
+      "availability": "original",
+      "sourceGraph": "ropeskipping",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/A",
+      "frames": [
+        {
+          "texture": "textures/rope-skipping/start/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "9a8e2ebb7f733d3fa462739819cc4e1b70a7b46c3827e146db638565304ecbbc"
+        },
+        {
+          "texture": "textures/rope-skipping/start/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "1bb7ef4e920f1cfa1f5b79285ff413b2118daaaa4363c34f555d589d73a21614"
+        },
+        {
+          "texture": "textures/rope-skipping/start/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "797a164cf914f974c743da695e4f5691a64be9b6695f23167833ab70c0c0fd44"
+        },
+        {
+          "texture": "textures/rope-skipping/start/0003.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "9620afb640111afb55d8e7457101ebe7eeaae578208ede3a7d6e011a070b590e"
+        },
+        {
+          "texture": "textures/rope-skipping/start/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "b6fafb050b68b0a4cd32882a53f195ecf12033d8d54fb09b521174ec862a93c5"
+        },
+        {
+          "texture": "textures/rope-skipping/start/0005.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "d995dd48a1185e6f0c7d8e50e0d2391cf641a5c424a26280d1ada7f219e78978"
+        }
+      ]
+    },
+    {
+      "id": "rope-skipping",
+      "phase": "loop",
+      "loop": true,
+      "semantic": "rope-skipping",
+      "availability": "original",
+      "sourceGraph": "ropeskipping",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/B/1",
+      "frames": [
+        {
+          "texture": "textures/rope-skipping/loop/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "cd23949f5f436164aa4306e1392914492c3d17eaaa9097c37c239d6d83611d34"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "dd75422a8173f24b6874e5c6511388f1b33b487f7f6f9225e65d9b17759d870d"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "6229a6b86c461802853c70029d09234b432c71ed0eb511685e2bcce9895d2ed4"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0003.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "126df748e7596ec035c050a454846ab96b230df632976203681d4ed3ab9ac148"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "29a36d323d62d4e8347a9319483e258878c76a9eb1847427f37a2538c571dd75"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0005.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "ddc047dbffdab2f895ce5ce1061bc90cd32e488dd5cac001cc4290f2d9e0ca65"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0006.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 6,
+          "sha256": "947f7a024612d477ad910462bf14dfda63994f5a556136e175bc839aa39565bf"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0007.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 7,
+          "sha256": "6229a6b86c461802853c70029d09234b432c71ed0eb511685e2bcce9895d2ed4"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0008.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 8,
+          "sha256": "126df748e7596ec035c050a454846ab96b230df632976203681d4ed3ab9ac148"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0009.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 9,
+          "sha256": "cd23949f5f436164aa4306e1392914492c3d17eaaa9097c37c239d6d83611d34"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0010.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 10,
+          "sha256": "7f5f1a4269d37c5f9eb2b886d7f4ec6d526af62244a52aa51b997303a3e0a02f"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0011.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 11,
+          "sha256": "013cab8ee0e3aa179f3a108602c25e873a50b9b70832f95ba663325cd56a2ae9"
+        }
+      ]
+    },
+    {
+      "id": "rope-skipping",
+      "phase": "end",
+      "loop": false,
+      "semantic": "rope-skipping",
+      "availability": "original",
+      "sourceGraph": "ropeskipping",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/C",
+      "frames": [
+        {
+          "texture": "textures/rope-skipping/end/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "617b2417b5b79e98281a81fd6b3b698f5463bca555f362b7db89f15f48c5c1b1"
+        },
+        {
+          "texture": "textures/rope-skipping/end/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "7b692c47d09bd862b29bd4c4ef9651b99b441128f09794e782d8f8d97eda0150"
+        },
+        {
+          "texture": "textures/rope-skipping/end/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "d99b9f5833d40d92b215cea59756f1297ceff38a55aa5051b037b934f26e7a48"
+        },
+        {
+          "texture": "textures/rope-skipping/end/0003.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "58d3633d7feb73f9a597f3576637c0c15a77bac442638d1390f4bb3ee9200d15"
+        },
+        {
+          "texture": "textures/rope-skipping/end/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "a50eb80916ab69e0585d9ffe5030919939fe9be310f3456222f1a9a5dac13167"
+        },
+        {
+          "texture": "textures/rope-skipping/end/0005.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "19c1cecf6602f85fa67328eef426bdc44fd2992aac2e89bdf41b193cac8b464d"
+        }
+      ]
+    }
+  ],
+  "coordinateSystem": {
+    "source": "top-left",
+    "logicalSize": [
+      500,
+      500
+    ]
+  },
+  "limitations": [
+    "Original PNG bytes and filename durations retained",
+    "Physical cue timing requires separate validation"
+  ]
+}

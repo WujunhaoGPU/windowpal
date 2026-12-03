@@ -1,0 +1,16 @@
+{
+  "name": "windowpal",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node brain/server.mjs",
+    "demo": "node brain/demo.mjs",
+    "test": "node --test brain/*.test.mjs"
+  },
+  "dependencies": {
+    "ws": "8.23.0"
+  }
+}

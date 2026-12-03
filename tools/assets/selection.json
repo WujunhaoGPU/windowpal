@@ -1,0 +1,122 @@
+{
+  "character": "vup",
+  "displayName": "萝莉斯",
+  "sourceRoot": "VPet-Simulator.Windows/mod/0000_core/pet/vup",
+  "actions": [
+    {
+      "id": "idle",
+      "semantic": "rest",
+      "graph": "default",
+      "mood": "Nomal",
+      "phases": {
+        "single": "Default/Nomal/1"
+      },
+      "repeatSingle": true
+    },
+    {
+      "id": "walk-left",
+      "semantic": "walk-left",
+      "graph": "walk.left",
+      "mood": "Nomal",
+      "phases": {
+        "start": "MOVE/walk.left/A_Nomal",
+        "loop": "MOVE/walk.left/B_Nomal",
+        "end": "MOVE/walk.left/C_Nomal"
+      }
+    },
+    {
+      "id": "walk-right",
+      "semantic": "walk-right",
+      "graph": "walk.right",
+      "mood": "Nomal",
+      "phases": {
+        "start": "MOVE/walk.right/A_Nomal",
+        "loop": "MOVE/walk.right/B_Nomal",
+        "end": "MOVE/walk.right/C_Nomal"
+      }
+    },
+    {
+      "id": "pat",
+      "semantic": "head-touch",
+      "graph": "touch_head",
+      "mood": "Nomal",
+      "phases": {
+        "start": "Touch_Head/A_Nomal",
+        "loop": "Touch_Head/B_Nomal",
+        "end": "Touch_Head/C_Nomal"
+      }
+    },
+    {
+      "id": "think",
+      "semantic": "thinking",
+      "graph": "think",
+      "mood": "Nomal",
+      "phases": {
+        "start": "Think/Nomal/A",
+        "loop": "Think/Nomal/B",
+        "end": "Think/Nomal/C"
+      }
+    },
+    {
+      "id": "sleep",
+      "semantic": "sleeping",
+      "graph": "sleep",
+      "mood": "Nomal",
+      "phases": {
+        "start": "Sleep/A_Nomal",
+        "loop": "Sleep/B_Nomal",
+        "end": "Sleep/C_Nomal"
+      }
+    },
+    {
+      "id": "happy",
+      "semantic": "happy-idle",
+      "graph": "default",
+      "mood": "Happy",
+      "phases": {
+        "single": "Default/Happy/1"
+      },
+      "repeatSingle": true
+    },
+    {
+      "id": "listen",
+      "semantic": "listening-fallback",
+      "aliasOf": "idle",
+      "availability": "fallback",
+      "note": "No dedicated listening, gaze or lip-sync asset is included. Reuses normal idle without claiming a new pose."
+    },
+    {
+      "id": "climb-left",
+      "semantic": "climb-left",
+      "graph": "climb.left",
+      "mood": "Nomal",
+      "phases": {
+        "start": "MOVE/climb.left/A_Nomal",
+        "loop": "MOVE/climb.left/B_Nomal",
+        "end": "MOVE/climb.left/C_Nomal"
+      }
+    },
+    {
+      "id": "climb-right",
+      "semantic": "climb-right",
+      "graph": "climb.right",
+      "mood": "Nomal",
+      "phases": {
+        "start": "MOVE/climb.right/A_Nomal",
+        "loop": "MOVE/climb.right/B_Nomal",
+        "end": "MOVE/climb.right/C_Nomal"
+      }
+    },
+    {
+      "id": "rope-skipping",
+      "semantic": "rope-skipping",
+      "graph": "ropeskipping",
+      "mood": "Nomal",
+      "phases": {
+        "start": "WORK/RopeSkipping/Nomal/A",
+        "loop": "WORK/RopeSkipping/Nomal/B/1",
+        "end": "WORK/RopeSkipping/Nomal/C"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+name	url	ref	sha	verified_utc	path
+Ba-Chan	https://github.com/inthepond/Ba-Chan.git	refs/heads/main	dc0c574b8bfe7b868e08f0fcdc996b0e7570a163	2026-11-20T01:25:25Z	upstream/Ba-Chan
+ZENIT	https://github.com/Snagga86/ZENIT.git	refs/heads/main	3a36d0c9c23c5c5d343e55d29fb5a2689ce66834	2026-11-20T01:25:27Z	upstream/ZENIT
+controlanything	https://github.com/Apolotary/controlanything.git	refs/heads/master	9d63c8ceed25617dc0d419f4cebd791498c93705	2026-11-20T01:25:28Z	upstream/controlanything
+om-research	https://github.com/alkersan/om-research.git	refs/heads/main	b27c9230166346300af24cda95e487de69fddf5a	2026-11-20T01:25:28Z	upstream/om-research
+dji-gimbal-mac-control	https://github.com/sameeeeeeep/dji-gimbal-mac-control.git	refs/heads/main	0520bc40523e476585a633fb313ee1a35ed36a77	2026-11-20T01:25:21Z	upstream/dji-gimbal-mac-control

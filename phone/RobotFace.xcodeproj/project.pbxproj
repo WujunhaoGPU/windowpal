@@ -1,0 +1,443 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0157D3123F655E35F5465DC2 /* PetWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 545109130ECACF429F93EB76 /* PetWindowView.swift */; };
+		059C9771B76DB036A3833D77 /* PetModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7879BCFF6BB552EB13FA819 /* PetModels.swift */; };
+		0663F02700B417DF21559884 /* VPet in Resources */ = {isa = PBXBuildFile; fileRef = 83F9625A0EC024E9A0DBA366 /* VPet */; };
+		20F9D771F012D43FB4F1DEE7 /* PetAnimationPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A97F33D00028754F9471DCB0 /* PetAnimationPlayer.swift */; };
+		4362792E6BE99B38C16B912F /* RobotConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4121A22B412A34A5CD7DBB4D /* RobotConnection.swift */; };
+		58E90AD42C77CD905B32A7CC /* FrontCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D20229661A5E1026A2BE3F6 /* FrontCamera.swift */; };
+		6B4161167A48C547C52DF51D /* RobotFaceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A7D5ED3AC48B9B4029575F /* RobotFaceApp.swift */; };
+		6C9A7BE01A95D17B81AFFCB8 /* PetScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23DA39E190E0363495F8354 /* PetScene.swift */; };
+		9C239DF1F4520AEBC250E3F3 /* RobotFaceUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD654F0B628DA3137096BB85 /* RobotFaceUITests.swift */; };
+		BBD57BA88C58B36A27C2DAB1 /* PetPerformanceLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74453291A421D8776D084A10 /* PetPerformanceLink.swift */; };
+		F19FE3670D4C5D1A4057FA8B /* PetAssetCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7394E0DEAB447CD874209458 /* PetAssetCatalog.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		616F29BEBE79841DE3A4D748 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9DA0AAE430979EC9A9212E7D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 59BF2EA4A1467C8E5F816709;
+			remoteInfo = RobotFace;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		4121A22B412A34A5CD7DBB4D /* RobotConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RobotConnection.swift; sourceTree = "<group>"; };
+		4A7AF6E9CBBF68227A552901 /* RobotFace.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RobotFace.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		545109130ECACF429F93EB76 /* PetWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetWindowView.swift; sourceTree = "<group>"; };
+		7394E0DEAB447CD874209458 /* PetAssetCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetAssetCatalog.swift; sourceTree = "<group>"; };
+		74453291A421D8776D084A10 /* PetPerformanceLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetPerformanceLink.swift; sourceTree = "<group>"; };
+		79A7D5ED3AC48B9B4029575F /* RobotFaceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RobotFaceApp.swift; sourceTree = "<group>"; };
+		7D20229661A5E1026A2BE3F6 /* FrontCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrontCamera.swift; sourceTree = "<group>"; };
+		83F9625A0EC024E9A0DBA366 /* VPet */ = {isa = PBXFileReference; lastKnownFileType = folder; name = VPet; path = Resources/VPet; sourceTree = SOURCE_ROOT; };
+		A7879BCFF6BB552EB13FA819 /* PetModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetModels.swift; sourceTree = "<group>"; };
+		A97F33D00028754F9471DCB0 /* PetAnimationPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetAnimationPlayer.swift; sourceTree = "<group>"; };
+		C60B27F00006685A42B1C669 /* RobotFaceUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RobotFaceUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CD654F0B628DA3137096BB85 /* RobotFaceUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RobotFaceUITests.swift; sourceTree = "<group>"; };
+		D23DA39E190E0363495F8354 /* PetScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetScene.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0B4F1D29804447E8C07B595D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4A7AF6E9CBBF68227A552901 /* RobotFace.app */,
+				C60B27F00006685A42B1C669 /* RobotFaceUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3FF206C20400C35D29C17EE4 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				7D20229661A5E1026A2BE3F6 /* FrontCamera.swift */,
+				545109130ECACF429F93EB76 /* PetWindowView.swift */,
+				4121A22B412A34A5CD7DBB4D /* RobotConnection.swift */,
+				79A7D5ED3AC48B9B4029575F /* RobotFaceApp.swift */,
+				A4BFB0E66B33E09F79B76504 /* Pet */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		A4BFB0E66B33E09F79B76504 /* Pet */ = {
+			isa = PBXGroup;
+			children = (
+				A97F33D00028754F9471DCB0 /* PetAnimationPlayer.swift */,
+				7394E0DEAB447CD874209458 /* PetAssetCatalog.swift */,
+				A7879BCFF6BB552EB13FA819 /* PetModels.swift */,
+				74453291A421D8776D084A10 /* PetPerformanceLink.swift */,
+				D23DA39E190E0363495F8354 /* PetScene.swift */,
+			);
+			path = Pet;
+			sourceTree = "<group>";
+		};
+		C6D37A827CFFBC6E0543D216 = {
+			isa = PBXGroup;
+			children = (
+				83F9625A0EC024E9A0DBA366 /* VPet */,
+				3FF206C20400C35D29C17EE4 /* Sources */,
+				D3AC28446E7C10B9352B3760 /* UITests */,
+				0B4F1D29804447E8C07B595D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D3AC28446E7C10B9352B3760 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				CD654F0B628DA3137096BB85 /* RobotFaceUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		297DFE98422421D4FC4BAB1F /* RobotFaceUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 39A89863D2E9A9D4890B60D6 /* Build configuration list for PBXNativeTarget "RobotFaceUITests" */;
+			buildPhases = (
+				61D4E7DEC18D59BC395B8748 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA2C641656FCE41B38E86281 /* PBXTargetDependency */,
+			);
+			name = RobotFaceUITests;
+			packageProductDependencies = (
+			);
+			productName = RobotFaceUITests;
+			productReference = C60B27F00006685A42B1C669 /* RobotFaceUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		59BF2EA4A1467C8E5F816709 /* RobotFace */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA9908A2DBED6D10BD8EE7D2 /* Build configuration list for PBXNativeTarget "RobotFace" */;
+			buildPhases = (
+				B474E781515353EC3BB82CDC /* Sources */,
+				12CDF961779542576DDE17DF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RobotFace;
+			packageProductDependencies = (
+			);
+			productName = RobotFace;
+			productReference = 4A7AF6E9CBBF68227A552901 /* RobotFace.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9DA0AAE430979EC9A9212E7D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					297DFE98422421D4FC4BAB1F = {
+						TestTargetID = 59BF2EA4A1467C8E5F816709;
+					};
+				};
+			};
+			buildConfigurationList = C875FC2F348559D0958F9702 /* Build configuration list for PBXProject "RobotFace" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C6D37A827CFFBC6E0543D216;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0B4F1D29804447E8C07B595D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				59BF2EA4A1467C8E5F816709 /* RobotFace */,
+				297DFE98422421D4FC4BAB1F /* RobotFaceUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		12CDF961779542576DDE17DF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0663F02700B417DF21559884 /* VPet in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		61D4E7DEC18D59BC395B8748 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9C239DF1F4520AEBC250E3F3 /* RobotFaceUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B474E781515353EC3BB82CDC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				58E90AD42C77CD905B32A7CC /* FrontCamera.swift in Sources */,
+				20F9D771F012D43FB4F1DEE7 /* PetAnimationPlayer.swift in Sources */,
+				F19FE3670D4C5D1A4057FA8B /* PetAssetCatalog.swift in Sources */,
+				059C9771B76DB036A3833D77 /* PetModels.swift in Sources */,
+				BBD57BA88C58B36A27C2DAB1 /* PetPerformanceLink.swift in Sources */,
+				6C9A7BE01A95D17B81AFFCB8 /* PetScene.swift in Sources */,
+				0157D3123F655E35F5465DC2 /* PetWindowView.swift in Sources */,
+				4362792E6BE99B38C16B912F /* RobotConnection.swift in Sources */,
+				6B4161167A48C547C52DF51D /* RobotFaceApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AA2C641656FCE41B38E86281 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 59BF2EA4A1467C8E5F816709 /* RobotFace */;
+			targetProxy = 616F29BEBE79841DE3A4D748 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0B86E18C65C4113FAADCF8FE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.localdeskrobot.Face.UITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RobotFace;
+			};
+			name = Debug;
+		};
+		1EE09DD9ECC64701E25B7CD9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5B00145864342EAE7099D766 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		624872D2C75692628099684E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.localdeskrobot.Face;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		7B6EB3D8696A677F295AC1FE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.localdeskrobot.Face;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		C92DE5F564053670AB4E4DD0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.localdeskrobot.Face.UITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RobotFace;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		39A89863D2E9A9D4890B60D6 /* Build configuration list for PBXNativeTarget "RobotFaceUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0B86E18C65C4113FAADCF8FE /* Debug */,
+				C92DE5F564053670AB4E4DD0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C875FC2F348559D0958F9702 /* Build configuration list for PBXProject "RobotFace" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5B00145864342EAE7099D766 /* Debug */,
+				1EE09DD9ECC64701E25B7CD9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CA9908A2DBED6D10BD8EE7D2 /* Build configuration list for PBXNativeTarget "RobotFace" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				624872D2C75692628099684E /* Debug */,
+				7B6EB3D8696A677F295AC1FE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9DA0AAE430979EC9A9212E7D /* Project object */;
+}

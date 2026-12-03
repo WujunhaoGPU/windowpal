@@ -1,0 +1,2445 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "tools/assets/import_vpet.py",
+  "character": "vup",
+  "displayName": "萝莉斯",
+  "source": {
+    "repository": "https://github.com/LorisYounger/VPet",
+    "commit": "fe7276d66122e8da986fa799244bf1989edab41a",
+    "plannedCommit": "fe7276d66122e8da986fa799244bf1989edab41a",
+    "matchesPlan": true,
+    "codeLicense": "Apache-2.0",
+    "assetLicense": "VPet original animation terms",
+    "licensePath": "licenses/VPet-UPSTREAM-README.md"
+  },
+  "clips": [
+    {
+      "id": "idle",
+      "phase": "single",
+      "loop": true,
+      "semantic": "rest",
+      "availability": "original",
+      "sourceGraph": "default",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Nomal/1",
+      "frames": [
+        {
+          "texture": "textures/idle/single/0000.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "e05ce6f085ed5cf09bf8a08071264a89bd9deebe0afa9ffa8bc7727f96b84fb9"
+        },
+        {
+          "texture": "textures/idle/single/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "5a28990a4880513d88dfe6757c63b695f3056978bd2a34845547a7826a50b2ea"
+        },
+        {
+          "texture": "textures/idle/single/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "02ebba4270211fdb4b8a5a65ec6022a56d6297854869656926dc00120a30349b"
+        },
+        {
+          "texture": "textures/idle/single/0003.png",
+          "durationMs": 375,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "7415ee79b635deb83cdc62444eb2fdc82fda253405fb5223e508650adf89d0d3"
+        },
+        {
+          "texture": "textures/idle/single/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "22328629082da59559e70813450ea35e3e2eaf307106a21131bd88bab29c796e"
+        },
+        {
+          "texture": "textures/idle/single/0005.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "e9737e64dc3f2aca63853291e9a070e47e375a260b12318e38109c30089d9c30"
+        },
+        {
+          "texture": "textures/idle/single/0006.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 6,
+          "sha256": "5a28990a4880513d88dfe6757c63b695f3056978bd2a34845547a7826a50b2ea"
+        },
+        {
+          "texture": "textures/idle/single/0007.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 7,
+          "sha256": "e05ce6f085ed5cf09bf8a08071264a89bd9deebe0afa9ffa8bc7727f96b84fb9"
+        }
+      ]
+    },
+    {
+      "id": "walk-left",
+      "phase": "start",
+      "loop": false,
+      "semantic": "walk-left",
+      "availability": "original",
+      "sourceGraph": "walk.left",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/A_Nomal",
+      "frames": [
+        {
+          "texture": "textures/walk-left/start/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "052695eae2a28cd9c397e9cd2a237ed6f041629602342ee6f33d089c6839089d"
+        },
+        {
+          "texture": "textures/walk-left/start/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "3af6d2412a1e6c4fcf3d783eb9a51d1a23a75909cb8d640e993f8be7f0797bf7"
+        },
+        {
+          "texture": "textures/walk-left/start/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "d9fc5372580dd82805bdcb60decf4cca68877a17c07b7bf6f1ec420604eec16d"
+        }
+      ]
+    },
+    {
+      "id": "walk-left",
+      "phase": "loop",
+      "loop": true,
+      "semantic": "walk-left",
+      "availability": "original",
+      "sourceGraph": "walk.left",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/B_Nomal",
+      "frames": [
+        {
+          "texture": "textures/walk-left/loop/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "5a8dbe5c67933f637163f855ead39fae07879a31daa2b684d94775d68b702daa"
+        },
+        {
+          "texture": "textures/walk-left/loop/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "1f1220fff6f5d6272e79f5f2a57ee3578f27434cd31ad80255251c20661d0dc7"
+        },
+        {
+          "texture": "textures/walk-left/loop/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "aadc8e0512b47fd677ebf6ccb6a9558f1d7827311cbe640abbf5ced3a25bbe25"
+        },
+        {
+          "texture": "textures/walk-left/loop/0003.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "3d82c303328b7cdd698fce8196a208a0a34c3dbd321c5571e043d06da0d2caa6"
+        },
+        {
+          "texture": "textures/walk-left/loop/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "69559f785cfa185afc308fe16bbd8eff9e267cae5619a8381054587b3b068c77"
+        },
+        {
+          "texture": "textures/walk-left/loop/0005.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "094bd64486a96b1c4e7539e2bf23a4e4b53e5d417d01d8032fe95ce503e8b3cb"
+        }
+      ]
+    },
+    {
+      "id": "walk-left",
+      "phase": "end",
+      "loop": false,
+      "semantic": "walk-left",
+      "availability": "original",
+      "sourceGraph": "walk.left",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.left/C_Nomal",
+      "frames": [
+        {
+          "texture": "textures/walk-left/end/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "b843eb433fb414703b8c1ee60175e2ae42057ca0b2c45ffb5a93d980798d4ecc"
+        },
+        {
+          "texture": "textures/walk-left/end/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "0ca34de499052e1fd2a733b8ff1fe08ab02af466e097f94a3f8cd554230e2a3c"
+        },
+        {
+          "texture": "textures/walk-left/end/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "c2cb1ba43daa984215e1d40f5659200d5c21b42400207db1bcbba1b5ecadc86e"
+        },
+        {
+          "texture": "textures/walk-left/end/0003.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "4dacf4014b9bda9607a0894797ee5db0a3326fc78cd2bfb60781fb07bfed0158"
+        },
+        {
+          "texture": "textures/walk-left/end/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "052695eae2a28cd9c397e9cd2a237ed6f041629602342ee6f33d089c6839089d"
+        },
+        {
+          "texture": "textures/walk-left/end/0005.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "5835428057a18b1b76ad81f7413de772567126004d5e6ac2d9a8475a8d5fed2a"
+        }
+      ]
+    },
+    {
+      "id": "walk-right",
+      "phase": "start",
+      "loop": false,
+      "semantic": "walk-right",
+      "availability": "original",
+      "sourceGraph": "walk.right",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/A_Nomal",
+      "frames": [
+        {
+          "texture": "textures/walk-right/start/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "260bda50a3385fa0927720feb24770c42aa879da4d329c39db2aec85f3b82c9d"
+        },
+        {
+          "texture": "textures/walk-right/start/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "e53479979ce9fe546d0437078f5bf972d075e48b7fe6bdf1892da38cddfc4b59"
+        },
+        {
+          "texture": "textures/walk-right/start/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "d5f6a42ba08d0bdcf621b7840c38418ac57be2110dbce3fb27b9a89aa7735f9b"
+        }
+      ]
+    },
+    {
+      "id": "walk-right",
+      "phase": "loop",
+      "loop": true,
+      "semantic": "walk-right",
+      "availability": "original",
+      "sourceGraph": "walk.right",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/B_Nomal",
+      "frames": [
+        {
+          "texture": "textures/walk-right/loop/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "b8e7038a0bcc5deff09aa136bcbe0373e8802db47972136f9c169d43715894f0"
+        },
+        {
+          "texture": "textures/walk-right/loop/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "b43bbfbd3a5b8ada28097c2f61bfc7e122443f3a519678df21c056bee57996a0"
+        },
+        {
+          "texture": "textures/walk-right/loop/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "cd108294ae1f6a2a597462379a9b56785c2d7487a9118c2ce2454925cbc5f241"
+        },
+        {
+          "texture": "textures/walk-right/loop/0003.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "d13d781ff7738de00c9c84afdbfbe598977e163f792d13f29889bb2b89c3cf81"
+        },
+        {
+          "texture": "textures/walk-right/loop/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "db51b20a9e19c02417251412a27166914a0a007cd8e37c063728e543ad6a0ffa"
+        },
+        {
+          "texture": "textures/walk-right/loop/0005.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "5c0bedabfd625226d0f8cc4a3135c9018e10c24aa414c12bfc5b0b6d6c92a42e"
+        }
+      ]
+    },
+    {
+      "id": "walk-right",
+      "phase": "end",
+      "loop": false,
+      "semantic": "walk-right",
+      "availability": "original",
+      "sourceGraph": "walk.right",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/walk.right/C_Nomal",
+      "frames": [
+        {
+          "texture": "textures/walk-right/end/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "18c4e00306d63d2e51535bbc643428f2ad49553d938c553a995fd8ab681e1e21"
+        },
+        {
+          "texture": "textures/walk-right/end/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "dd920e068a2a2c3b8697f9e9aff6333e7e945c685176654e5600a9f95f269870"
+        },
+        {
+          "texture": "textures/walk-right/end/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "2aa6c88133d77f6a34934e6d386669b886d9e6f34e822cd9efaed68ea5bc337e"
+        },
+        {
+          "texture": "textures/walk-right/end/0003.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "5dd466a310d79b0742b9a4fe9f15fa493f50b0beeffb341e89041981cb7a428c"
+        },
+        {
+          "texture": "textures/walk-right/end/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "260bda50a3385fa0927720feb24770c42aa879da4d329c39db2aec85f3b82c9d"
+        },
+        {
+          "texture": "textures/walk-right/end/0005.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "15e56aa7d99f75a3d8c5fc33d214c3b95cbb359e1447e8e61b54f74808a64974"
+        }
+      ]
+    },
+    {
+      "id": "pat",
+      "phase": "start",
+      "loop": false,
+      "semantic": "head-touch",
+      "availability": "original",
+      "sourceGraph": "touch_head",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/A_Nomal",
+      "frames": [
+        {
+          "texture": "textures/pat/start/0000.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "833238f4fc50d5237695ade9971ef371e2216c6a210927f9b0aad436f75e5082"
+        },
+        {
+          "texture": "textures/pat/start/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "e7bde4871e0b7ce409bdd807bedfad18a150f3256376358cbf58a039ee50e6cb"
+        }
+      ]
+    },
+    {
+      "id": "pat",
+      "phase": "loop",
+      "loop": true,
+      "semantic": "head-touch",
+      "availability": "original",
+      "sourceGraph": "touch_head",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/B_Nomal",
+      "frames": [
+        {
+          "texture": "textures/pat/loop/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "c8e1c2a4579c9f3751de6ed45816f88e155afcdf4e0dfb0c9bd89de8c13b83cb"
+        },
+        {
+          "texture": "textures/pat/loop/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "0db61f48264de432075073c9aef90d586749c6eef75c8681c29cdf6163c0e681"
+        },
+        {
+          "texture": "textures/pat/loop/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "9b2b760e7921afe88a43c3741dd16a0a865858b3683262a0b145f4ff61e37448"
+        },
+        {
+          "texture": "textures/pat/loop/0003.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "c8e1c2a4579c9f3751de6ed45816f88e155afcdf4e0dfb0c9bd89de8c13b83cb"
+        },
+        {
+          "texture": "textures/pat/loop/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "cd4e6a679fa9958e98476d26f035d4104032cb52fde36bc182206db757191837"
+        },
+        {
+          "texture": "textures/pat/loop/0005.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "9b2b760e7921afe88a43c3741dd16a0a865858b3683262a0b145f4ff61e37448"
+        },
+        {
+          "texture": "textures/pat/loop/0006.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 6,
+          "sha256": "c8e1c2a4579c9f3751de6ed45816f88e155afcdf4e0dfb0c9bd89de8c13b83cb"
+        },
+        {
+          "texture": "textures/pat/loop/0007.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 7,
+          "sha256": "d1a6dac54f4b23a75ecdac3e4c5b88697e811b8b21167c1ba8fc0d8d868f3391"
+        },
+        {
+          "texture": "textures/pat/loop/0008.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 8,
+          "sha256": "9b2b760e7921afe88a43c3741dd16a0a865858b3683262a0b145f4ff61e37448"
+        },
+        {
+          "texture": "textures/pat/loop/0009.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 9,
+          "sha256": "6b556144efdda1c53483fee60b9c91ab34767ef521ffdff32c4acd0846732ef1"
+        },
+        {
+          "texture": "textures/pat/loop/0010.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 10,
+          "sha256": "c8e1c2a4579c9f3751de6ed45816f88e155afcdf4e0dfb0c9bd89de8c13b83cb"
+        }
+      ]
+    },
+    {
+      "id": "pat",
+      "phase": "end",
+      "loop": false,
+      "semantic": "head-touch",
+      "availability": "original",
+      "sourceGraph": "touch_head",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Touch_Head/C_Nomal",
+      "frames": [
+        {
+          "texture": "textures/pat/end/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "35627647624647ceb2117de55305f1af4755baea8daf6f2f80a907c346b5b591"
+        },
+        {
+          "texture": "textures/pat/end/0001.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "3dec3de337295e670e55e32901894bb11a95c0a53e0ea1a3c3d5ca4b57c6c9d9"
+        }
+      ]
+    },
+    {
+      "id": "think",
+      "phase": "start",
+      "loop": false,
+      "semantic": "thinking",
+      "availability": "original",
+      "sourceGraph": "think",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Think/Nomal/A",
+      "frames": [
+        {
+          "texture": "textures/think/start/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "8334ee622fd7fe30e7beceab6c88988154e754b71c3cd4ee6e4dcf505585c144"
+        },
+        {
+          "texture": "textures/think/start/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "48cddbca00dc576065df2e9e3a576fc6e911a2af8c294cf2646646c09004b2cd"
+        }
+      ]
+    },
+    {
+      "id": "think",
+      "phase": "loop",
+      "loop": true,
+      "semantic": "thinking",
+      "availability": "original",
+      "sourceGraph": "think",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Think/Nomal/B",
+      "frames": [
+        {
+          "texture": "textures/think/loop/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "b7c2a86476b07d2fe1fba87c77e165b2599dd54cd9e1a768347cce598bf11c4a"
+        },
+        {
+          "texture": "textures/think/loop/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "91933035dc7c4731a0613641feead1e5803d6f612fa1dbb2afffb6b7a7343fe3"
+        },
+        {
+          "texture": "textures/think/loop/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "b9e91e8fc6a3c5f83d6554bbdfa1fe13d39589ca3bf15c489f5e86d549d9331a"
+        },
+        {
+          "texture": "textures/think/loop/0003.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "cd816c9480cd130f64ca04f4df9b029fc11d4820fbe16318de74f849bdce6dfb"
+        },
+        {
+          "texture": "textures/think/loop/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "b7c2a86476b07d2fe1fba87c77e165b2599dd54cd9e1a768347cce598bf11c4a"
+        },
+        {
+          "texture": "textures/think/loop/0005.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "cd816c9480cd130f64ca04f4df9b029fc11d4820fbe16318de74f849bdce6dfb"
+        },
+        {
+          "texture": "textures/think/loop/0006.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 6,
+          "sha256": "b9e91e8fc6a3c5f83d6554bbdfa1fe13d39589ca3bf15c489f5e86d549d9331a"
+        },
+        {
+          "texture": "textures/think/loop/0007.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 7,
+          "sha256": "91933035dc7c4731a0613641feead1e5803d6f612fa1dbb2afffb6b7a7343fe3"
+        },
+        {
+          "texture": "textures/think/loop/0008.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 8,
+          "sha256": "b7c2a86476b07d2fe1fba87c77e165b2599dd54cd9e1a768347cce598bf11c4a"
+        }
+      ]
+    },
+    {
+      "id": "think",
+      "phase": "end",
+      "loop": false,
+      "semantic": "thinking",
+      "availability": "original",
+      "sourceGraph": "think",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Think/Nomal/C",
+      "frames": [
+        {
+          "texture": "textures/think/end/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "f5c8317e5f319a01f353b3cf429d4f3c8f9e4b400fda2fdb2d074c7621a109b1"
+        },
+        {
+          "texture": "textures/think/end/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "8334ee622fd7fe30e7beceab6c88988154e754b71c3cd4ee6e4dcf505585c144"
+        }
+      ]
+    },
+    {
+      "id": "sleep",
+      "phase": "start",
+      "loop": false,
+      "semantic": "sleeping",
+      "availability": "original",
+      "sourceGraph": "sleep",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/A_Nomal",
+      "frames": [
+        {
+          "texture": "textures/sleep/start/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "834f88ffeab887e0fd879c6a378b6574efcfd59371debaf548b871b7beaf2071"
+        },
+        {
+          "texture": "textures/sleep/start/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "e083ecd752e0f9565cdcceded80193830af423ae43b36f3aa62513c1945b828f"
+        },
+        {
+          "texture": "textures/sleep/start/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "cd83c517467f6d8b161cde3b71ba4075d897c3794ae2c2a45cfa693c6fee88ff"
+        },
+        {
+          "texture": "textures/sleep/start/0003.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "c415bf615ec86ea8b3578545f30706d15bf9a0c8023a9afff23c43eae0e93bfd"
+        }
+      ]
+    },
+    {
+      "id": "sleep",
+      "phase": "loop",
+      "loop": true,
+      "semantic": "sleeping",
+      "availability": "original",
+      "sourceGraph": "sleep",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/B_Nomal",
+      "frames": [
+        {
+          "texture": "textures/sleep/loop/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "5077333c11937ab79d71c302bfa88529b097379e2a806bc33129642e638f37cc"
+        },
+        {
+          "texture": "textures/sleep/loop/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "a057a9bda1feaeaa226ba26d67e47b1941ac49abdafa762aa0892070b9eb30eb"
+        },
+        {
+          "texture": "textures/sleep/loop/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "21325da0b812490a983c1b9057644cd925d5c2505f9327c8d6c063772b7b5520"
+        },
+        {
+          "texture": "textures/sleep/loop/0003.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "dc54fc88eceb47e9c2dbd24a8bd91b99768691c349cc2a0b0830571ebc0fd3a7"
+        },
+        {
+          "texture": "textures/sleep/loop/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "7501dafd0f472ac4f5fd0477b154dce544ed8e89027ffe16b86cd34cb8f62c2e"
+        },
+        {
+          "texture": "textures/sleep/loop/0005.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "df857778e5d32e92bbe93b4023fbc72d7b49594506d47132d99fe6e0a5805a8f"
+        }
+      ]
+    },
+    {
+      "id": "sleep",
+      "phase": "end",
+      "loop": false,
+      "semantic": "sleeping",
+      "availability": "original",
+      "sourceGraph": "sleep",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Sleep/C_Nomal",
+      "frames": [
+        {
+          "texture": "textures/sleep/end/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "d9b9f5f46fcc7b14108c5033f1aa76bc2d85a77c21db6025633df6d87e6cfff1"
+        },
+        {
+          "texture": "textures/sleep/end/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "a01906b563855872ce6ced5ec9fcc70c3b4c72be847a63485a26defdd8d17def"
+        },
+        {
+          "texture": "textures/sleep/end/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "dafccb918630617dabc1c50e76e2b3f4b4e317b356b686d480b5231cf80be3d9"
+        },
+        {
+          "texture": "textures/sleep/end/0003.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "48b641e7fdd43ba492fcf11aa5fc50cd3b76f65ed0ccc437d23073f316ef9c38"
+        },
+        {
+          "texture": "textures/sleep/end/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "899bc850718769830c4f57aae8d86d0202e916144d88e75c83f360d4654288bb"
+        },
+        {
+          "texture": "textures/sleep/end/0005.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "781d66c5b3c8bbc854e8398f7aac7c97232e7fcda5e8ee7da7a1767ec58e6580"
+        },
+        {
+          "texture": "textures/sleep/end/0006.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 6,
+          "sha256": "08484662c1c6e6bdde888b8512c9265530e32450a07a0b75930330eeff2c8258"
+        }
+      ]
+    },
+    {
+      "id": "happy",
+      "phase": "single",
+      "loop": true,
+      "semantic": "happy-idle",
+      "availability": "original",
+      "sourceGraph": "default",
+      "sourceMood": "Happy",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Happy/1",
+      "frames": [
+        {
+          "texture": "textures/happy/single/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "c56c01bcdfabfe85fbc3ffe8e43772fd8c350cd5bbafbe18bd649695580631a2"
+        },
+        {
+          "texture": "textures/happy/single/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "8237f61a02efa0f00541db27359624e0ae70f9ac34b56c7816d8af50edc92638"
+        },
+        {
+          "texture": "textures/happy/single/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "51fa2f71446f7039f6ab267e8b2ddec082aea0f488f435d0e155f29b74d46c69"
+        },
+        {
+          "texture": "textures/happy/single/0003.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "1a661e5e32bdf93f3b6273fd2c6344c6d596c11371a3cc651ce38573da809ba8"
+        },
+        {
+          "texture": "textures/happy/single/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "8237f61a02efa0f00541db27359624e0ae70f9ac34b56c7816d8af50edc92638"
+        },
+        {
+          "texture": "textures/happy/single/0005.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "c56c01bcdfabfe85fbc3ffe8e43772fd8c350cd5bbafbe18bd649695580631a2"
+        },
+        {
+          "texture": "textures/happy/single/0006.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 6,
+          "sha256": "588eae2fcacc39bdf40393f0fb8459fde56e2c2e512d6c82404d6ea03005216a"
+        },
+        {
+          "texture": "textures/happy/single/0007.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 7,
+          "sha256": "c0f06961c9279947350c4895c7676d888c26c942402dc68e17351fe39c119711"
+        },
+        {
+          "texture": "textures/happy/single/0008.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 8,
+          "sha256": "a34761779c74124b33f25166c995f3ba1204f0a4a4d3019603ca5ed698df5ec5"
+        },
+        {
+          "texture": "textures/happy/single/0009.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 9,
+          "sha256": "33dd0463ac29c80dc99012fa16bb415c2b8b5f6f68a7d508de617d7b1b0eedf8"
+        },
+        {
+          "texture": "textures/happy/single/0010.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 10,
+          "sha256": "bbd2ac4deb0ce8eadc0b8c4b727992773c65f14aa3ed38ec7a9e7f3b8a277a49"
+        },
+        {
+          "texture": "textures/happy/single/0011.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 11,
+          "sha256": "588eae2fcacc39bdf40393f0fb8459fde56e2c2e512d6c82404d6ea03005216a"
+        },
+        {
+          "texture": "textures/happy/single/0012.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 12,
+          "sha256": "c56c01bcdfabfe85fbc3ffe8e43772fd8c350cd5bbafbe18bd649695580631a2"
+        }
+      ]
+    },
+    {
+      "id": "listen",
+      "phase": "single",
+      "loop": true,
+      "semantic": "listening-fallback",
+      "availability": "fallback",
+      "sourceGraph": "default",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/Default/Nomal/1",
+      "frames": [
+        {
+          "texture": "textures/idle/single/0000.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "e05ce6f085ed5cf09bf8a08071264a89bd9deebe0afa9ffa8bc7727f96b84fb9"
+        },
+        {
+          "texture": "textures/idle/single/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "5a28990a4880513d88dfe6757c63b695f3056978bd2a34845547a7826a50b2ea"
+        },
+        {
+          "texture": "textures/idle/single/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "02ebba4270211fdb4b8a5a65ec6022a56d6297854869656926dc00120a30349b"
+        },
+        {
+          "texture": "textures/idle/single/0003.png",
+          "durationMs": 375,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "7415ee79b635deb83cdc62444eb2fdc82fda253405fb5223e508650adf89d0d3"
+        },
+        {
+          "texture": "textures/idle/single/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "22328629082da59559e70813450ea35e3e2eaf307106a21131bd88bab29c796e"
+        },
+        {
+          "texture": "textures/idle/single/0005.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "e9737e64dc3f2aca63853291e9a070e47e375a260b12318e38109c30089d9c30"
+        },
+        {
+          "texture": "textures/idle/single/0006.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 6,
+          "sha256": "5a28990a4880513d88dfe6757c63b695f3056978bd2a34845547a7826a50b2ea"
+        },
+        {
+          "texture": "textures/idle/single/0007.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 7,
+          "sha256": "e05ce6f085ed5cf09bf8a08071264a89bd9deebe0afa9ffa8bc7727f96b84fb9"
+        }
+      ],
+      "aliasOf": "idle",
+      "note": "No dedicated listening, gaze or lip-sync asset is included. Reuses normal idle without claiming a new pose."
+    },
+    {
+      "id": "climb-left",
+      "phase": "start",
+      "loop": false,
+      "semantic": "climb-left",
+      "availability": "original",
+      "sourceGraph": "climb.left",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.left/A_Nomal",
+      "frames": [
+        {
+          "texture": "textures/climb-left/start/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "2fdf53dd99100acd7e24a8d24aa235d55c2f01352c37443ce4de6173c75809c2"
+        },
+        {
+          "texture": "textures/climb-left/start/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "3b21f0a3e30cb6064e58a5bf6377922c5bbfa36870457421ebb824f8131132f9"
+        },
+        {
+          "texture": "textures/climb-left/start/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "bf7b41b3cc9919e840e8a926d6e2834b8665f546a2f3916f7d8a1b5f6f9466a1"
+        }
+      ]
+    },
+    {
+      "id": "climb-left",
+      "phase": "loop",
+      "loop": true,
+      "semantic": "climb-left",
+      "availability": "original",
+      "sourceGraph": "climb.left",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.left/B_Nomal",
+      "frames": [
+        {
+          "texture": "textures/climb-left/loop/0000.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "f6923557bccb9b752fb568f2c5b118cf3415bf8e4a51499625cd1960b8283a78"
+        },
+        {
+          "texture": "textures/climb-left/loop/0001.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "02cb472ac2c2ffc9ca2de329c03e18b1d078f29376f9f029b6381f9abe27e4fb"
+        },
+        {
+          "texture": "textures/climb-left/loop/0002.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "86bd81d42ef1f4fadfac03dd95a64611a1ef31f96b75a456214e695c6ea29733"
+        },
+        {
+          "texture": "textures/climb-left/loop/0003.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "02cb472ac2c2ffc9ca2de329c03e18b1d078f29376f9f029b6381f9abe27e4fb"
+        }
+      ]
+    },
+    {
+      "id": "climb-left",
+      "phase": "end",
+      "loop": false,
+      "semantic": "climb-left",
+      "availability": "original",
+      "sourceGraph": "climb.left",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.left/C_Nomal",
+      "frames": [
+        {
+          "texture": "textures/climb-left/end/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "a0e8d8ec451dda8b522fca77989a07e1770c913e2b7462902da08428d29528db"
+        },
+        {
+          "texture": "textures/climb-left/end/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "cb1bc26a98bb87c0a1fcbb5a6b95c8d60b250b76562df539fdd9f97c029eb22d"
+        },
+        {
+          "texture": "textures/climb-left/end/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "8298e953f164c4d1e76cbf48a610302b7ecba4b22c146ac0c4c71f0582cc8f88"
+        }
+      ]
+    },
+    {
+      "id": "climb-right",
+      "phase": "start",
+      "loop": false,
+      "semantic": "climb-right",
+      "availability": "original",
+      "sourceGraph": "climb.right",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.right/A_Nomal",
+      "frames": [
+        {
+          "texture": "textures/climb-right/start/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "730b2033cab515b2f536ff367d22f92e0312b0fc0a77d0c67f113e08b5daa429"
+        },
+        {
+          "texture": "textures/climb-right/start/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "25d440b248afe992de958d5dd668fb7136331da04c1dc58ed200e613749b5011"
+        },
+        {
+          "texture": "textures/climb-right/start/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "6ab958763fa9f924b31a498d19394cfa2dcfa83d3c1b2c1218ff975aa9145363"
+        }
+      ]
+    },
+    {
+      "id": "climb-right",
+      "phase": "loop",
+      "loop": true,
+      "semantic": "climb-right",
+      "availability": "original",
+      "sourceGraph": "climb.right",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.right/B_Nomal",
+      "frames": [
+        {
+          "texture": "textures/climb-right/loop/0000.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "82bbd180eb49f56d83af3720c5e2147e58994b5416e1890b3ef7dbc348e81f58"
+        },
+        {
+          "texture": "textures/climb-right/loop/0001.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "fa4d53a4c02bae7beef27a386ec74a6e92d8271942611b08a757dd4e452ec054"
+        },
+        {
+          "texture": "textures/climb-right/loop/0002.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "b4054a6b1d9830b980c70885b8c7a6f12b102bb41060dbd7ecc1a8518fad4bd0"
+        },
+        {
+          "texture": "textures/climb-right/loop/0003.png",
+          "durationMs": 250,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "fa4d53a4c02bae7beef27a386ec74a6e92d8271942611b08a757dd4e452ec054"
+        }
+      ]
+    },
+    {
+      "id": "climb-right",
+      "phase": "end",
+      "loop": false,
+      "semantic": "climb-right",
+      "availability": "original",
+      "sourceGraph": "climb.right",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/MOVE/climb.right/C_Nomal",
+      "frames": [
+        {
+          "texture": "textures/climb-right/end/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "58261b1679bbcbde90b97839d08e4aa620bde282795d50e70484359b8a79b2c7"
+        },
+        {
+          "texture": "textures/climb-right/end/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "ec55094e46583d50468f8f3c16ce6b3cb7e774add783cbed2df89fd0f71e2eb8"
+        },
+        {
+          "texture": "textures/climb-right/end/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "4939eb64a4f5db21bcbe421b2656e694b24529d4c93e628222ab6a3f9124c140"
+        }
+      ]
+    },
+    {
+      "id": "rope-skipping",
+      "phase": "start",
+      "loop": false,
+      "semantic": "rope-skipping",
+      "availability": "original",
+      "sourceGraph": "ropeskipping",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/A",
+      "frames": [
+        {
+          "texture": "textures/rope-skipping/start/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "9a8e2ebb7f733d3fa462739819cc4e1b70a7b46c3827e146db638565304ecbbc"
+        },
+        {
+          "texture": "textures/rope-skipping/start/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "1bb7ef4e920f1cfa1f5b79285ff413b2118daaaa4363c34f555d589d73a21614"
+        },
+        {
+          "texture": "textures/rope-skipping/start/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "797a164cf914f974c743da695e4f5691a64be9b6695f23167833ab70c0c0fd44"
+        },
+        {
+          "texture": "textures/rope-skipping/start/0003.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "9620afb640111afb55d8e7457101ebe7eeaae578208ede3a7d6e011a070b590e"
+        },
+        {
+          "texture": "textures/rope-skipping/start/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "b6fafb050b68b0a4cd32882a53f195ecf12033d8d54fb09b521174ec862a93c5"
+        },
+        {
+          "texture": "textures/rope-skipping/start/0005.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "d995dd48a1185e6f0c7d8e50e0d2391cf641a5c424a26280d1ada7f219e78978"
+        }
+      ]
+    },
+    {
+      "id": "rope-skipping",
+      "phase": "loop",
+      "loop": true,
+      "semantic": "rope-skipping",
+      "availability": "original",
+      "sourceGraph": "ropeskipping",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/B/1",
+      "frames": [
+        {
+          "texture": "textures/rope-skipping/loop/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "cd23949f5f436164aa4306e1392914492c3d17eaaa9097c37c239d6d83611d34"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "dd75422a8173f24b6874e5c6511388f1b33b487f7f6f9225e65d9b17759d870d"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "6229a6b86c461802853c70029d09234b432c71ed0eb511685e2bcce9895d2ed4"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0003.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "126df748e7596ec035c050a454846ab96b230df632976203681d4ed3ab9ac148"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "29a36d323d62d4e8347a9319483e258878c76a9eb1847427f37a2538c571dd75"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0005.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "ddc047dbffdab2f895ce5ce1061bc90cd32e488dd5cac001cc4290f2d9e0ca65"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0006.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 6,
+          "sha256": "947f7a024612d477ad910462bf14dfda63994f5a556136e175bc839aa39565bf"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0007.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 7,
+          "sha256": "6229a6b86c461802853c70029d09234b432c71ed0eb511685e2bcce9895d2ed4"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0008.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 8,
+          "sha256": "126df748e7596ec035c050a454846ab96b230df632976203681d4ed3ab9ac148"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0009.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 9,
+          "sha256": "cd23949f5f436164aa4306e1392914492c3d17eaaa9097c37c239d6d83611d34"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0010.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 10,
+          "sha256": "7f5f1a4269d37c5f9eb2b886d7f4ec6d526af62244a52aa51b997303a3e0a02f"
+        },
+        {
+          "texture": "textures/rope-skipping/loop/0011.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 11,
+          "sha256": "013cab8ee0e3aa179f3a108602c25e873a50b9b70832f95ba663325cd56a2ae9"
+        }
+      ]
+    },
+    {
+      "id": "rope-skipping",
+      "phase": "end",
+      "loop": false,
+      "semantic": "rope-skipping",
+      "availability": "original",
+      "sourceGraph": "ropeskipping",
+      "sourceMood": "Nomal",
+      "sourceDirectory": "VPet-Simulator.Windows/mod/0000_core/pet/vup/WORK/RopeSkipping/Nomal/C",
+      "frames": [
+        {
+          "texture": "textures/rope-skipping/end/0000.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 0,
+          "sha256": "617b2417b5b79e98281a81fd6b3b698f5463bca555f362b7db89f15f48c5c1b1"
+        },
+        {
+          "texture": "textures/rope-skipping/end/0001.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 1,
+          "sha256": "7b692c47d09bd862b29bd4c4ef9651b99b441128f09794e782d8f8d97eda0150"
+        },
+        {
+          "texture": "textures/rope-skipping/end/0002.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 2,
+          "sha256": "d99b9f5833d40d92b215cea59756f1297ceff38a55aa5051b037b934f26e7a48"
+        },
+        {
+          "texture": "textures/rope-skipping/end/0003.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 3,
+          "sha256": "58d3633d7feb73f9a597f3576637c0c15a77bac442638d1390f4bb3ee9200d15"
+        },
+        {
+          "texture": "textures/rope-skipping/end/0004.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 4,
+          "sha256": "a50eb80916ab69e0585d9ffe5030919939fe9be310f3456222f1a9a5dac13167"
+        },
+        {
+          "texture": "textures/rope-skipping/end/0005.png",
+          "durationMs": 125,
+          "sourceSize": [
+            1000,
+            1000
+          ],
+          "trimOffset": [
+            0,
+            0
+          ],
+          "sourceFrame": 5,
+          "sha256": "19c1cecf6602f85fa67328eef426bdc44fd2992aac2e89bdf41b193cac8b464d"
+        }
+      ]
+    }
+  ],
+  "coordinateSystem": {
+    "source": "top-left",
+    "logicalSize": [
+      500,
+      500
+    ]
+  },
+  "hitRegions": {
+    "head": [
+      159,
+      16,
+      189,
+      178
+    ],
+    "body": [
+      166,
+      206,
+      163,
+      136
+    ]
+  },
+  "fallbacks": {
+    "default": "idle",
+    "listen": "idle"
+  },
+  "limitations": [
+    "listen reuses idle; no dedicated listening or gaze asset",
+    "no lip sync or independent eye layers",
+    "contact anchors and physical effort poses remain uncalibrated"
+  ]
+}

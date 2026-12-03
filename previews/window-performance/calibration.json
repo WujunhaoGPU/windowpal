@@ -1,0 +1,46 @@
+{
+  "stage": {
+    "width": 852,
+    "height": 393
+  },
+  "happy": {
+    "canvasHeightRatio": 0.82,
+    "centerX": 0.5,
+    "footAnchor": [
+      500,
+      970
+    ],
+    "sourceBBox": null,
+    "loopCount": 3,
+    "headPoseAngles": [
+      0,
+      5.44,
+      10.4,
+      10.4,
+      5.44,
+      0,
+      -2.27,
+      -7.78,
+      -9.42,
+      -9.42,
+      -9.42,
+      -2.27,
+      0
+    ],
+    "headPoseEvidence": "Original 13 Happy frames: relative orientation of the gold hair-clip stem, visually checked against the head; screen-right is positive.",
+    "headAngleScale": 1
+  },
+  "rope-skipping": {
+    "canvasHeightRatio": 0.82,
+    "centerX": 0.5,
+    "footAnchor": [
+      500,
+      970
+    ],
+    "sourceBBox": null,
+    "pitchDegrees": 3,
+    "landingPulseMs": 300,
+    "loopCount": 3
+  },
+  "frameOverrides": {}
+}

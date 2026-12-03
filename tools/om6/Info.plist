@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <key>CFBundleIdentifier</key><string>local.om6desk.probe</string>
+    <key>CFBundleName</key><string>OM6 Desk Probe</string>
+    <key>CFBundleExecutable</key><string>om6-probe</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>NSBluetoothAlwaysUsageDescription</key><string>发现桌面机器人的 DJI OM 6，并在你指定设备后测试云台动作。</string>
+</dict></plist>

@@ -1,0 +1,17 @@
+/upstream/
+/artifacts/
+/.runtime/
+/.build/
+/node_modules/
+.DS_Store
+xcuserdata/
+__pycache__/
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.mobileprovision
+*.xcarchive
+*.ipa
+*.log

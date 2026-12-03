@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>头部动作对照</title>
+<style>
+body{margin:12px;background:#151619;color:#eee;font:13px system-ui}h1{font-size:18px;margin:0 0 12px}.comparison{display:flex;gap:12px}.source{width:140px;flex-shrink:0}.source img{width:140px;background:#000;display:block}.source p{margin:6px 0 10px}.render{width:456px;height:480px;overflow:hidden}iframe{width:680px;height:716px;border:0;transform:scale(.67);transform-origin:top left}a{color:#ddd}
+</style>
+<h1>原帧与运行画面对照</h1>
+<div class="comparison">
+ <aside class="source">
+  <p>原 Happy F2 · 右峰</p>
+  <img src="assets/textures/happy/single/0002.png" alt="原图右峰">
+  <p>原 Happy F8 · 左峰</p>
+  <img src="assets/textures/happy/single/0008.png" alt="原图左峰">
+ </aside>
+ <div class="render"><iframe src="./?scene=happy&t=0.25" title="运行中的动作预览"></iframe></div>
+</div>
+<p>左侧为原始透明帧置于黑底；右侧为实际预览页面。窗口旋转及外围控件为有意新增，原角色图片不改画。</p>
+</html>

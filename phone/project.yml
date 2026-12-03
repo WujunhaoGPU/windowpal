@@ -1,0 +1,49 @@
+name: RobotFace
+options:
+  deploymentTarget:
+    iOS: "18.0"
+targets:
+  RobotFace:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - path: Resources/VPet
+        type: folder
+        buildPhase: resources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: 小小窗口
+        NSCameraUsageDescription: 用前置摄像头在手机上识别人脸位置，让机器人看向你。
+        NSLocalNetworkUsageDescription: 连接同一网络上的 Mac，接收表情并发送人脸位置。
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.localdeskrobot.Face
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: 5.0
+        GENERATE_INFOPLIST_FILE: NO
+  RobotFaceUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.localdeskrobot.Face.UITests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: RobotFace
+schemes:
+  RobotFace:
+    build:
+      targets:
+        RobotFace: all
+    test:
+      targets: [RobotFaceUITests]
