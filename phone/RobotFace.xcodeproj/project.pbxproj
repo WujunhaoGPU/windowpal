@@ -17,6 +17,7 @@
 		6C9A7BE01A95D17B81AFFCB8 /* PetScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23DA39E190E0363495F8354 /* PetScene.swift */; };
 		9C239DF1F4520AEBC250E3F3 /* RobotFaceUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD654F0B628DA3137096BB85 /* RobotFaceUITests.swift */; };
 		BBD57BA88C58B36A27C2DAB1 /* PetPerformanceLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74453291A421D8776D084A10 /* PetPerformanceLink.swift */; };
+		F02E96576A42F92155E15332 /* PetPerformanceCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4898D51AB89A50C976D56935 /* PetPerformanceCatalog.swift */; };
 		F19FE3670D4C5D1A4057FA8B /* PetAssetCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7394E0DEAB447CD874209458 /* PetAssetCatalog.swift */; };
 /* End PBXBuildFile section */
 
@@ -32,6 +33,7 @@
 
 /* Begin PBXFileReference section */
 		4121A22B412A34A5CD7DBB4D /* RobotConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RobotConnection.swift; sourceTree = "<group>"; };
+		4898D51AB89A50C976D56935 /* PetPerformanceCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetPerformanceCatalog.swift; sourceTree = "<group>"; };
 		4A7AF6E9CBBF68227A552901 /* RobotFace.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RobotFace.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		545109130ECACF429F93EB76 /* PetWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetWindowView.swift; sourceTree = "<group>"; };
 		7394E0DEAB447CD874209458 /* PetAssetCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetAssetCatalog.swift; sourceTree = "<group>"; };
@@ -74,6 +76,7 @@
 				A97F33D00028754F9471DCB0 /* PetAnimationPlayer.swift */,
 				7394E0DEAB447CD874209458 /* PetAssetCatalog.swift */,
 				A7879BCFF6BB552EB13FA819 /* PetModels.swift */,
+				4898D51AB89A50C976D56935 /* PetPerformanceCatalog.swift */,
 				74453291A421D8776D084A10 /* PetPerformanceLink.swift */,
 				D23DA39E190E0363495F8354 /* PetScene.swift */,
 			);
@@ -199,6 +202,7 @@
 				20F9D771F012D43FB4F1DEE7 /* PetAnimationPlayer.swift in Sources */,
 				F19FE3670D4C5D1A4057FA8B /* PetAssetCatalog.swift in Sources */,
 				059C9771B76DB036A3833D77 /* PetModels.swift in Sources */,
+				F02E96576A42F92155E15332 /* PetPerformanceCatalog.swift in Sources */,
 				BBD57BA88C58B36A27C2DAB1 /* PetPerformanceLink.swift in Sources */,
 				6C9A7BE01A95D17B81AFFCB8 /* PetScene.swift in Sources */,
 				0157D3123F655E35F5465DC2 /* PetWindowView.swift in Sources */,

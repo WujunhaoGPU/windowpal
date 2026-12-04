@@ -6,6 +6,18 @@ A desktop companion living in your iPhone screen, with VPet animations and synch
 
 这是一个独立的实验项目，由 iPhone 原生应用、Mac 动作调度服务和 OM6 蓝牙执行器组成。不是 VPet、DJI 或其他项目的官方产品。
 
+## 互动目标
+
+已确认的[角色与云台互动目标](docs/CHARACTER_GIMBAL_INTERACTION_GOALS.md)描述最终体验：动作从当前位置衔接，角色容忍一定倾斜，影响活动时才调整；走路呈现有阻力的天平效果。目标与当前实现、实测进度分别记录。
+
+## 云台数据采集
+
+设备冷却后，双击 `采集云台数据.command` 进行 60 秒只读采集，不发送运动或回中命令。支持位置、温度、异常、电量和手柄查询，未验证字段明确保留为未知。实测步骤、字段证据和报告位置见 [OM6 遥测说明](docs/OM6_TELEMETRY.md)。
+
+## 动作验收网页
+
+启动 `./运行桌宠联动.command` 后，打开 [本机动作验收台](http://127.0.0.1:18767/)：选动作、查看原图、调节幅度/早晚、联动重播与停止。参数只在下次演出生效；当前版本取消每次动作前的试转与完成后的统一回位，使用本机已验证的运动换算参数。12 组动作已完成一次完整实体演示，快速动作同步仍在调校；详细记录见 [完整互动与验收](docs/VPET_FULL_INTERACTIONS.md)。
+
 ## 实机演示
 
 [![WindowPal 实机演示：iPhone 桌宠与 DJI OM 6 联动](docs/media/windowpal-demo.jpg)](https://github.com/WujunhaoGPU/windowpal/blob/main/docs/media/windowpal-demo.mp4)
@@ -14,14 +26,15 @@ A desktop companion living in your iPhone screen, with VPet animations and synch
 
 ## 已实现
 
-- VPet 原版角色的待机、散步、摸头、思考、睡觉、开心、攀边和跳绳。
+- 12 组原版互动：左右爬墙、顶部攀爬、下落站稳、走路/快走、躲藏/探头、跳绳、蹲坐/起身、擦玻璃、玩水/泡泡、摸头/身体、提起/拖放、开心/音乐。
+- 手机菜单可逐项选择，也可运行完整串联与“探头 → 爬墙 → 落地”。
 - 横屏为主的原生 SpriteKit 场景，轻点角色互动，轻点空白处打开菜单。
 - 开心：沿原动画 1.875 秒周期、约 10° 头部摆幅进行实体横滚跟随。
 - 跳绳：按原帧落地事件触发短促俯仰。
-- iPhone Core Motion 姿态回传、轴向标定、动作回中、取消和超时停止。
+- iPhone Core Motion 姿态回传、已验证的轴向/速度参数、从当前位置开始的相对动作、取消和超时停止。
 - 可选的 Codex 任务状态桥与旧版固定动作演示。
 
-**当前是经过单套设备实测的原型。** 动作存在跟随延迟和换向误差，不是逐帧精确同步；每次联动仍会短程标定。语音管家、持久日程和共同记忆尚未实现。
+**当前版本已完成单套设备联动演示，并按实测调整走路、探头、攀爬落地、中央平衡及泡泡边缘。用户已认可动画阶段基本完成；逐项记录和仍待验证的边界见[验收记录](docs/VPET_FULL_INTERACTIONS.md)。** 动作存在跟随延迟和换向误差，不是逐帧精确同步；联动不再每次试转或统一回位；启动需要与设备及夹持方向相符的本机运动参数。语音管家、持久日程和共同记忆尚未实现。
 
 角色和原动画来自 [VPet / 虚拟桌宠模拟器](https://github.com/LorisYounger/VPet)，动画版权归虚拟主播模拟器制作组。素材的独立授权、来源与完整条款随仓库保留，见 [第三方说明](THIRD_PARTY_NOTICES.md)。
 
@@ -44,6 +57,8 @@ python3 scripts/preview_vpet.py
 ## 真机联动
 
 需要 macOS、Node.js 22+、Python 3、完整 Xcode、XcodeGen、iOS 18+ 的 iPhone 和 DJI OM 6。手机与 Mac 使用同一受信任局域网；当前通信是带配对令牌的本地 WebSocket，没有 TLS。
+
+无试转版本需要本机 `.runtime/om6-motion-profile.json`（或 `OM6_MOTION_PROFILE` 指定路径）。该文件保存已验证的轴向、速度换算、界面方向与设备散列，不随仓库发布；缺失或设备不匹配时仅拒绝运动动作，静止动作仍可使用，不能直接拿其他设备的参数试运行。当前测试设备已从此前认可的开心/跳绳实机记录提取参数。换手机、夹持或云台模式后须重新核验；横屏方向不匹配会拒绝运动。
 
 **外部驱动依赖：** OM6 编译仍使用一个未在本仓库分发的固定上游 checkout。其许可尚待明确，详见 [第三方说明](THIRD_PARTY_NOTICES.md#external-om6-protocol-implementation)。本仓库不发布包含该依赖的编译产物。
 
@@ -80,12 +95,15 @@ python3 phone/deploy.py --device YOUR_IPHONE_UDID --team YOUR_TEAM_ID --url ws:/
 
 手机需开启开发者模式并信任开发者；首次本地网络提示请选择允许。联动服务使用同一主机的 **18766** 端口，状态服务使用 **18765**。相机不是动作联动的必要条件。
 
-夹稳手机、放稳云台并断开 DJI Mimo，打开「小小窗口」，点空白处选择「开心」或「跳绳」。Mac 也可以执行：
+启动脚本会确认本次手机是否夹稳；自动终端启动须显式提供 `OM6_READY=1`。放稳云台并断开 DJI Mimo，打开「小小窗口」，点空白处选择任一动作或「全部动作依次演示」。长按角色可拖动，松手落地。Mac 也可以执行：
 
 ```sh
 python3 scripts/pet_performance.py status
-python3 scripts/pet_performance.py happy
-python3 scripts/pet_performance.py rope
+python3 scripts/pet_performance.py list
+python3 scripts/pet_performance.py happy --wait
+python3 scripts/pet_performance.py rope --wait
+python3 scripts/pet_performance.py boundary-tour --wait
+python3 scripts/pet_performance.py all --wait
 python3 scripts/pet_performance.py stop
 ```
 
@@ -98,19 +116,19 @@ python3 scripts/pet_performance.py stop
 | `phone/Sources/Pet/PetAnimationPlayer.swift` | 原帧时长、A/B/C 分段与循环 |
 | `phone/Sources/Pet/PetScene.swift` | 场景、触摸和动作进度 |
 | `phone/Sources/Pet/PetPerformanceLink.swift` | 手机姿态采集与 Wi-Fi 消息 |
-| `brain/performance-curve.mjs` | 头部轨迹与落地脉冲 |
-| `brain/performance.mjs` | 准备、标定、播放、反馈和停止 |
+| `phone/Resources/VPet/performances.json` | 手机与 Mac 共用的动作、接触锚点、时间线与事件 |
+| `brain/performance-director.mjs` | 标定、执行权、反馈跟随、取消和停止确认 |
+| `brain/performance.mjs` | HTTP/WebSocket 与真实 BLE 子进程适配 |
 | `tools/om6/service/Servo.swift` | 常驻蓝牙、指令回执和独立期限 |
 | `tools/assets/` | 原版素材选取、导入与来源校验 |
 | `previews/window-performance/` | 不连接硬件的动作预览 |
 
-目前动作标记在手机、Mac 和网页中仍有重复，尚未整理成统一的声明式动作库。
+手机和 Mac 读取同一份声明式动作库，由 `tools/assets/build_performances.py` 按原帧时长生成并校验版本。旧网页保留为开心/跳绳历史预览，不作为本次联动验收入口。
 
 ## 验证与记录
 
 ```sh
-npm test
-python3 -m unittest discover -s tools/assets -p 'test_*.py' -v
+python3 scripts/check-performances.py --build-driver
 ```
 
 这些自动检查不驱动硬件，也不替代真机验收。

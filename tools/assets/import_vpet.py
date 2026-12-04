@@ -66,6 +66,22 @@ def ordered_frames(paths: list[str]) -> list[str]:
     return ordered
 
 
+def selected_frames(paths: list[str], groups: list[str] | None = None) -> list[str]:
+    """Explicitly reviewed sub-sequences, e.g. FLA landing then FLB standing up.
+
+    Keep strict numeric validation inside each group; never silently interleave
+    two sequences whose frame numbers both start at zero.
+    """
+    if groups is None:
+        return ordered_frames(paths)
+    result = []
+    for group in groups:
+        result.extend(ordered_frames([p for p in paths if PurePosixPath(p).name.startswith(group + "_")]))
+    if len(result) != len(paths) or len(set(result)) != len(paths) or set(result) != set(paths):
+        raise ValueError("Reviewed frame groups must cover every source frame exactly once")
+    return result
+
+
 def tree_entries(repo: Path, commit: str) -> dict[str, str]:
     result = {}
     for row in git(repo, "ls-tree", "-rz", commit).split(b"\0"):
@@ -142,15 +158,16 @@ def import_pack(repo: Path, ref: str, selection: dict, output: Path) -> dict:
                 ancestor = ancestor.parent
             paths = [path for path in tree if str(PurePosixPath(path).parent) == relative
                      and path.lower().endswith(".png")]
-            paths = ordered_frames(paths)
+            groups = action.get("frameGroups", {}).get(phase)
+            paths = selected_frames(paths, groups)
             frames = []
             sizes = set()
-            for path in paths:
+            for ordinal, path in enumerate(paths):
                 number, duration = frame_number_and_duration(path)
                 data = checked_source(repo, path, tree)
                 size = png_size(data)
                 sizes.add(tuple(size))
-                texture = f"textures/{action_id}/{phase}/{number:04d}.png"
+                texture = f"textures/{action_id}/{phase}/{ordinal:04d}.png"
                 resources[texture] = data
                 digest = hashlib.sha256(data).hexdigest()
                 frames.append({"texture": texture, "durationMs": duration,

@@ -1,6 +1,6 @@
 # VPet 精选素材导入
 
-本工具将固定 Git 快照中的原版 PNG 复制为 iPhone 资源，生成播放器索引，不重新采样图片、不裁透明边、不丢帧、不改变毫秒时长。首包为 116 张 PNG；当前加入跳绳后共 140 张 1000×1000 PNG、11 个语义动作、27 个分段。这里尚未生成 Xcode 编译图集：首阶段使用文件夹资源方便核验，后续可在同一 manifest 契约下增加图集构建。
+本工具将固定 Git 快照中的原版 PNG 复制为 iPhone 资源，生成播放器索引，不重新采样图片、不裁透明边、不丢帧、不改变毫秒时长。首包为 116 张 PNG；当前完整互动包共 546 张 1000×1000 PNG、29 个资产入口、79 个分段；其中 listen 为显式别名。这里尚未生成 Xcode 编译图集：首阶段使用文件夹资源方便核验，后续可在同一 manifest 契约下增加图集构建。
 
 ## 重现与校验
 
@@ -26,7 +26,7 @@ python3 -m unittest discover -s tools/assets -p 'test_*.py' -v
 - phase 为 `start / loop / end / single`；B 段的 `loop=true`。没有 A/B/C 的待机原序列保留为 `single` 并允许循环。
 - 每帧 `texture: String`、`durationMs: Int`、`sourceSize: [width,height]`、`trimOffset: [x,y]`；当前 offset 均为 `[0,0]`。还有源帧编号和 SHA256 可供验收。
 - `sourceSize` 当前是 1000×1000 像素；`coordinateSystem.logicalSize` 是原程序的 500×500 逻辑坐标。头／身体触摸区来自随包保存的 `source/vup.lps`，不要混淆两套单位。
-- 未生成 `contactAnchors`：足底和扶框姿势需结合实际舞台做人工校准，不能把不透明像素边界当成可信物理接触点。
+- 场景接触锚点位于同目录 `performances.json` 的 `anchors`，以屏幕比例和源像素坐标表示。墙、顶、隐藏和提起参考原版 vup.lps，并经过原图检查；不按每帧 alpha 边界重新居中。
 
 | ID | 原动作 | 分段 | 循环段时长 |
 | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ python3 -m unittest discover -s tools/assets -p 'test_*.py' -v
 | climb-right | MOVE/climb.right，Nomal | start / loop / end | 1000 ms |
 | rope-skipping | RopeSkipping | start / loop / end | 1500 ms |
 
-`listen` 标记 `availability: "fallback"` 和 `aliasOf: "idle"`，共享 idle 的 PNG。它没有新增聆听姿势、眼神跟随或口型，后续美术不能因为动作 ID 已存在而跳过验收。扶框发力、支撑、站稳也仍未补绘。
+`listen` 标记 `availability: "fallback"` 和 `aliasOf: "idle"`，共享 idle 的 PNG。它没有新增聆听姿势、眼神跟随或口型，后续美术不能因为动作 ID 已存在而跳过验收。新增互动使用原图组合，未伪造专门聆听或独立眼神姿态。
 
 ## 来源、授权和验证
 
@@ -51,3 +51,16 @@ python3 -m unittest discover -s tools/assets -p 'test_*.py' -v
 素材属于 **虚拟主播模拟器制作组 / VPet**，仓库：<https://github.com/LorisYounger/VPet>。代码为 Apache-2.0，但原版动画另按 upstream README 的授权条款。原版非商用使用需注明来源并链接项目；分发需保留完整授权信息，不可对动画文件分发收费。商用另有首次明显展示、可访问来源页、联系作者等条件。第三方 Workshop 素材不在本包中。随包保留完整 upstream README 与代码 LICENSE；应用的素材来源页仍须展示来源和链接。
 
 不应把 16.72 MB 文件大小误当作运行时内存。116 张完整 RGBA 1000×1000 图像全部解码约 464 MB（约 443 MiB），尚未计入纹理和对象开销。只保留当前动作和少量邻接动作的纹理；首轮以原分辨率检查清晰度后再决定是否缩放或打图集。当前未做真机内存与能耗结论。
+
+## 完整互动包
+
+新增资产包括顶部攀爬与下落（左右）、快走（左右）、侧边 Main/Rise（左右）、Squat、WorkClean、PlayWater、Bubbles、Touch_Body、Raised_Static/Dynamic 和 Music。准确的心情、变体和原目录见 `selection.json`；每个输出的原路径、毫秒时长和哈希见 `source-index.json`。完整动作组合与上机方法见 [逐项验收表](../../docs/VPET_FULL_INTERACTIONS.md)。
+
+下落 C 包含 FLA→FLB 或 FRA→FRB 两套从零编号的序列，`frameGroups` 明确分组顺序；组内仍校验连续编号和时长，不能将两组按帧号混排。
+
+```sh
+python3 tools/assets/build_performances.py
+python3 scripts/check-performances.py
+```
+
+生成器读取真实分段时长，再生成 25 个演出（含拖动/放下两个隐藏入口和边缘串联）。手机和 Mac 共用其 revision，版本不一致时拒绝联动。PNG 总字节约 84 MB；不是全部同时解码，纹理缓存仍有上限。实机内存、长时间能耗与多设备夹持尚待验收。

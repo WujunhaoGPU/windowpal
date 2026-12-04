@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from import_vpet import (PLANNED_COMMIT, checked_source, frame_number_and_duration,
-                         git_blob_sha, ordered_frames, png_size, safe_path,
+                         git_blob_sha, ordered_frames, selected_frames, png_size, safe_path,
                          touch_regions, validate_pack)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,6 +27,12 @@ class ConversionBoundaries(unittest.TestCase):
                       ["a_0_125.png", "a_2_125.png"], ["a_1_125.png"], []]:
             with self.subTest(paths=paths), self.assertRaises(ValueError):
                 ordered_frames(paths)
+
+    def test_reviewed_landing_and_stand_up_groups_do_not_interleave(self):
+        paths = ["FLA_0_125.png", "FLB_0_125.png", "FLA_1_500.png", "FLB_1_125.png"]
+        self.assertEqual(selected_frames(paths, ["FLA", "FLB"]), [paths[0], paths[2], paths[1], paths[3]])
+        with self.assertRaises(ValueError): selected_frames(paths, ["FLA"])
+        with self.assertRaises(ValueError): selected_frames(paths, ["FLA", "FLA", "FLB"])
 
     def test_malformed_or_zero_duration_is_rejected(self):
         for path in ["frame.png", "frame_000_0.png", "frame_001_-100.png"]:
@@ -61,16 +67,19 @@ class RealPackContract(unittest.TestCase):
 
     def test_bundle_integrity_and_pinned_commit(self):
         self.assertEqual(self.manifest["source"]["commit"], PLANNED_COMMIT)
-        self.assertEqual(validate_pack(PACK), {"clips": 27, "uniquePNGs": 140})
+        self.assertEqual(validate_pack(PACK), {"clips": 79, "uniquePNGs": 546})
 
     def test_all_requested_actions_and_original_phase_boundaries(self):
         groups = {}
         for clip in self.manifest["clips"]:
             groups.setdefault(clip["id"], []).append(clip["phase"])
         self.assertEqual(set(groups), {"idle", "walk-left", "walk-right", "pat", "think", "sleep",
-                                       "happy", "listen", "climb-left", "climb-right", "rope-skipping"})
+                                       "happy", "listen", "climb-left", "climb-right", "rope-skipping",
+             "climb-top-left", "climb-top-right", "fall-left", "fall-right", "walk-fast-left", "walk-fast-right",
+             "hide-left-main", "hide-left-rise", "hide-right-main", "hide-right-rise", "squat", "clean",
+             "water", "bubbles", "touch-body", "raised", "raised-moving", "music"})
         for action, phases in groups.items():
-            self.assertEqual(phases, ["single"] if action in {"idle", "happy", "listen"}
+            self.assertEqual(phases, ["single"] if action in {"idle", "happy", "listen", "raised-moving"}
                              else ["start", "loop", "end"])
 
     def test_each_png_matches_its_recorded_git_blob_and_duration(self):

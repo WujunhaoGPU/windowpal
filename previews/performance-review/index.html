@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>WindowPal · 动作验收</title><link rel="stylesheet" href="/styles.css"><script type="module" src="/app.js"></script></head>
+<body>
+<main>
+  <header><div><p class="eyebrow">WINDOWPAL · 窗伴</p><h1>动作验收</h1></div><span id="connection" class="badge" role="status">正在连接…</span></header>
+  <div id="error" role="alert" hidden></div>
+  <section class="selection" aria-label="选择动作">
+    <label for="action">当前动作 <span id="action-index"></span></label>
+    <div class="select-row"><select id="action" disabled></select><button id="previous" aria-label="上一个动作">上一项</button><button id="next" aria-label="下一个动作">下一项</button></div>
+  </section>
+  <section class="execution" aria-label="实体联动控制">
+    <div class="transport"><button id="play" class="primary" disabled>联动重播</button><button id="cancel" disabled>结束并收稳</button><button id="stop" class="danger" disabled>立即停止</button></div>
+    <div class="phase-row"><strong id="phase" role="status">等待连接</strong><span id="phase-detail">每次重播沿用现有试转流程</span></div>
+  </section>
+  <div class="workspace">
+    <section class="visual">
+      <div class="section-heading"><h2>原动画预览</h2><span id="preview-mode">本地预览</span></div>
+      <div class="stage" id="stage"><img id="pet" alt="VPet 萝莉斯原版动画" draggable="false" hidden><span id="loading">正在读取原图…</span></div>
+      <div class="scrubber"><label class="sr-only" for="timeline">原动画播放位置</label><input type="range" id="timeline" min="0" max="1" step="0.001" value="0"><output id="time" for="timeline">0.0 / 0.0 秒</output></div>
+      <div class="preview-actions"><button id="preview">只看动画</button><p id="stage-info">原版 PNG 序列帧</p></div>
+      <p class="hint">按手机上报进度显示原动画；实际位置、边缘特效以 iPhone 为准。</p>
+    </section>
+    <section class="adjustments" aria-labelledby="adjust-title">
+      <div class="section-heading"><h2 id="adjust-title">OM6 跟随调节</h2><button id="reset" class="text-button">恢复默认</button></div>
+      <p id="strategy" class="strategy"></p>
+      <div class="field"><label for="rollScale">左右幅度</label><output id="rollScale-value" for="rollScale">100%</output><input id="rollScale" type="range" min="0" max="100" step="5" value="100"></div>
+      <div class="field"><label for="pitchScale">俯仰幅度</label><output id="pitchScale-value" for="pitchScale">100%</output><input id="pitchScale" type="range" min="0" max="100" step="5" value="100"></div>
+      <div class="field"><label for="offsetMs">动作早晚</label><output id="offsetMs-value" for="offsetMs">原设定</output><input id="offsetMs" type="range" min="-200" max="200" step="10" value="0"><div class="range-labels"><span>晚 200 ms</span><span>早 200 ms</span></div></div>
+      <p class="hint">幅度相对当前设定，调到 0% 仍保留准备试转。修改在下一次重播生效。</p>
+      <div class="save-row"><button id="save">保存参数</button><span id="saved" role="status">使用默认参数</span></div>
+    </section>
+  </div>
+  <section class="measurement" aria-labelledby="measurement-title">
+    <div class="section-heading"><h2 id="measurement-title">本次实测</h2><div class="axis-tabs" role="group" aria-label="曲线轴向"><button data-axis="roll" aria-pressed="true">左右</button><button data-axis="pitch" aria-pressed="false">俯仰</button></div></div>
+    <div class="legend"><span class="original">原动作参考 · 虚线</span><span class="target">调后目标 · 点线</span><span class="actual">手机实测 · 实线</span></div>
+    <div class="chart-wrap"><canvas id="chart" aria-label="动作参考、调后目标与手机实测角度随时间变化"></canvas><p id="chart-empty">点击「联动重播」后，准备、演出和收稳都会记录在这里。</p></div>
+    <div class="metrics" aria-live="off"><div><span>当前实测</span><strong id="actual-value">—</strong></div><div><span>演出平均误差</span><strong id="rms">—</strong></div><div><span>演出最大误差</span><strong id="max-error">—</strong></div><div><span>停止回执</span><strong id="stopped">—</strong></div></div>
+    <p class="hint">误差按所选轴、正式演出期间的调后目标计算；准备与收稳另用底色标出。</p>
+    <div class="bottom-actions"><button id="export">导出本次记录</button><button id="all" disabled>整套演示 · 22 项</button></div>
+  </section>
+  <footer><span>角色与原动画来自 VPet</span><a href="https://github.com/LorisYounger/VPet" target="_blank" rel="noreferrer">素材来源</a><span>仅本机验收</span></footer>
+</main>
+</body></html>

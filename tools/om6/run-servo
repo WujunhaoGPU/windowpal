@@ -14,7 +14,7 @@ if ! git -C "$src" diff --quiet "$pin" -- Sources/Protocol Sources/Gimbal/Gimbal
     exit 1
 fi
 mkdir -p "$build"
-inputs=("$here/ProbeCommand.swift" "$here/ProbeSequence.swift" "$here/ProbeRollStream.swift" "$here/service/Servo.swift" "$src"/Sources/Protocol/{CRC8,CRC16,DUMLConstants,DUMLPacket,DUMLPacketBuilder,DUMLPacketParser}.swift "$src"/Sources/Gimbal/{GimbalCommand,GimbalTypes}.swift)
+inputs=("$here/ProbeCommand.swift" "$here/ProbeSequence.swift" "$here/ProbeRollStream.swift" "$here/service/Servo.swift" "$here/service/TelemetryPoller.swift" "$src"/Sources/Protocol/{CRC8,CRC16,DUMLConstants,DUMLPacket,DUMLPacketBuilder,DUMLPacketParser}.swift "$src"/Sources/Gimbal/{GimbalCommand,GimbalTypes}.swift)
 exe="$build/om6-servo"
 for input in "${inputs[@]}" "$here/Info.plist" "$0"; do
     if [[ ! -x "$exe" || "$input" -nt "$exe" ]]; then
@@ -29,5 +29,9 @@ for input in "${inputs[@]}" "$here/Info.plist" "$0"; do
         break
     fi
 done
+if [[ "${1:-}" == "--build-only" ]]; then
+    echo "OM6 servo compiled; Bluetooth was not opened."
+    exit 0
+fi
 export OM6_LOG_DIRECTORY="$root/.runtime/om6"
 exec "$exe" "$@"

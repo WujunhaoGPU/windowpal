@@ -18,7 +18,7 @@ private final class PetWindowModel: ObservableObject {
     }
 
     func walk() {
-        scene.setActivity(walkRight ? .walkRight : .walkLeft)
+        scene.requestPerformance(walkRight ? "walk-right" : "walk-left")
         walkRight.toggle()
     }
 
@@ -37,7 +37,7 @@ struct PetWindowView: View {
     @StateObject private var pet = PetWindowModel()
     @StateObject private var link = RobotConnection()
     @State private var camera = FrontCamera()
-    @State private var performanceLink = PetPerformanceLink()
+    @StateObject private var performanceLink = PetPerformanceLink()
     @State private var settings = ProcessInfo.processInfo.arguments.contains("--settings")
     @State private var actions = false
     @State private var openSettingsAfterMenu = false
@@ -49,7 +49,7 @@ struct PetWindowView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let trackingDisabledForLaunch = ProcessInfo.processInfo.environment["ROBOT_TRACKING"] == "0"
 
-    private var activityLabel: String { paused ? "已暂停" : pet.status.activityLabel }
+    private var activityLabel: String { paused ? "已暂停" : pet.status.message }
 
     var body: some View {
         ZStack {
@@ -65,7 +65,7 @@ struct PetWindowView: View {
                 .accessibilityAction { actions = true }
                 .accessibilityAction(named: "打开互动菜单") { actions = true }
                 .accessibilityAction(named: "摸摸") {
-                    if !paused { pet.scene.setActivity(.touch) }
+                    if !paused { pet.scene.requestPerformance("touch-head") }
                 }
             if let error = pet.status.resourceError {
                 VStack(spacing: 16) {
@@ -86,12 +86,17 @@ struct PetWindowView: View {
             let trackingBinding = $tracking
             let cameraStatusBinding = $cameraStatus
             let trackingDisabled = trackingDisabledForLaunch
-            performanceLink.onPrepare = { [weak scene = pet.scene] action in scene?.preparePerformance(action) }
-            performanceLink.onPlay = { [weak scene = pet.scene] action in scene?.setActivity(action) }
-            performanceLink.onStop = { [weak scene = pet.scene] in scene?.setActivity(.idle) }
-            pet.scene.onPerformancePose = { [weak performanceLink] activity, progress, roll, pitch in
-                performanceLink?.setPose(activity, progress, roll, pitch)
+            performanceLink.onFreeze = { [weak scene = pet.scene] in scene?.freezePerformance() }
+            performanceLink.onPrepare = { [weak scene = pet.scene] action in scene?.preparePerformance(action) ?? false }
+            performanceLink.onPositionContext = { [weak scene = pet.scene] in scene?.positionContext() ?? [:] }
+            performanceLink.onEntryOffset = { [weak scene = pet.scene] action in scene?.entryOffsetMs(action) ?? 0 }
+            performanceLink.onPlay = { [weak scene = pet.scene] action, entry in scene?.playPerformance(action, startAtMs: entry) }
+            performanceLink.onStop = { [weak scene = pet.scene] in scene?.stopPerformance() }
+            pet.scene.onPerformanceState = { [weak performanceLink] activity, progress, roll, pitch, state in
+                performanceLink?.setPose(activity, progress, roll, pitch, state)
             }
+            pet.scene.onRequestPerformance = { [weak performanceLink] action in performanceLink?.request(action) ?? false }
+            pet.scene.onCancelPerformance = { [weak performanceLink] in performanceLink?.cancel() }
             pet.scene.onBackgroundTap = { actionsBinding.wrappedValue = true }
             camera.report = { [weak scene = pet.scene, weak connection = link] point in
                 guard foregroundBinding.wrappedValue, trackingBinding.wrappedValue,
@@ -104,12 +109,6 @@ struct PetWindowView: View {
             synchronizeActivity()
         }
         .onDisappear {
-            performanceLink.onPrepare = { [weak scene = pet.scene] action in scene?.preparePerformance(action) }
-            performanceLink.onPlay = { [weak scene = pet.scene] action in scene?.setActivity(action) }
-            performanceLink.onStop = { [weak scene = pet.scene] in scene?.setActivity(.idle) }
-            pet.scene.onPerformancePose = { [weak performanceLink] activity, progress, roll, pitch in
-                performanceLink?.setPose(activity, progress, roll, pitch)
-            }
             pet.scene.onBackgroundTap = nil
             camera.report = nil
             camera.reportStatus = nil
@@ -127,7 +126,10 @@ struct PetWindowView: View {
         .onChange(of: reduceMotion) { _, value in pet.scene.setReducedMotion(value) }
         .onChange(of: paused) { _, _ in synchronizeActivity() }
         .onChange(of: settings) { _, _ in synchronizeActivity() }
-        .onChange(of: actions) { _, _ in synchronizeActivity() }
+        .onChange(of: actions) { _, open in
+            if open { performanceLink.cancel() }
+            synchronizeActivity()
+        }
         .onChange(of: openSettingsAfterMenu) { _, _ in synchronizeActivity() }
         .onChange(of: tracking) { _, enabled in
             if !enabled || trackingDisabledForLaunch {
@@ -146,11 +148,15 @@ struct PetWindowView: View {
                 openSettingsAfterMenu = false
             }
         }) {
-            PetInteractionMenu(activityLabel: activityLabel, paused: paused, select: { activity in
+            PetInteractionMenu(activityLabel: activityLabel, paused: paused,
+                performances: pet.scene.performanceCatalog?.actions.filter { $0.hidden != true } ?? [],
+                linkStatus: performanceLink.status,
+                perform: { name in
+                    paused = false; pet.scene.requestPerformance(name); actions = false
+                }, stop: { performanceLink.cancel(emergency: true); pet.scene.stopPerformance(); actions = false }, select: { activity in
                 paused = false
-                if ![PetActivity.happy, .ropeSkipping].contains(activity) || !performanceLink.request(activity.rawValue) {
-                    pet.scene.setActivity(activity)
-                }
+                if activity == .touch { pet.scene.requestPerformance("touch-head") }
+                else { performanceLink.cancel(); pet.scene.setActivity(activity) }
                 actions = false
             }, walk: {
                 paused = false
@@ -169,7 +175,7 @@ struct PetWindowView: View {
     private func synchronizeActivity() {
         let stageActive = foreground && !paused && !settings && !actions && !openSettingsAfterMenu
         pet.scene.setActive(stageActive)
-        performanceLink.setActive(stageActive, address: link.address, token: link.token)
+        performanceLink.setActive(foreground && !settings, address: link.address, token: link.token)
         camera.setActive(stageActive && tracking && !trackingDisabledForLaunch)
     }
 }
@@ -177,6 +183,10 @@ struct PetWindowView: View {
 private struct PetInteractionMenu: View {
     let activityLabel: String
     let paused: Bool
+    let performances: [PetPerformance]
+    let linkStatus: String
+    let perform: (String) -> Void
+    let stop: () -> Void
     let select: (PetActivity) -> Void
     let walk: () -> Void
     let togglePause: () -> Void
@@ -184,9 +194,7 @@ private struct PetInteractionMenu: View {
     @Environment(\.dismiss) private var dismiss
     private let choices: [(PetActivity, String, String)] = [
         (.idle, "待机", "sun.max"), (.sleep, "睡觉", "moon"),
-        (.think, "思考", "ellipsis.bubble"), (.happy, "开心", "sparkles"),
-        (.ropeSkipping, "跳绳", "figure.jumprope"),
-        (.climb, "攀边", "arrow.up.left.and.arrow.down.right")
+        (.think, "思考", "ellipsis.bubble")
     ]
 
     var body: some View {
@@ -207,6 +215,20 @@ private struct PetInteractionMenu: View {
                 } header: {
                     Text(activityLabel).accessibilityIdentifier("pet.status")
                 }
+                Section("完整演示") {
+                    Text(linkStatus).foregroundStyle(.secondary)
+                    Button("全部动作依次演示") { perform("all") }.accessibilityIdentifier("pet.performance.all")
+                    Button("立即停止", role: .destructive, action: stop).accessibilityIdentifier("pet.performance.stop")
+                }
+                ForEach(Array(Set(performances.map(\.group))).sorted(), id: \.self) { group in
+                    Section([0:"串联演示",1:"左右爬墙",2:"顶部攀爬",3:"下落站稳",4:"走路与快走",5:"躲藏与探出",6:"跳绳",7:"蹲坐与起身",8:"打扫",9:"玩水与泡泡",10:"触摸回应",11:"提起与放下",12:"开心与音乐"][group] ?? "互动") {
+                        ForEach(performances.filter { $0.group == group }, id: \.id) { action in
+                            Button(action.label) { perform(action.id) }
+                                .frame(minHeight: 44)
+                                .accessibilityIdentifier("pet.performance." + action.id)
+                        }
+                    }
+                }
                 Section {
                     Button(action: togglePause) {
                         Label(paused ? "继续活动" : "暂停活动", systemImage: paused ? "play.fill" : "pause.fill")
@@ -219,6 +241,9 @@ private struct PetInteractionMenu: View {
             }
             .navigationTitle("一起做点什么").navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("停止", role: .destructive, action: stop).accessibilityIdentifier("pet.stop")
+                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("回到窗口") { dismiss() }.accessibilityIdentifier("pet.dismiss")
                 }

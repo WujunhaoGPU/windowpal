@@ -1,0 +1,5463 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "fe7276d66122e8da986fa799244bf1989edab41a",
+  "anchors": {
+    "center": [
+      0.5,
+      0,
+      500,
+      970
+    ],
+    "current": [
+      0.5,
+      0,
+      500,
+      970
+    ],
+    "left-ground": [
+      0,
+      0,
+      160,
+      970
+    ],
+    "right-ground": [
+      1,
+      0,
+      840,
+      970
+    ],
+    "left-wall-low": [
+      0,
+      0,
+      290,
+      970
+    ],
+    "right-wall-low": [
+      1,
+      0,
+      630,
+      970
+    ],
+    "left-wall-high": [
+      0,
+      0.16,
+      290,
+      970
+    ],
+    "right-wall-high": [
+      1,
+      0.16,
+      630,
+      970
+    ],
+    "top-left": [
+      0.25,
+      1,
+      500,
+      280
+    ],
+    "top-right": [
+      0.75,
+      1,
+      500,
+      280
+    ],
+    "left-hidden": [
+      0,
+      0,
+      1000,
+      970
+    ],
+    "right-hidden": [
+      1,
+      0,
+      0,
+      970
+    ],
+    "left-landing": [
+      0,
+      0,
+      0,
+      970
+    ],
+    "right-landing": [
+      1,
+      0,
+      1000,
+      970
+    ],
+    "left-air-floor": [
+      0,
+      0,
+      0,
+      660
+    ],
+    "right-air-floor": [
+      1,
+      0,
+      1000,
+      660
+    ],
+    "left-peek": [
+      0.05,
+      0,
+      438,
+      970
+    ],
+    "right-peek": [
+      0.95,
+      0,
+      562,
+      970
+    ],
+    "lifted": [
+      0.5,
+      0.7,
+      580,
+      256
+    ],
+    "drag": [
+      0.5,
+      0.7,
+      580,
+      256
+    ],
+    "drop-ground": [
+      0.5,
+      0,
+      500,
+      970
+    ]
+  },
+  "actions": [
+    {
+      "id": "climb-left",
+      "label": "左侧爬墙",
+      "group": 1,
+      "axes": [
+        "roll",
+        "pitch"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "walk-left",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-left",
+          "phase": "loop",
+          "repeat": 3,
+          "atMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "left-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-left",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 2625,
+          "durationMs": 750,
+          "start": "left-ground",
+          "end": "left-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "climb-left",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 3375,
+          "durationMs": 375,
+          "start": "left-ground",
+          "end": "left-wall-low",
+          "easing": "smooth"
+        },
+        {
+          "asset": "climb-left",
+          "phase": "loop",
+          "repeat": 2,
+          "atMs": 3750,
+          "durationMs": 2000,
+          "start": "left-wall-low",
+          "end": "left-wall-high",
+          "easing": "linear"
+        },
+        {
+          "asset": "fall-left",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 5750,
+          "durationMs": 500,
+          "start": "left-wall-high",
+          "end": "left-wall-high",
+          "easing": "smooth"
+        },
+        {
+          "asset": "fall-left",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 6250,
+          "durationMs": 1000,
+          "start": "left-wall-high",
+          "end": "left-air-floor",
+          "easing": "fall"
+        },
+        {
+          "asset": "fall-left",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 7250,
+          "durationMs": 3000,
+          "start": "left-landing",
+          "end": "left-landing",
+          "easing": "smooth"
+        }
+      ],
+      "events": [
+        {
+          "atMs": 7250,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "climb-left:0"
+        }
+      ],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          375,
+          0
+        ],
+        [
+          445.3125,
+          -0.02294921875
+        ],
+        [
+          515.625,
+          -0.08984375
+        ],
+        [
+          585.9375,
+          -0.19775390625
+        ],
+        [
+          656.25,
+          -0.34375
+        ],
+        [
+          726.5625,
+          -0.52490234375
+        ],
+        [
+          796.875,
+          -0.73828125
+        ],
+        [
+          867.1875,
+          -0.98095703125
+        ],
+        [
+          937.5,
+          -1.25
+        ],
+        [
+          1007.8125,
+          -1.54248046875
+        ],
+        [
+          1078.125,
+          -1.85546875
+        ],
+        [
+          1148.4375,
+          -2.18603515625
+        ],
+        [
+          1218.75,
+          -2.53125
+        ],
+        [
+          1289.0625,
+          -2.88818359375
+        ],
+        [
+          1359.375,
+          -3.25390625
+        ],
+        [
+          1429.6875,
+          -3.62548828125
+        ],
+        [
+          1500.0,
+          -4.0
+        ],
+        [
+          1570.3125,
+          -4.37451171875
+        ],
+        [
+          1640.625,
+          -4.74609375
+        ],
+        [
+          1710.9375,
+          -5.11181640625
+        ],
+        [
+          1781.25,
+          -5.46875
+        ],
+        [
+          1851.5625,
+          -5.81396484375
+        ],
+        [
+          1921.875,
+          -6.14453125
+        ],
+        [
+          1992.1875,
+          -6.45751953125
+        ],
+        [
+          2062.5,
+          -6.75
+        ],
+        [
+          2132.8125,
+          -7.01904296875
+        ],
+        [
+          2203.125,
+          -7.26171875
+        ],
+        [
+          2273.4375,
+          -7.47509765625
+        ],
+        [
+          2343.75,
+          -7.65625
+        ],
+        [
+          2414.0625,
+          -7.80224609375
+        ],
+        [
+          2484.375,
+          -7.91015625
+        ],
+        [
+          2554.6875,
+          -7.97705078125
+        ],
+        [
+          2625.0,
+          -8.0
+        ],
+        [
+          3375,
+          -8
+        ],
+        [
+          3750,
+          -8
+        ],
+        [
+          5750,
+          -5
+        ],
+        [
+          10250,
+          -5
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          10250,
+          0
+        ]
+      ],
+      "approach": {
+        "anchor": "left-ground",
+        "endMs": 3375
+      },
+      "positionBalance": [
+        {
+          "kind": "walk",
+          "startMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "left-ground"
+        },
+        {
+          "kind": "landing",
+          "startMs": 7250,
+          "durationMs": 250,
+          "recoveryMs": 600,
+          "start": "left-landing",
+          "end": "left-landing"
+        }
+      ],
+      "screenBalance": {
+        "startMs": 375,
+        "durationMs": 2250,
+        "limitDeg": 10.8
+      },
+      "durationMs": 10250
+    },
+    {
+      "id": "climb-top-left",
+      "label": "顶部向左",
+      "group": 2,
+      "axes": [
+        "roll",
+        "pitch"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "walk-right",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-right",
+          "phase": "loop",
+          "repeat": 3,
+          "atMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "right-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-right",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 2625,
+          "durationMs": 750,
+          "start": "right-ground",
+          "end": "right-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "climb-right",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 3375,
+          "durationMs": 375,
+          "start": "right-ground",
+          "end": "right-wall-low",
+          "easing": "smooth"
+        },
+        {
+          "asset": "climb-right",
+          "phase": "loop",
+          "repeat": 2,
+          "atMs": 3750,
+          "durationMs": 2000,
+          "start": "right-wall-low",
+          "end": "right-wall-high",
+          "easing": "linear"
+        },
+        {
+          "asset": "climb-top-left",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 5750,
+          "durationMs": 125,
+          "start": "right-wall-high",
+          "end": "top-right",
+          "easing": "smooth"
+        },
+        {
+          "asset": "climb-top-left",
+          "phase": "loop",
+          "repeat": 3,
+          "atMs": 5875,
+          "durationMs": 3000,
+          "start": "top-right",
+          "end": "top-left",
+          "easing": "linear"
+        },
+        {
+          "asset": "climb-top-left",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 8875,
+          "durationMs": 250,
+          "start": "top-left",
+          "end": "top-left",
+          "easing": "smooth"
+        },
+        {
+          "asset": "fall-left",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 9125,
+          "durationMs": 500,
+          "start": "top-left",
+          "end": "top-left",
+          "easing": "smooth"
+        },
+        {
+          "asset": "fall-left",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 9625,
+          "durationMs": 1000,
+          "start": "top-left",
+          "end": "left-air-floor",
+          "easing": "fall"
+        },
+        {
+          "asset": "fall-left",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 10625,
+          "durationMs": 3000,
+          "start": "left-landing",
+          "end": "left-landing",
+          "easing": "smooth"
+        }
+      ],
+      "events": [
+        {
+          "atMs": 10625,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "climb-top-left:0"
+        }
+      ],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          375,
+          0
+        ],
+        [
+          445.3125,
+          0.02294921875
+        ],
+        [
+          515.625,
+          0.08984375
+        ],
+        [
+          585.9375,
+          0.19775390625
+        ],
+        [
+          656.25,
+          0.34375
+        ],
+        [
+          726.5625,
+          0.52490234375
+        ],
+        [
+          796.875,
+          0.73828125
+        ],
+        [
+          867.1875,
+          0.98095703125
+        ],
+        [
+          937.5,
+          1.25
+        ],
+        [
+          1007.8125,
+          1.54248046875
+        ],
+        [
+          1078.125,
+          1.85546875
+        ],
+        [
+          1148.4375,
+          2.18603515625
+        ],
+        [
+          1218.75,
+          2.53125
+        ],
+        [
+          1289.0625,
+          2.88818359375
+        ],
+        [
+          1359.375,
+          3.25390625
+        ],
+        [
+          1429.6875,
+          3.62548828125
+        ],
+        [
+          1500.0,
+          4.0
+        ],
+        [
+          1570.3125,
+          4.37451171875
+        ],
+        [
+          1640.625,
+          4.74609375
+        ],
+        [
+          1710.9375,
+          5.11181640625
+        ],
+        [
+          1781.25,
+          5.46875
+        ],
+        [
+          1851.5625,
+          5.81396484375
+        ],
+        [
+          1921.875,
+          6.14453125
+        ],
+        [
+          1992.1875,
+          6.45751953125
+        ],
+        [
+          2062.5,
+          6.75
+        ],
+        [
+          2132.8125,
+          7.01904296875
+        ],
+        [
+          2203.125,
+          7.26171875
+        ],
+        [
+          2273.4375,
+          7.47509765625
+        ],
+        [
+          2343.75,
+          7.65625
+        ],
+        [
+          2414.0625,
+          7.80224609375
+        ],
+        [
+          2484.375,
+          7.91015625
+        ],
+        [
+          2554.6875,
+          7.97705078125
+        ],
+        [
+          2625.0,
+          8.0
+        ],
+        [
+          3375,
+          8
+        ],
+        [
+          3750,
+          8
+        ],
+        [
+          5750,
+          5
+        ],
+        [
+          5875,
+          3
+        ],
+        [
+          8875,
+          -3
+        ],
+        [
+          13625,
+          -3
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          13625,
+          0
+        ]
+      ],
+      "approach": {
+        "anchor": "right-ground",
+        "endMs": 3375
+      },
+      "positionBalance": [
+        {
+          "kind": "walk",
+          "startMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "right-ground"
+        },
+        {
+          "kind": "landing",
+          "startMs": 10625,
+          "durationMs": 250,
+          "recoveryMs": 600,
+          "start": "left-landing",
+          "end": "left-landing"
+        }
+      ],
+      "screenBalance": {
+        "startMs": 375,
+        "durationMs": 2250,
+        "limitDeg": 10.8
+      },
+      "durationMs": 13625
+    },
+    {
+      "id": "fall-left",
+      "label": "左侧下落",
+      "group": 3,
+      "axes": [
+        "roll",
+        "pitch"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "walk-left",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-left",
+          "phase": "loop",
+          "repeat": 3,
+          "atMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "left-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-left",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 2625,
+          "durationMs": 750,
+          "start": "left-ground",
+          "end": "left-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "climb-left",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 3375,
+          "durationMs": 375,
+          "start": "left-ground",
+          "end": "left-wall-low",
+          "easing": "smooth"
+        },
+        {
+          "asset": "climb-left",
+          "phase": "loop",
+          "repeat": 2,
+          "atMs": 3750,
+          "durationMs": 2000,
+          "start": "left-wall-low",
+          "end": "left-wall-high",
+          "easing": "linear"
+        },
+        {
+          "asset": "fall-left",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 5750,
+          "durationMs": 500,
+          "start": "left-wall-high",
+          "end": "left-wall-high",
+          "easing": "smooth"
+        },
+        {
+          "asset": "fall-left",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 6250,
+          "durationMs": 1000,
+          "start": "left-wall-high",
+          "end": "left-air-floor",
+          "easing": "fall"
+        },
+        {
+          "asset": "fall-left",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 7250,
+          "durationMs": 3000,
+          "start": "left-landing",
+          "end": "left-landing",
+          "easing": "smooth"
+        }
+      ],
+      "events": [
+        {
+          "atMs": 7250,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "fall-left:0"
+        }
+      ],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          375,
+          0
+        ],
+        [
+          445.3125,
+          -0.02294921875
+        ],
+        [
+          515.625,
+          -0.08984375
+        ],
+        [
+          585.9375,
+          -0.19775390625
+        ],
+        [
+          656.25,
+          -0.34375
+        ],
+        [
+          726.5625,
+          -0.52490234375
+        ],
+        [
+          796.875,
+          -0.73828125
+        ],
+        [
+          867.1875,
+          -0.98095703125
+        ],
+        [
+          937.5,
+          -1.25
+        ],
+        [
+          1007.8125,
+          -1.54248046875
+        ],
+        [
+          1078.125,
+          -1.85546875
+        ],
+        [
+          1148.4375,
+          -2.18603515625
+        ],
+        [
+          1218.75,
+          -2.53125
+        ],
+        [
+          1289.0625,
+          -2.88818359375
+        ],
+        [
+          1359.375,
+          -3.25390625
+        ],
+        [
+          1429.6875,
+          -3.62548828125
+        ],
+        [
+          1500.0,
+          -4.0
+        ],
+        [
+          1570.3125,
+          -4.37451171875
+        ],
+        [
+          1640.625,
+          -4.74609375
+        ],
+        [
+          1710.9375,
+          -5.11181640625
+        ],
+        [
+          1781.25,
+          -5.46875
+        ],
+        [
+          1851.5625,
+          -5.81396484375
+        ],
+        [
+          1921.875,
+          -6.14453125
+        ],
+        [
+          1992.1875,
+          -6.45751953125
+        ],
+        [
+          2062.5,
+          -6.75
+        ],
+        [
+          2132.8125,
+          -7.01904296875
+        ],
+        [
+          2203.125,
+          -7.26171875
+        ],
+        [
+          2273.4375,
+          -7.47509765625
+        ],
+        [
+          2343.75,
+          -7.65625
+        ],
+        [
+          2414.0625,
+          -7.80224609375
+        ],
+        [
+          2484.375,
+          -7.91015625
+        ],
+        [
+          2554.6875,
+          -7.97705078125
+        ],
+        [
+          2625.0,
+          -8.0
+        ],
+        [
+          3375,
+          -8
+        ],
+        [
+          3750,
+          -8
+        ],
+        [
+          5750,
+          -5
+        ],
+        [
+          10250,
+          -5
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          10250,
+          0
+        ]
+      ],
+      "approach": {
+        "anchor": "left-ground",
+        "endMs": 3375
+      },
+      "positionBalance": [
+        {
+          "kind": "walk",
+          "startMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "left-ground"
+        },
+        {
+          "kind": "landing",
+          "startMs": 7250,
+          "durationMs": 250,
+          "recoveryMs": 600,
+          "start": "left-landing",
+          "end": "left-landing"
+        }
+      ],
+      "screenBalance": {
+        "startMs": 375,
+        "durationMs": 2250,
+        "limitDeg": 10.8
+      },
+      "durationMs": 10250
+    },
+    {
+      "id": "walk-left",
+      "label": "向左走路",
+      "group": 4,
+      "axes": [
+        "roll"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "walk-left",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-left",
+          "phase": "loop",
+          "repeat": 3,
+          "atMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "left-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-left",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 2625,
+          "durationMs": 750,
+          "start": "left-ground",
+          "end": "left-ground",
+          "easing": "smooth"
+        }
+      ],
+      "events": [],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          375,
+          0
+        ],
+        [
+          445.3125,
+          -0.02294921875
+        ],
+        [
+          515.625,
+          -0.08984375
+        ],
+        [
+          585.9375,
+          -0.19775390625
+        ],
+        [
+          656.25,
+          -0.34375
+        ],
+        [
+          726.5625,
+          -0.52490234375
+        ],
+        [
+          796.875,
+          -0.73828125
+        ],
+        [
+          867.1875,
+          -0.98095703125
+        ],
+        [
+          937.5,
+          -1.25
+        ],
+        [
+          1007.8125,
+          -1.54248046875
+        ],
+        [
+          1078.125,
+          -1.85546875
+        ],
+        [
+          1148.4375,
+          -2.18603515625
+        ],
+        [
+          1218.75,
+          -2.53125
+        ],
+        [
+          1289.0625,
+          -2.88818359375
+        ],
+        [
+          1359.375,
+          -3.25390625
+        ],
+        [
+          1429.6875,
+          -3.62548828125
+        ],
+        [
+          1500.0,
+          -4.0
+        ],
+        [
+          1570.3125,
+          -4.37451171875
+        ],
+        [
+          1640.625,
+          -4.74609375
+        ],
+        [
+          1710.9375,
+          -5.11181640625
+        ],
+        [
+          1781.25,
+          -5.46875
+        ],
+        [
+          1851.5625,
+          -5.81396484375
+        ],
+        [
+          1921.875,
+          -6.14453125
+        ],
+        [
+          1992.1875,
+          -6.45751953125
+        ],
+        [
+          2062.5,
+          -6.75
+        ],
+        [
+          2132.8125,
+          -7.01904296875
+        ],
+        [
+          2203.125,
+          -7.26171875
+        ],
+        [
+          2273.4375,
+          -7.47509765625
+        ],
+        [
+          2343.75,
+          -7.65625
+        ],
+        [
+          2414.0625,
+          -7.80224609375
+        ],
+        [
+          2484.375,
+          -7.91015625
+        ],
+        [
+          2554.6875,
+          -7.97705078125
+        ],
+        [
+          2625.0,
+          -8.0
+        ],
+        [
+          3375,
+          -8
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          3375,
+          0
+        ]
+      ],
+      "approach": {
+        "anchor": "left-ground",
+        "endMs": 3375
+      },
+      "positionBalance": [
+        {
+          "kind": "walk",
+          "startMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "left-ground"
+        }
+      ],
+      "screenBalance": {
+        "startMs": 375,
+        "durationMs": 2250,
+        "limitDeg": 10.8
+      },
+      "durationMs": 3375
+    },
+    {
+      "id": "walk-fast-left",
+      "label": "向左快走",
+      "group": 4,
+      "axes": [
+        "roll"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "walk-fast-left",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 250,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-fast-left",
+          "phase": "loop",
+          "repeat": 2,
+          "atMs": 250,
+          "durationMs": 2500,
+          "start": "current",
+          "end": "left-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-fast-left",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 2750,
+          "durationMs": 250,
+          "start": "left-ground",
+          "end": "left-ground",
+          "easing": "smooth"
+        }
+      ],
+      "events": [],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          250,
+          0
+        ],
+        [
+          328.125,
+          -0.02294921875
+        ],
+        [
+          406.25,
+          -0.08984375
+        ],
+        [
+          484.375,
+          -0.19775390625
+        ],
+        [
+          562.5,
+          -0.34375
+        ],
+        [
+          640.625,
+          -0.52490234375
+        ],
+        [
+          718.75,
+          -0.73828125
+        ],
+        [
+          796.875,
+          -0.98095703125
+        ],
+        [
+          875.0,
+          -1.25
+        ],
+        [
+          953.125,
+          -1.54248046875
+        ],
+        [
+          1031.25,
+          -1.85546875
+        ],
+        [
+          1109.375,
+          -2.18603515625
+        ],
+        [
+          1187.5,
+          -2.53125
+        ],
+        [
+          1265.625,
+          -2.88818359375
+        ],
+        [
+          1343.75,
+          -3.25390625
+        ],
+        [
+          1421.875,
+          -3.62548828125
+        ],
+        [
+          1500.0,
+          -4.0
+        ],
+        [
+          1578.125,
+          -4.37451171875
+        ],
+        [
+          1656.25,
+          -4.74609375
+        ],
+        [
+          1734.375,
+          -5.11181640625
+        ],
+        [
+          1812.5,
+          -5.46875
+        ],
+        [
+          1890.625,
+          -5.81396484375
+        ],
+        [
+          1968.75,
+          -6.14453125
+        ],
+        [
+          2046.875,
+          -6.45751953125
+        ],
+        [
+          2125.0,
+          -6.75
+        ],
+        [
+          2203.125,
+          -7.01904296875
+        ],
+        [
+          2281.25,
+          -7.26171875
+        ],
+        [
+          2359.375,
+          -7.47509765625
+        ],
+        [
+          2437.5,
+          -7.65625
+        ],
+        [
+          2515.625,
+          -7.80224609375
+        ],
+        [
+          2593.75,
+          -7.91015625
+        ],
+        [
+          2671.875,
+          -7.97705078125
+        ],
+        [
+          2750.0,
+          -8.0
+        ],
+        [
+          3000,
+          -8
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          3000,
+          0
+        ]
+      ],
+      "approach": {
+        "anchor": "left-ground",
+        "endMs": 3000
+      },
+      "positionBalance": [
+        {
+          "kind": "walk",
+          "startMs": 250,
+          "durationMs": 2500,
+          "start": "current",
+          "end": "left-ground"
+        }
+      ],
+      "screenBalance": {
+        "startMs": 250,
+        "durationMs": 2500,
+        "limitDeg": 10.8
+      },
+      "durationMs": 3000
+    },
+    {
+      "id": "hide-left",
+      "label": "左侧躲藏探出",
+      "group": 5,
+      "axes": [
+        "roll",
+        "pitch"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "walk-left",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-left",
+          "phase": "loop",
+          "repeat": 3,
+          "atMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "left-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-left",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 2625,
+          "durationMs": 750,
+          "start": "left-ground",
+          "end": "left-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-left-main",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 3375,
+          "durationMs": 1125,
+          "start": "left-ground",
+          "end": "left-hidden",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-left-main",
+          "phase": "loop",
+          "repeat": 2,
+          "atMs": 4500,
+          "durationMs": 1000,
+          "start": "left-hidden",
+          "end": "left-hidden",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-left-rise",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 5500,
+          "durationMs": 500,
+          "start": "left-hidden",
+          "end": "left-peek",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-left-rise",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 6000,
+          "durationMs": 1750,
+          "start": "left-peek",
+          "end": "left-peek",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-left-rise",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 7750,
+          "durationMs": 375,
+          "start": "left-peek",
+          "end": "left-hidden",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-left-main",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 8125,
+          "durationMs": 500,
+          "start": "left-hidden",
+          "end": "left-hidden",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-left-main",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 8625,
+          "durationMs": 875,
+          "start": "left-hidden",
+          "end": "left-ground",
+          "easing": "smooth"
+        }
+      ],
+      "events": [],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          375,
+          0
+        ],
+        [
+          445.3125,
+          -0.02294921875
+        ],
+        [
+          515.625,
+          -0.08984375
+        ],
+        [
+          585.9375,
+          -0.19775390625
+        ],
+        [
+          656.25,
+          -0.34375
+        ],
+        [
+          726.5625,
+          -0.52490234375
+        ],
+        [
+          796.875,
+          -0.73828125
+        ],
+        [
+          867.1875,
+          -0.98095703125
+        ],
+        [
+          937.5,
+          -1.25
+        ],
+        [
+          1007.8125,
+          -1.54248046875
+        ],
+        [
+          1078.125,
+          -1.85546875
+        ],
+        [
+          1148.4375,
+          -2.18603515625
+        ],
+        [
+          1218.75,
+          -2.53125
+        ],
+        [
+          1289.0625,
+          -2.88818359375
+        ],
+        [
+          1359.375,
+          -3.25390625
+        ],
+        [
+          1429.6875,
+          -3.62548828125
+        ],
+        [
+          1500.0,
+          -4.0
+        ],
+        [
+          1570.3125,
+          -4.37451171875
+        ],
+        [
+          1640.625,
+          -4.74609375
+        ],
+        [
+          1710.9375,
+          -5.11181640625
+        ],
+        [
+          1781.25,
+          -5.46875
+        ],
+        [
+          1851.5625,
+          -5.81396484375
+        ],
+        [
+          1921.875,
+          -6.14453125
+        ],
+        [
+          1992.1875,
+          -6.45751953125
+        ],
+        [
+          2062.5,
+          -6.75
+        ],
+        [
+          2132.8125,
+          -7.01904296875
+        ],
+        [
+          2203.125,
+          -7.26171875
+        ],
+        [
+          2273.4375,
+          -7.47509765625
+        ],
+        [
+          2343.75,
+          -7.65625
+        ],
+        [
+          2414.0625,
+          -7.80224609375
+        ],
+        [
+          2484.375,
+          -7.91015625
+        ],
+        [
+          2554.6875,
+          -7.97705078125
+        ],
+        [
+          2625.0,
+          -8.0
+        ],
+        [
+          3375,
+          -8
+        ],
+        [
+          9500,
+          -8
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          5500,
+          0
+        ],
+        [
+          6000,
+          -2
+        ],
+        [
+          7750,
+          -2
+        ],
+        [
+          8125,
+          0
+        ],
+        [
+          9500,
+          0
+        ]
+      ],
+      "approach": {
+        "anchor": "left-ground",
+        "endMs": 3375
+      },
+      "positionBalance": [
+        {
+          "kind": "walk",
+          "startMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "left-ground"
+        }
+      ],
+      "screenBalance": {
+        "startMs": 375,
+        "durationMs": 2250,
+        "limitDeg": 10.8
+      },
+      "durationMs": 9500
+    },
+    {
+      "id": "climb-right",
+      "label": "右侧爬墙",
+      "group": 1,
+      "axes": [
+        "roll",
+        "pitch"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "walk-right",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-right",
+          "phase": "loop",
+          "repeat": 3,
+          "atMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "right-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-right",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 2625,
+          "durationMs": 750,
+          "start": "right-ground",
+          "end": "right-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "climb-right",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 3375,
+          "durationMs": 375,
+          "start": "right-ground",
+          "end": "right-wall-low",
+          "easing": "smooth"
+        },
+        {
+          "asset": "climb-right",
+          "phase": "loop",
+          "repeat": 2,
+          "atMs": 3750,
+          "durationMs": 2000,
+          "start": "right-wall-low",
+          "end": "right-wall-high",
+          "easing": "linear"
+        },
+        {
+          "asset": "fall-right",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 5750,
+          "durationMs": 500,
+          "start": "right-wall-high",
+          "end": "right-wall-high",
+          "easing": "smooth"
+        },
+        {
+          "asset": "fall-right",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 6250,
+          "durationMs": 1000,
+          "start": "right-wall-high",
+          "end": "right-air-floor",
+          "easing": "fall"
+        },
+        {
+          "asset": "fall-right",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 7250,
+          "durationMs": 2875,
+          "start": "right-landing",
+          "end": "right-landing",
+          "easing": "smooth"
+        }
+      ],
+      "events": [
+        {
+          "atMs": 7250,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "climb-right:0"
+        }
+      ],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          375,
+          0
+        ],
+        [
+          445.3125,
+          0.02294921875
+        ],
+        [
+          515.625,
+          0.08984375
+        ],
+        [
+          585.9375,
+          0.19775390625
+        ],
+        [
+          656.25,
+          0.34375
+        ],
+        [
+          726.5625,
+          0.52490234375
+        ],
+        [
+          796.875,
+          0.73828125
+        ],
+        [
+          867.1875,
+          0.98095703125
+        ],
+        [
+          937.5,
+          1.25
+        ],
+        [
+          1007.8125,
+          1.54248046875
+        ],
+        [
+          1078.125,
+          1.85546875
+        ],
+        [
+          1148.4375,
+          2.18603515625
+        ],
+        [
+          1218.75,
+          2.53125
+        ],
+        [
+          1289.0625,
+          2.88818359375
+        ],
+        [
+          1359.375,
+          3.25390625
+        ],
+        [
+          1429.6875,
+          3.62548828125
+        ],
+        [
+          1500.0,
+          4.0
+        ],
+        [
+          1570.3125,
+          4.37451171875
+        ],
+        [
+          1640.625,
+          4.74609375
+        ],
+        [
+          1710.9375,
+          5.11181640625
+        ],
+        [
+          1781.25,
+          5.46875
+        ],
+        [
+          1851.5625,
+          5.81396484375
+        ],
+        [
+          1921.875,
+          6.14453125
+        ],
+        [
+          1992.1875,
+          6.45751953125
+        ],
+        [
+          2062.5,
+          6.75
+        ],
+        [
+          2132.8125,
+          7.01904296875
+        ],
+        [
+          2203.125,
+          7.26171875
+        ],
+        [
+          2273.4375,
+          7.47509765625
+        ],
+        [
+          2343.75,
+          7.65625
+        ],
+        [
+          2414.0625,
+          7.80224609375
+        ],
+        [
+          2484.375,
+          7.91015625
+        ],
+        [
+          2554.6875,
+          7.97705078125
+        ],
+        [
+          2625.0,
+          8.0
+        ],
+        [
+          3375,
+          8
+        ],
+        [
+          3750,
+          8
+        ],
+        [
+          5750,
+          5
+        ],
+        [
+          10125,
+          5
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          10125,
+          0
+        ]
+      ],
+      "approach": {
+        "anchor": "right-ground",
+        "endMs": 3375
+      },
+      "positionBalance": [
+        {
+          "kind": "walk",
+          "startMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "right-ground"
+        },
+        {
+          "kind": "landing",
+          "startMs": 7250,
+          "durationMs": 250,
+          "recoveryMs": 600,
+          "start": "right-landing",
+          "end": "right-landing"
+        }
+      ],
+      "screenBalance": {
+        "startMs": 375,
+        "durationMs": 2250,
+        "limitDeg": 10.8
+      },
+      "durationMs": 10125
+    },
+    {
+      "id": "climb-top-right",
+      "label": "顶部向右",
+      "group": 2,
+      "axes": [
+        "roll",
+        "pitch"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "walk-left",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-left",
+          "phase": "loop",
+          "repeat": 3,
+          "atMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "left-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-left",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 2625,
+          "durationMs": 750,
+          "start": "left-ground",
+          "end": "left-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "climb-left",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 3375,
+          "durationMs": 375,
+          "start": "left-ground",
+          "end": "left-wall-low",
+          "easing": "smooth"
+        },
+        {
+          "asset": "climb-left",
+          "phase": "loop",
+          "repeat": 2,
+          "atMs": 3750,
+          "durationMs": 2000,
+          "start": "left-wall-low",
+          "end": "left-wall-high",
+          "easing": "linear"
+        },
+        {
+          "asset": "climb-top-right",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 5750,
+          "durationMs": 125,
+          "start": "left-wall-high",
+          "end": "top-left",
+          "easing": "smooth"
+        },
+        {
+          "asset": "climb-top-right",
+          "phase": "loop",
+          "repeat": 3,
+          "atMs": 5875,
+          "durationMs": 3000,
+          "start": "top-left",
+          "end": "top-right",
+          "easing": "linear"
+        },
+        {
+          "asset": "climb-top-right",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 8875,
+          "durationMs": 250,
+          "start": "top-right",
+          "end": "top-right",
+          "easing": "smooth"
+        },
+        {
+          "asset": "fall-right",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 9125,
+          "durationMs": 500,
+          "start": "top-right",
+          "end": "top-right",
+          "easing": "smooth"
+        },
+        {
+          "asset": "fall-right",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 9625,
+          "durationMs": 1000,
+          "start": "top-right",
+          "end": "right-air-floor",
+          "easing": "fall"
+        },
+        {
+          "asset": "fall-right",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 10625,
+          "durationMs": 2875,
+          "start": "right-landing",
+          "end": "right-landing",
+          "easing": "smooth"
+        }
+      ],
+      "events": [
+        {
+          "atMs": 10625,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "climb-top-right:0"
+        }
+      ],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          375,
+          0
+        ],
+        [
+          445.3125,
+          -0.02294921875
+        ],
+        [
+          515.625,
+          -0.08984375
+        ],
+        [
+          585.9375,
+          -0.19775390625
+        ],
+        [
+          656.25,
+          -0.34375
+        ],
+        [
+          726.5625,
+          -0.52490234375
+        ],
+        [
+          796.875,
+          -0.73828125
+        ],
+        [
+          867.1875,
+          -0.98095703125
+        ],
+        [
+          937.5,
+          -1.25
+        ],
+        [
+          1007.8125,
+          -1.54248046875
+        ],
+        [
+          1078.125,
+          -1.85546875
+        ],
+        [
+          1148.4375,
+          -2.18603515625
+        ],
+        [
+          1218.75,
+          -2.53125
+        ],
+        [
+          1289.0625,
+          -2.88818359375
+        ],
+        [
+          1359.375,
+          -3.25390625
+        ],
+        [
+          1429.6875,
+          -3.62548828125
+        ],
+        [
+          1500.0,
+          -4.0
+        ],
+        [
+          1570.3125,
+          -4.37451171875
+        ],
+        [
+          1640.625,
+          -4.74609375
+        ],
+        [
+          1710.9375,
+          -5.11181640625
+        ],
+        [
+          1781.25,
+          -5.46875
+        ],
+        [
+          1851.5625,
+          -5.81396484375
+        ],
+        [
+          1921.875,
+          -6.14453125
+        ],
+        [
+          1992.1875,
+          -6.45751953125
+        ],
+        [
+          2062.5,
+          -6.75
+        ],
+        [
+          2132.8125,
+          -7.01904296875
+        ],
+        [
+          2203.125,
+          -7.26171875
+        ],
+        [
+          2273.4375,
+          -7.47509765625
+        ],
+        [
+          2343.75,
+          -7.65625
+        ],
+        [
+          2414.0625,
+          -7.80224609375
+        ],
+        [
+          2484.375,
+          -7.91015625
+        ],
+        [
+          2554.6875,
+          -7.97705078125
+        ],
+        [
+          2625.0,
+          -8.0
+        ],
+        [
+          3375,
+          -8
+        ],
+        [
+          3750,
+          -8
+        ],
+        [
+          5750,
+          -5
+        ],
+        [
+          5875,
+          -3
+        ],
+        [
+          8875,
+          3
+        ],
+        [
+          13500,
+          3
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          13500,
+          0
+        ]
+      ],
+      "approach": {
+        "anchor": "left-ground",
+        "endMs": 3375
+      },
+      "positionBalance": [
+        {
+          "kind": "walk",
+          "startMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "left-ground"
+        },
+        {
+          "kind": "landing",
+          "startMs": 10625,
+          "durationMs": 250,
+          "recoveryMs": 600,
+          "start": "right-landing",
+          "end": "right-landing"
+        }
+      ],
+      "screenBalance": {
+        "startMs": 375,
+        "durationMs": 2250,
+        "limitDeg": 10.8
+      },
+      "durationMs": 13500
+    },
+    {
+      "id": "fall-right",
+      "label": "右侧下落",
+      "group": 3,
+      "axes": [
+        "roll",
+        "pitch"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "walk-right",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-right",
+          "phase": "loop",
+          "repeat": 3,
+          "atMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "right-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-right",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 2625,
+          "durationMs": 750,
+          "start": "right-ground",
+          "end": "right-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "climb-right",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 3375,
+          "durationMs": 375,
+          "start": "right-ground",
+          "end": "right-wall-low",
+          "easing": "smooth"
+        },
+        {
+          "asset": "climb-right",
+          "phase": "loop",
+          "repeat": 2,
+          "atMs": 3750,
+          "durationMs": 2000,
+          "start": "right-wall-low",
+          "end": "right-wall-high",
+          "easing": "linear"
+        },
+        {
+          "asset": "fall-right",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 5750,
+          "durationMs": 500,
+          "start": "right-wall-high",
+          "end": "right-wall-high",
+          "easing": "smooth"
+        },
+        {
+          "asset": "fall-right",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 6250,
+          "durationMs": 1000,
+          "start": "right-wall-high",
+          "end": "right-air-floor",
+          "easing": "fall"
+        },
+        {
+          "asset": "fall-right",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 7250,
+          "durationMs": 2875,
+          "start": "right-landing",
+          "end": "right-landing",
+          "easing": "smooth"
+        }
+      ],
+      "events": [
+        {
+          "atMs": 7250,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "fall-right:0"
+        }
+      ],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          375,
+          0
+        ],
+        [
+          445.3125,
+          0.02294921875
+        ],
+        [
+          515.625,
+          0.08984375
+        ],
+        [
+          585.9375,
+          0.19775390625
+        ],
+        [
+          656.25,
+          0.34375
+        ],
+        [
+          726.5625,
+          0.52490234375
+        ],
+        [
+          796.875,
+          0.73828125
+        ],
+        [
+          867.1875,
+          0.98095703125
+        ],
+        [
+          937.5,
+          1.25
+        ],
+        [
+          1007.8125,
+          1.54248046875
+        ],
+        [
+          1078.125,
+          1.85546875
+        ],
+        [
+          1148.4375,
+          2.18603515625
+        ],
+        [
+          1218.75,
+          2.53125
+        ],
+        [
+          1289.0625,
+          2.88818359375
+        ],
+        [
+          1359.375,
+          3.25390625
+        ],
+        [
+          1429.6875,
+          3.62548828125
+        ],
+        [
+          1500.0,
+          4.0
+        ],
+        [
+          1570.3125,
+          4.37451171875
+        ],
+        [
+          1640.625,
+          4.74609375
+        ],
+        [
+          1710.9375,
+          5.11181640625
+        ],
+        [
+          1781.25,
+          5.46875
+        ],
+        [
+          1851.5625,
+          5.81396484375
+        ],
+        [
+          1921.875,
+          6.14453125
+        ],
+        [
+          1992.1875,
+          6.45751953125
+        ],
+        [
+          2062.5,
+          6.75
+        ],
+        [
+          2132.8125,
+          7.01904296875
+        ],
+        [
+          2203.125,
+          7.26171875
+        ],
+        [
+          2273.4375,
+          7.47509765625
+        ],
+        [
+          2343.75,
+          7.65625
+        ],
+        [
+          2414.0625,
+          7.80224609375
+        ],
+        [
+          2484.375,
+          7.91015625
+        ],
+        [
+          2554.6875,
+          7.97705078125
+        ],
+        [
+          2625.0,
+          8.0
+        ],
+        [
+          3375,
+          8
+        ],
+        [
+          3750,
+          8
+        ],
+        [
+          5750,
+          5
+        ],
+        [
+          10125,
+          5
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          10125,
+          0
+        ]
+      ],
+      "approach": {
+        "anchor": "right-ground",
+        "endMs": 3375
+      },
+      "positionBalance": [
+        {
+          "kind": "walk",
+          "startMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "right-ground"
+        },
+        {
+          "kind": "landing",
+          "startMs": 7250,
+          "durationMs": 250,
+          "recoveryMs": 600,
+          "start": "right-landing",
+          "end": "right-landing"
+        }
+      ],
+      "screenBalance": {
+        "startMs": 375,
+        "durationMs": 2250,
+        "limitDeg": 10.8
+      },
+      "durationMs": 10125
+    },
+    {
+      "id": "walk-right",
+      "label": "向右走路",
+      "group": 4,
+      "axes": [
+        "roll"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "walk-right",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-right",
+          "phase": "loop",
+          "repeat": 3,
+          "atMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "right-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-right",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 2625,
+          "durationMs": 750,
+          "start": "right-ground",
+          "end": "right-ground",
+          "easing": "smooth"
+        }
+      ],
+      "events": [],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          375,
+          0
+        ],
+        [
+          445.3125,
+          0.02294921875
+        ],
+        [
+          515.625,
+          0.08984375
+        ],
+        [
+          585.9375,
+          0.19775390625
+        ],
+        [
+          656.25,
+          0.34375
+        ],
+        [
+          726.5625,
+          0.52490234375
+        ],
+        [
+          796.875,
+          0.73828125
+        ],
+        [
+          867.1875,
+          0.98095703125
+        ],
+        [
+          937.5,
+          1.25
+        ],
+        [
+          1007.8125,
+          1.54248046875
+        ],
+        [
+          1078.125,
+          1.85546875
+        ],
+        [
+          1148.4375,
+          2.18603515625
+        ],
+        [
+          1218.75,
+          2.53125
+        ],
+        [
+          1289.0625,
+          2.88818359375
+        ],
+        [
+          1359.375,
+          3.25390625
+        ],
+        [
+          1429.6875,
+          3.62548828125
+        ],
+        [
+          1500.0,
+          4.0
+        ],
+        [
+          1570.3125,
+          4.37451171875
+        ],
+        [
+          1640.625,
+          4.74609375
+        ],
+        [
+          1710.9375,
+          5.11181640625
+        ],
+        [
+          1781.25,
+          5.46875
+        ],
+        [
+          1851.5625,
+          5.81396484375
+        ],
+        [
+          1921.875,
+          6.14453125
+        ],
+        [
+          1992.1875,
+          6.45751953125
+        ],
+        [
+          2062.5,
+          6.75
+        ],
+        [
+          2132.8125,
+          7.01904296875
+        ],
+        [
+          2203.125,
+          7.26171875
+        ],
+        [
+          2273.4375,
+          7.47509765625
+        ],
+        [
+          2343.75,
+          7.65625
+        ],
+        [
+          2414.0625,
+          7.80224609375
+        ],
+        [
+          2484.375,
+          7.91015625
+        ],
+        [
+          2554.6875,
+          7.97705078125
+        ],
+        [
+          2625.0,
+          8.0
+        ],
+        [
+          3375,
+          8
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          3375,
+          0
+        ]
+      ],
+      "approach": {
+        "anchor": "right-ground",
+        "endMs": 3375
+      },
+      "positionBalance": [
+        {
+          "kind": "walk",
+          "startMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "right-ground"
+        }
+      ],
+      "screenBalance": {
+        "startMs": 375,
+        "durationMs": 2250,
+        "limitDeg": 10.8
+      },
+      "durationMs": 3375
+    },
+    {
+      "id": "walk-fast-right",
+      "label": "向右快走",
+      "group": 4,
+      "axes": [
+        "roll"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "walk-fast-right",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-fast-right",
+          "phase": "loop",
+          "repeat": 2,
+          "atMs": 375,
+          "durationMs": 2500,
+          "start": "current",
+          "end": "right-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-fast-right",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 2875,
+          "durationMs": 250,
+          "start": "right-ground",
+          "end": "right-ground",
+          "easing": "smooth"
+        }
+      ],
+      "events": [],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          375,
+          0
+        ],
+        [
+          453.125,
+          0.02294921875
+        ],
+        [
+          531.25,
+          0.08984375
+        ],
+        [
+          609.375,
+          0.19775390625
+        ],
+        [
+          687.5,
+          0.34375
+        ],
+        [
+          765.625,
+          0.52490234375
+        ],
+        [
+          843.75,
+          0.73828125
+        ],
+        [
+          921.875,
+          0.98095703125
+        ],
+        [
+          1000.0,
+          1.25
+        ],
+        [
+          1078.125,
+          1.54248046875
+        ],
+        [
+          1156.25,
+          1.85546875
+        ],
+        [
+          1234.375,
+          2.18603515625
+        ],
+        [
+          1312.5,
+          2.53125
+        ],
+        [
+          1390.625,
+          2.88818359375
+        ],
+        [
+          1468.75,
+          3.25390625
+        ],
+        [
+          1546.875,
+          3.62548828125
+        ],
+        [
+          1625.0,
+          4.0
+        ],
+        [
+          1703.125,
+          4.37451171875
+        ],
+        [
+          1781.25,
+          4.74609375
+        ],
+        [
+          1859.375,
+          5.11181640625
+        ],
+        [
+          1937.5,
+          5.46875
+        ],
+        [
+          2015.625,
+          5.81396484375
+        ],
+        [
+          2093.75,
+          6.14453125
+        ],
+        [
+          2171.875,
+          6.45751953125
+        ],
+        [
+          2250.0,
+          6.75
+        ],
+        [
+          2328.125,
+          7.01904296875
+        ],
+        [
+          2406.25,
+          7.26171875
+        ],
+        [
+          2484.375,
+          7.47509765625
+        ],
+        [
+          2562.5,
+          7.65625
+        ],
+        [
+          2640.625,
+          7.80224609375
+        ],
+        [
+          2718.75,
+          7.91015625
+        ],
+        [
+          2796.875,
+          7.97705078125
+        ],
+        [
+          2875.0,
+          8.0
+        ],
+        [
+          3125,
+          8
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          3125,
+          0
+        ]
+      ],
+      "approach": {
+        "anchor": "right-ground",
+        "endMs": 3125
+      },
+      "positionBalance": [
+        {
+          "kind": "walk",
+          "startMs": 375,
+          "durationMs": 2500,
+          "start": "current",
+          "end": "right-ground"
+        }
+      ],
+      "screenBalance": {
+        "startMs": 375,
+        "durationMs": 2500,
+        "limitDeg": 10.8
+      },
+      "durationMs": 3125
+    },
+    {
+      "id": "hide-right",
+      "label": "右侧躲藏探出",
+      "group": 5,
+      "axes": [
+        "roll",
+        "pitch"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "walk-right",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-right",
+          "phase": "loop",
+          "repeat": 3,
+          "atMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "right-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-right",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 2625,
+          "durationMs": 750,
+          "start": "right-ground",
+          "end": "right-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-right-main",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 3375,
+          "durationMs": 1750,
+          "start": "right-ground",
+          "end": "right-hidden",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-right-main",
+          "phase": "loop",
+          "repeat": 2,
+          "atMs": 5125,
+          "durationMs": 1000,
+          "start": "right-hidden",
+          "end": "right-hidden",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-right-rise",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 6125,
+          "durationMs": 500,
+          "start": "right-hidden",
+          "end": "right-peek",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-right-rise",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 6625,
+          "durationMs": 1625,
+          "start": "right-peek",
+          "end": "right-peek",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-right-rise",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 8250,
+          "durationMs": 375,
+          "start": "right-peek",
+          "end": "right-hidden",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-right-main",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 8625,
+          "durationMs": 500,
+          "start": "right-hidden",
+          "end": "right-hidden",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-right-main",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 9125,
+          "durationMs": 625,
+          "start": "right-hidden",
+          "end": "right-ground",
+          "easing": "smooth"
+        }
+      ],
+      "events": [],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          375,
+          0
+        ],
+        [
+          445.3125,
+          0.02294921875
+        ],
+        [
+          515.625,
+          0.08984375
+        ],
+        [
+          585.9375,
+          0.19775390625
+        ],
+        [
+          656.25,
+          0.34375
+        ],
+        [
+          726.5625,
+          0.52490234375
+        ],
+        [
+          796.875,
+          0.73828125
+        ],
+        [
+          867.1875,
+          0.98095703125
+        ],
+        [
+          937.5,
+          1.25
+        ],
+        [
+          1007.8125,
+          1.54248046875
+        ],
+        [
+          1078.125,
+          1.85546875
+        ],
+        [
+          1148.4375,
+          2.18603515625
+        ],
+        [
+          1218.75,
+          2.53125
+        ],
+        [
+          1289.0625,
+          2.88818359375
+        ],
+        [
+          1359.375,
+          3.25390625
+        ],
+        [
+          1429.6875,
+          3.62548828125
+        ],
+        [
+          1500.0,
+          4.0
+        ],
+        [
+          1570.3125,
+          4.37451171875
+        ],
+        [
+          1640.625,
+          4.74609375
+        ],
+        [
+          1710.9375,
+          5.11181640625
+        ],
+        [
+          1781.25,
+          5.46875
+        ],
+        [
+          1851.5625,
+          5.81396484375
+        ],
+        [
+          1921.875,
+          6.14453125
+        ],
+        [
+          1992.1875,
+          6.45751953125
+        ],
+        [
+          2062.5,
+          6.75
+        ],
+        [
+          2132.8125,
+          7.01904296875
+        ],
+        [
+          2203.125,
+          7.26171875
+        ],
+        [
+          2273.4375,
+          7.47509765625
+        ],
+        [
+          2343.75,
+          7.65625
+        ],
+        [
+          2414.0625,
+          7.80224609375
+        ],
+        [
+          2484.375,
+          7.91015625
+        ],
+        [
+          2554.6875,
+          7.97705078125
+        ],
+        [
+          2625.0,
+          8.0
+        ],
+        [
+          3375,
+          8
+        ],
+        [
+          6125,
+          8
+        ],
+        [
+          6625,
+          10
+        ],
+        [
+          8250,
+          10
+        ],
+        [
+          8625,
+          8
+        ],
+        [
+          9750,
+          8
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          6125,
+          0
+        ],
+        [
+          6625,
+          -2
+        ],
+        [
+          8250,
+          -2
+        ],
+        [
+          8625,
+          0
+        ],
+        [
+          9750,
+          0
+        ]
+      ],
+      "approach": {
+        "anchor": "right-ground",
+        "endMs": 3375
+      },
+      "positionBalance": [
+        {
+          "kind": "walk",
+          "startMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "right-ground"
+        }
+      ],
+      "screenBalance": {
+        "startMs": 375,
+        "durationMs": 2250,
+        "limitDeg": 10.8
+      },
+      "durationMs": 9750
+    },
+    {
+      "id": "walk-center",
+      "label": "走回中央",
+      "group": 4,
+      "axes": [
+        "roll"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "walk-right",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-right",
+          "phase": "loop",
+          "repeat": 3,
+          "atMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "center",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-right",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 2625,
+          "durationMs": 750,
+          "start": "center",
+          "end": "center",
+          "easing": "smooth"
+        }
+      ],
+      "events": [],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          375,
+          0
+        ],
+        [
+          445.3125,
+          0.0
+        ],
+        [
+          515.625,
+          0.0
+        ],
+        [
+          585.9375,
+          0.0
+        ],
+        [
+          656.25,
+          0.0
+        ],
+        [
+          726.5625,
+          0.0
+        ],
+        [
+          796.875,
+          0.0
+        ],
+        [
+          867.1875,
+          0.0
+        ],
+        [
+          937.5,
+          0.0
+        ],
+        [
+          1007.8125,
+          0.0
+        ],
+        [
+          1078.125,
+          0.0
+        ],
+        [
+          1148.4375,
+          0.0
+        ],
+        [
+          1218.75,
+          0.0
+        ],
+        [
+          1289.0625,
+          0.0
+        ],
+        [
+          1359.375,
+          0.0
+        ],
+        [
+          1429.6875,
+          0.0
+        ],
+        [
+          1500.0,
+          0.0
+        ],
+        [
+          1570.3125,
+          0.0
+        ],
+        [
+          1640.625,
+          0.0
+        ],
+        [
+          1710.9375,
+          0.0
+        ],
+        [
+          1781.25,
+          0.0
+        ],
+        [
+          1851.5625,
+          0.0
+        ],
+        [
+          1921.875,
+          0.0
+        ],
+        [
+          1992.1875,
+          0.0
+        ],
+        [
+          2062.5,
+          0.0
+        ],
+        [
+          2132.8125,
+          0.0
+        ],
+        [
+          2203.125,
+          0.0
+        ],
+        [
+          2273.4375,
+          0.0
+        ],
+        [
+          2343.75,
+          0.0
+        ],
+        [
+          2414.0625,
+          0.0
+        ],
+        [
+          2484.375,
+          0.0
+        ],
+        [
+          2554.6875,
+          0.0
+        ],
+        [
+          2625.0,
+          0.0
+        ],
+        [
+          3375,
+          0
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          3375,
+          0
+        ]
+      ],
+      "approach": {
+        "anchor": "center",
+        "endMs": 3375
+      },
+      "positionBalance": [
+        {
+          "kind": "walk",
+          "startMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "center"
+        }
+      ],
+      "screenBalance": {
+        "startMs": 375,
+        "durationMs": 2250,
+        "limitDeg": 10.8
+      },
+      "durationMs": 3375
+    },
+    {
+      "id": "ropeSkipping",
+      "label": "跳绳",
+      "group": 6,
+      "axes": [
+        "pitch"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "rope-skipping",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 750,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "rope-skipping",
+          "phase": "loop",
+          "repeat": 3,
+          "atMs": 750,
+          "durationMs": 4500,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "rope-skipping",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 5250,
+          "durationMs": 750,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        }
+      ],
+      "events": [
+        {
+          "atMs": 1125,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "ropeSkipping:0"
+        },
+        {
+          "atMs": 1750,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "ropeSkipping:1"
+        },
+        {
+          "atMs": 2250,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "ropeSkipping:2"
+        },
+        {
+          "atMs": 2625,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "ropeSkipping:3"
+        },
+        {
+          "atMs": 3250,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "ropeSkipping:4"
+        },
+        {
+          "atMs": 3750,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "ropeSkipping:5"
+        },
+        {
+          "atMs": 4125,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "ropeSkipping:6"
+        },
+        {
+          "atMs": 4750,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "ropeSkipping:7"
+        },
+        {
+          "atMs": 5625,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "ropeSkipping:8"
+        }
+      ],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          6000,
+          0
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          6000,
+          0
+        ]
+      ],
+      "durationMs": 6000
+    },
+    {
+      "id": "squat",
+      "label": "蹲坐与起身",
+      "group": 7,
+      "axes": [
+        "pitch"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "squat",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 875,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth",
+          "floorBaseline": [
+            976,
+            976
+          ]
+        },
+        {
+          "asset": "squat",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 875,
+          "durationMs": 3000,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth",
+          "floorBaseline": [
+            976,
+            976
+          ]
+        },
+        {
+          "asset": "squat",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 3875,
+          "durationMs": 625,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth",
+          "floorBaseline": [
+            976,
+            976
+          ]
+        }
+      ],
+      "events": [],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          4500,
+          0
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          875,
+          2
+        ],
+        [
+          3875,
+          2
+        ],
+        [
+          4500,
+          0
+        ]
+      ],
+      "durationMs": 4500
+    },
+    {
+      "id": "clean",
+      "label": "擦玻璃",
+      "group": 8,
+      "axes": [
+        "pitch"
+      ],
+      "strategy": "events",
+      "stages": [
+        {
+          "asset": "clean",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 625,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth",
+          "floorBaseline": [
+            1000,
+            1000
+          ]
+        },
+        {
+          "asset": "clean",
+          "phase": "loop",
+          "repeat": 3,
+          "atMs": 625,
+          "durationMs": 3000,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth",
+          "floorBaseline": [
+            1000,
+            1000
+          ]
+        },
+        {
+          "asset": "clean",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 3625,
+          "durationMs": 1000,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth",
+          "floorBaseline": [
+            1000,
+            1000
+          ]
+        },
+        {
+          "asset": "walk-right",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 4625,
+          "durationMs": 375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-right",
+          "phase": "loop",
+          "repeat": 3,
+          "atMs": 5000,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "right-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-right",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 7250,
+          "durationMs": 750,
+          "start": "right-ground",
+          "end": "right-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "clean",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 8000,
+          "durationMs": 625,
+          "start": "right-ground",
+          "end": "right-ground",
+          "easing": "smooth",
+          "floorBaseline": [
+            1000,
+            1000
+          ]
+        },
+        {
+          "asset": "clean",
+          "phase": "loop",
+          "repeat": 2,
+          "atMs": 8625,
+          "durationMs": 2000,
+          "start": "right-ground",
+          "end": "right-ground",
+          "easing": "smooth",
+          "floorBaseline": [
+            1000,
+            1000
+          ]
+        },
+        {
+          "asset": "clean",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 10625,
+          "durationMs": 1000,
+          "start": "right-ground",
+          "end": "right-ground",
+          "easing": "smooth",
+          "floorBaseline": [
+            1000,
+            1000
+          ]
+        }
+      ],
+      "events": [
+        {
+          "atMs": 1125,
+          "kind": "effort",
+          "axis": "pitch",
+          "amplitude": 0.8,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "clean:0"
+        }
+      ],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          11625,
+          0
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          11625,
+          0
+        ]
+      ],
+      "durationMs": 11625
+    },
+    {
+      "id": "water",
+      "label": "玩水",
+      "group": 9,
+      "axes": [],
+      "strategy": "hold",
+      "stages": [
+        {
+          "asset": "water",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth",
+          "floorBaseline": [
+            970,
+            944
+          ]
+        },
+        {
+          "asset": "water",
+          "phase": "loop",
+          "repeat": 2,
+          "atMs": 2250,
+          "durationMs": 4000,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth",
+          "floorBaseline": [
+            944,
+            944
+          ]
+        },
+        {
+          "asset": "water",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 6250,
+          "durationMs": 1250,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth",
+          "floorBaseline": [
+            944,
+            970
+          ]
+        }
+      ],
+      "events": [
+        {
+          "atMs": 2750,
+          "kind": "glass-drop",
+          "id": "water:0"
+        },
+        {
+          "atMs": 3750,
+          "kind": "glass-drop",
+          "id": "water:1"
+        },
+        {
+          "atMs": 4750,
+          "kind": "glass-drop",
+          "id": "water:2"
+        },
+        {
+          "atMs": 5750,
+          "kind": "glass-drop",
+          "id": "water:3"
+        }
+      ],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          7500,
+          0
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          7500,
+          0
+        ]
+      ],
+      "durationMs": 7500
+    },
+    {
+      "id": "bubbles",
+      "label": "吹泡泡",
+      "group": 9,
+      "axes": [],
+      "strategy": "hold",
+      "stages": [
+        {
+          "asset": "bubbles",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 1500,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "bubbles",
+          "phase": "loop",
+          "repeat": 2,
+          "atMs": 1500,
+          "durationMs": 6000,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "bubbles",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 7500,
+          "durationMs": 1000,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        }
+      ],
+      "events": [
+        {
+          "atMs": 2000,
+          "kind": "edge-bubble",
+          "id": "bubbles:0"
+        },
+        {
+          "atMs": 3000,
+          "kind": "edge-bubble",
+          "id": "bubbles:1"
+        },
+        {
+          "atMs": 4000,
+          "kind": "edge-bubble",
+          "id": "bubbles:2"
+        },
+        {
+          "atMs": 5000,
+          "kind": "edge-bubble",
+          "id": "bubbles:3"
+        },
+        {
+          "atMs": 6000,
+          "kind": "edge-bubble",
+          "id": "bubbles:4"
+        },
+        {
+          "atMs": 7000,
+          "kind": "edge-bubble",
+          "id": "bubbles:5"
+        }
+      ],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          8500,
+          0
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          8500,
+          0
+        ]
+      ],
+      "durationMs": 8500
+    },
+    {
+      "id": "touch-head",
+      "label": "摸头",
+      "group": 10,
+      "axes": [
+        "roll"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "pat",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "pat",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 375,
+          "durationMs": 1500,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "pat",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 1875,
+          "durationMs": 375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        }
+      ],
+      "events": [],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          375,
+          2.5
+        ],
+        [
+          1875,
+          2.5
+        ],
+        [
+          2250,
+          0
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          2250,
+          0
+        ]
+      ],
+      "durationMs": 2250
+    },
+    {
+      "id": "touch-body",
+      "label": "摸身体",
+      "group": 10,
+      "axes": [
+        "pitch"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "touch-body",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 1000,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "touch-body",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 1000,
+          "durationMs": 1375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "touch-body",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 2375,
+          "durationMs": 375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        }
+      ],
+      "events": [],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          2750,
+          0
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          1000,
+          -2
+        ],
+        [
+          2375,
+          -2
+        ],
+        [
+          2750,
+          0
+        ]
+      ],
+      "durationMs": 2750
+    },
+    {
+      "id": "lift",
+      "label": "提起与放下",
+      "group": 11,
+      "axes": [
+        "roll",
+        "pitch"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "raised",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 1250,
+          "start": "current",
+          "end": "lifted",
+          "easing": "smooth"
+        },
+        {
+          "asset": "raised",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 1250,
+          "durationMs": 1750,
+          "start": "lifted",
+          "end": "lifted",
+          "easing": "smooth"
+        },
+        {
+          "asset": "raised-moving",
+          "phase": "single",
+          "repeat": 1,
+          "atMs": 3000,
+          "durationMs": 1625,
+          "start": "lifted",
+          "end": "drop-ground",
+          "easing": "fall"
+        },
+        {
+          "asset": "raised",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 4625,
+          "durationMs": 3000,
+          "start": "drop-ground",
+          "end": "drop-ground",
+          "easing": "smooth"
+        }
+      ],
+      "events": [
+        {
+          "atMs": 4625,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "lift:0"
+        }
+      ],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          7625,
+          0
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          7625,
+          0
+        ]
+      ],
+      "positionBalance": [
+        {
+          "kind": "landing",
+          "startMs": 4625,
+          "durationMs": 250,
+          "recoveryMs": 600,
+          "start": "drop-ground",
+          "end": "drop-ground"
+        }
+      ],
+      "screenBalance": {
+        "startMs": 4625,
+        "durationMs": 250,
+        "limitDeg": 10.8
+      },
+      "durationMs": 7625
+    },
+    {
+      "id": "drag",
+      "label": "拖动中",
+      "group": 11,
+      "axes": [],
+      "strategy": "hold",
+      "stages": [
+        {
+          "asset": "raised",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 1250,
+          "start": "drag",
+          "end": "drag",
+          "easing": "smooth"
+        },
+        {
+          "asset": "raised",
+          "phase": "loop",
+          "repeat": 12,
+          "atMs": 1250,
+          "durationMs": 21000,
+          "start": "drag",
+          "end": "drag",
+          "easing": "smooth"
+        }
+      ],
+      "events": [],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          22250,
+          0
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          22250,
+          0
+        ]
+      ],
+      "hidden": true,
+      "durationMs": 22250
+    },
+    {
+      "id": "put-down",
+      "label": "放下",
+      "group": 11,
+      "axes": [
+        "roll",
+        "pitch"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "fall-left",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 1000,
+          "start": "drag",
+          "end": "drop-ground",
+          "easing": "fall"
+        },
+        {
+          "asset": "raised",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 1000,
+          "durationMs": 3000,
+          "start": "drop-ground",
+          "end": "drop-ground",
+          "easing": "smooth"
+        }
+      ],
+      "events": [
+        {
+          "atMs": 1000,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "put-down:0"
+        }
+      ],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          4000,
+          0
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          4000,
+          0
+        ]
+      ],
+      "hidden": true,
+      "positionBalance": [
+        {
+          "kind": "landing",
+          "startMs": 1000,
+          "durationMs": 250,
+          "recoveryMs": 600,
+          "start": "drop-ground",
+          "end": "drop-ground"
+        }
+      ],
+      "screenBalance": {
+        "startMs": 1000,
+        "durationMs": 250,
+        "limitDeg": 10.8
+      },
+      "durationMs": 4000
+    },
+    {
+      "id": "happy",
+      "label": "开心",
+      "group": 12,
+      "axes": [
+        "roll"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "happy",
+          "phase": "single",
+          "repeat": 3,
+          "atMs": 0,
+          "durationMs": 5625,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        }
+      ],
+      "events": [],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          125,
+          5.44
+        ],
+        [
+          250,
+          10.4
+        ],
+        [
+          375,
+          10.4
+        ],
+        [
+          500,
+          5.44
+        ],
+        [
+          625,
+          0
+        ],
+        [
+          875,
+          -2.27
+        ],
+        [
+          1000,
+          -7.78
+        ],
+        [
+          1125,
+          -9.42
+        ],
+        [
+          1250,
+          -9.42
+        ],
+        [
+          1375,
+          -9.42
+        ],
+        [
+          1500,
+          -2.27
+        ],
+        [
+          1625,
+          0
+        ],
+        [
+          1875,
+          0
+        ],
+        [
+          2000,
+          5.44
+        ],
+        [
+          2125,
+          10.4
+        ],
+        [
+          2250,
+          10.4
+        ],
+        [
+          2375,
+          5.44
+        ],
+        [
+          2500,
+          0
+        ],
+        [
+          2750,
+          -2.27
+        ],
+        [
+          2875,
+          -7.78
+        ],
+        [
+          3000,
+          -9.42
+        ],
+        [
+          3125,
+          -9.42
+        ],
+        [
+          3250,
+          -9.42
+        ],
+        [
+          3375,
+          -2.27
+        ],
+        [
+          3500,
+          0
+        ],
+        [
+          3750,
+          0
+        ],
+        [
+          3875,
+          5.44
+        ],
+        [
+          4000,
+          10.4
+        ],
+        [
+          4125,
+          10.4
+        ],
+        [
+          4250,
+          5.44
+        ],
+        [
+          4375,
+          0
+        ],
+        [
+          4625,
+          -2.27
+        ],
+        [
+          4750,
+          -7.78
+        ],
+        [
+          4875,
+          -9.42
+        ],
+        [
+          5000,
+          -9.42
+        ],
+        [
+          5125,
+          -9.42
+        ],
+        [
+          5250,
+          -2.27
+        ],
+        [
+          5375,
+          0
+        ],
+        [
+          5625,
+          0
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          5625,
+          0
+        ]
+      ],
+      "durationMs": 5625
+    },
+    {
+      "id": "music",
+      "label": "随音乐摆动",
+      "group": 12,
+      "axes": [
+        "roll"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "music",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 125,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "music",
+          "phase": "loop",
+          "repeat": 2,
+          "atMs": 125,
+          "durationMs": 8000,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "music",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 8125,
+          "durationMs": 750,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        }
+      ],
+      "events": [],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          125,
+          4
+        ],
+        [
+          250,
+          2
+        ],
+        [
+          500,
+          0
+        ],
+        [
+          625,
+          -2
+        ],
+        [
+          750,
+          -4
+        ],
+        [
+          1000,
+          -4
+        ],
+        [
+          1125,
+          4
+        ],
+        [
+          1250,
+          2
+        ],
+        [
+          1500,
+          0
+        ],
+        [
+          1625,
+          -2
+        ],
+        [
+          1750,
+          -4
+        ],
+        [
+          2000,
+          -4
+        ],
+        [
+          2125,
+          4
+        ],
+        [
+          2250,
+          2
+        ],
+        [
+          2500,
+          0
+        ],
+        [
+          2625,
+          -2
+        ],
+        [
+          2750,
+          -4
+        ],
+        [
+          3000,
+          -4
+        ],
+        [
+          3125,
+          4
+        ],
+        [
+          3250,
+          2
+        ],
+        [
+          3500,
+          0
+        ],
+        [
+          3625,
+          -2
+        ],
+        [
+          3750,
+          0
+        ],
+        [
+          4000,
+          0
+        ],
+        [
+          4125,
+          4
+        ],
+        [
+          4250,
+          2
+        ],
+        [
+          4500,
+          0
+        ],
+        [
+          4625,
+          -2
+        ],
+        [
+          4750,
+          -4
+        ],
+        [
+          5000,
+          -4
+        ],
+        [
+          5125,
+          4
+        ],
+        [
+          5250,
+          2
+        ],
+        [
+          5500,
+          0
+        ],
+        [
+          5625,
+          -2
+        ],
+        [
+          5750,
+          -4
+        ],
+        [
+          6000,
+          -4
+        ],
+        [
+          6125,
+          4
+        ],
+        [
+          6250,
+          2
+        ],
+        [
+          6500,
+          0
+        ],
+        [
+          6625,
+          -2
+        ],
+        [
+          6750,
+          -4
+        ],
+        [
+          7000,
+          -4
+        ],
+        [
+          7125,
+          4
+        ],
+        [
+          7250,
+          2
+        ],
+        [
+          7500,
+          0
+        ],
+        [
+          7625,
+          -2
+        ],
+        [
+          7750,
+          0
+        ],
+        [
+          8000,
+          0
+        ],
+        [
+          8875,
+          0
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          8875,
+          0
+        ]
+      ],
+      "durationMs": 8875
+    },
+    {
+      "id": "boundary-tour",
+      "label": "探头 → 爬墙 → 落地",
+      "group": 0,
+      "axes": [
+        "roll",
+        "pitch"
+      ],
+      "strategy": "track",
+      "stages": [
+        {
+          "asset": "walk-left",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 0,
+          "durationMs": 375,
+          "start": "current",
+          "end": "current",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-left",
+          "phase": "loop",
+          "repeat": 3,
+          "atMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "left-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "walk-left",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 2625,
+          "durationMs": 750,
+          "start": "left-ground",
+          "end": "left-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-left-main",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 3375,
+          "durationMs": 1125,
+          "start": "left-ground",
+          "end": "left-hidden",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-left-main",
+          "phase": "loop",
+          "repeat": 2,
+          "atMs": 4500,
+          "durationMs": 1000,
+          "start": "left-hidden",
+          "end": "left-hidden",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-left-rise",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 5500,
+          "durationMs": 500,
+          "start": "left-hidden",
+          "end": "left-peek",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-left-rise",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 6000,
+          "durationMs": 1750,
+          "start": "left-peek",
+          "end": "left-peek",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-left-rise",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 7750,
+          "durationMs": 375,
+          "start": "left-peek",
+          "end": "left-hidden",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-left-main",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 8125,
+          "durationMs": 500,
+          "start": "left-hidden",
+          "end": "left-hidden",
+          "easing": "smooth"
+        },
+        {
+          "asset": "hide-left-main",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 8625,
+          "durationMs": 875,
+          "start": "left-hidden",
+          "end": "left-ground",
+          "easing": "smooth"
+        },
+        {
+          "asset": "climb-left",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 9500,
+          "durationMs": 375,
+          "start": "left-ground",
+          "end": "left-wall-low",
+          "easing": "smooth"
+        },
+        {
+          "asset": "climb-left",
+          "phase": "loop",
+          "repeat": 2,
+          "atMs": 9875,
+          "durationMs": 2000,
+          "start": "left-wall-low",
+          "end": "left-wall-high",
+          "easing": "linear"
+        },
+        {
+          "asset": "fall-left",
+          "phase": "start",
+          "repeat": 1,
+          "atMs": 11875,
+          "durationMs": 500,
+          "start": "left-wall-high",
+          "end": "left-wall-high",
+          "easing": "smooth"
+        },
+        {
+          "asset": "fall-left",
+          "phase": "loop",
+          "repeat": 1,
+          "atMs": 12375,
+          "durationMs": 1000,
+          "start": "left-wall-high",
+          "end": "left-air-floor",
+          "easing": "fall"
+        },
+        {
+          "asset": "fall-left",
+          "phase": "end",
+          "repeat": 1,
+          "atMs": 13375,
+          "durationMs": 3000,
+          "start": "left-landing",
+          "end": "left-landing",
+          "easing": "smooth"
+        }
+      ],
+      "events": [
+        {
+          "atMs": 13375,
+          "kind": "landing",
+          "axis": "pitch",
+          "amplitude": 3,
+          "durationMs": 300,
+          "peakMs": 120,
+          "id": "boundary-tour:0"
+        }
+      ],
+      "roll": [
+        [
+          0,
+          0
+        ],
+        [
+          375,
+          0
+        ],
+        [
+          445.3125,
+          -0.02294921875
+        ],
+        [
+          515.625,
+          -0.08984375
+        ],
+        [
+          585.9375,
+          -0.19775390625
+        ],
+        [
+          656.25,
+          -0.34375
+        ],
+        [
+          726.5625,
+          -0.52490234375
+        ],
+        [
+          796.875,
+          -0.73828125
+        ],
+        [
+          867.1875,
+          -0.98095703125
+        ],
+        [
+          937.5,
+          -1.25
+        ],
+        [
+          1007.8125,
+          -1.54248046875
+        ],
+        [
+          1078.125,
+          -1.85546875
+        ],
+        [
+          1148.4375,
+          -2.18603515625
+        ],
+        [
+          1218.75,
+          -2.53125
+        ],
+        [
+          1289.0625,
+          -2.88818359375
+        ],
+        [
+          1359.375,
+          -3.25390625
+        ],
+        [
+          1429.6875,
+          -3.62548828125
+        ],
+        [
+          1500.0,
+          -4.0
+        ],
+        [
+          1570.3125,
+          -4.37451171875
+        ],
+        [
+          1640.625,
+          -4.74609375
+        ],
+        [
+          1710.9375,
+          -5.11181640625
+        ],
+        [
+          1781.25,
+          -5.46875
+        ],
+        [
+          1851.5625,
+          -5.81396484375
+        ],
+        [
+          1921.875,
+          -6.14453125
+        ],
+        [
+          1992.1875,
+          -6.45751953125
+        ],
+        [
+          2062.5,
+          -6.75
+        ],
+        [
+          2132.8125,
+          -7.01904296875
+        ],
+        [
+          2203.125,
+          -7.26171875
+        ],
+        [
+          2273.4375,
+          -7.47509765625
+        ],
+        [
+          2343.75,
+          -7.65625
+        ],
+        [
+          2414.0625,
+          -7.80224609375
+        ],
+        [
+          2484.375,
+          -7.91015625
+        ],
+        [
+          2554.6875,
+          -7.97705078125
+        ],
+        [
+          2625.0,
+          -8.0
+        ],
+        [
+          3375,
+          -8
+        ],
+        [
+          9875,
+          -8
+        ],
+        [
+          11875,
+          -5
+        ],
+        [
+          16375,
+          -5
+        ]
+      ],
+      "pitch": [
+        [
+          0,
+          0
+        ],
+        [
+          5500,
+          0
+        ],
+        [
+          6000,
+          -2
+        ],
+        [
+          7750,
+          -2
+        ],
+        [
+          8125,
+          0
+        ],
+        [
+          16375,
+          0
+        ]
+      ],
+      "approach": {
+        "anchor": "left-ground",
+        "endMs": 3375
+      },
+      "positionBalance": [
+        {
+          "kind": "walk",
+          "startMs": 375,
+          "durationMs": 2250,
+          "start": "current",
+          "end": "left-ground"
+        },
+        {
+          "kind": "landing",
+          "startMs": 13375,
+          "durationMs": 250,
+          "recoveryMs": 600,
+          "start": "left-landing",
+          "end": "left-landing"
+        }
+      ],
+      "screenBalance": {
+        "startMs": 375,
+        "durationMs": 2250,
+        "limitDeg": 10.8
+      },
+      "durationMs": 16375
+    }
+  ],
+  "all": [
+    "climb-left",
+    "climb-top-left",
+    "fall-left",
+    "walk-left",
+    "walk-fast-left",
+    "hide-left",
+    "climb-right",
+    "climb-top-right",
+    "fall-right",
+    "walk-right",
+    "walk-fast-right",
+    "hide-right",
+    "walk-center",
+    "ropeSkipping",
+    "squat",
+    "clean",
+    "water",
+    "bubbles",
+    "touch-head",
+    "touch-body",
+    "lift",
+    "happy",
+    "music"
+  ],
+  "revision": "6b94e16948ee09bb0a99546b0798f3fee64e752e39f8ee28fa58ee6f8953b158"
+}

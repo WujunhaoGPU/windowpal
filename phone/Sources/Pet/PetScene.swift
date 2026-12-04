@@ -10,11 +10,43 @@ final class PetScene: SKScene {
         didSet { onStatusChange?(status) }
     }
     var onBackgroundTap: (() -> Void)?
+    var onRequestPerformance: ((String) -> Bool)?
+    var onCancelPerformance: (() -> Void)?
+    var onPerformanceState: ((String, Double, Double, Double, String) -> Void)?
+    private(set) var performanceCatalog: PetPerformanceCatalog?
+    private var performanceAction: PetPerformance?
+    private var performanceElapsed = 0.0
+    private var performanceOrigin = CGPoint.zero
+    private var performanceFrame: PetFrame?
+    private var performanceTexture: String?
+    private var performanceEvents = Set<String>()
+    private var performanceRemote = false
+    private var performanceReserved = false
+    private var localSuite: [String] = []
+    private var dragPoint: CGPoint?
+    private var pressedAt = 0.0
+    private var pressedPoint: CGPoint?
+    private var pressedRegion = "head"
+    private var dragged = false
+    private var dropX: CGFloat = 0.5
     var onPerformancePose: ((String, Double, Double, Double) -> Void)?
 
     private let player = PetAnimationPlayer()
     private let actor = SKNode()
     private let sprite = SKSpriteNode()
+    // Source bubbles are baked into a fixed canvas. Fade only its top strip;
+    // preserve opaque character pixels and leave feet / floor contact untouched.
+    private lazy var bubbleEdgeShader = SKShader(source: """
+        void main() {
+            vec4 color = SKDefaultShading();
+            float edge = smoothstep(0.0, 0.065, 1.0 - v_tex_coord.y);
+            float opaqueCharacter = smoothstep(0.90, 0.99, color.a);
+            // Overlapping bubbles can be opaque too. The outermost six source
+            // pixels must always reach zero; the character begins below this strip.
+            float border = smoothstep(0.0, 0.006, 1.0 - v_tex_coord.y);
+            gl_FragColor = color * min(border, mix(edge, 1.0, opaqueCharacter));
+        }
+        """)
     private let failureLabel = SKLabelNode(fontNamed: "PingFangSC-Regular")
     private var catalog: PetAssetCatalog?
     private var resourceRoot: URL?
@@ -96,6 +128,7 @@ final class PetScene: SKScene {
         if catalog == nil {
             do {
                 catalog = try PetAssetCatalog(rootURL: resourceRoot)
+                if let catalog { performanceCatalog = try PetPerformanceCatalog.load(root: catalog.rootURL) }
                 loadError = nil
                 start(activity, autonomous: false, external: !manualActivityActive && activity == externalActivity)
             } catch {
@@ -112,6 +145,19 @@ final class PetScene: SKScene {
             }
         }
         isPaused = !active
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["ROBOT_OFFLINE"] == "1",
+           let action = ProcessInfo.processInfo.environment["ROBOT_TEST_PERFORMANCE"] {
+            // Wait until the view has installed its offline connection callbacks.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
+                guard let self else { return }
+                self.playPerformance(action, remote: true)
+                if let time = ProcessInfo.processInfo.environment["ROBOT_TEST_TIME"], let seconds = Double(time), seconds.isFinite {
+                    self.performanceElapsed = max(0, seconds); self.renderPerformance(); self.isPaused = true
+                }
+            }
+        }
+        #endif
         publishStatus()
     }
 
@@ -128,15 +174,85 @@ final class PetScene: SKScene {
         layoutStage()
     }
 
-    func preparePerformance(_ name: String) {
-        guard let activity = PetActivity.parse(name), let catalog,
-              let sequence = catalog.sequence(named: activity.assetID) else { return }
-        // Decode the reusable cycle before the motor is armed, keeping the existing cache budget.
-        let frames = (sequence.clip(.loop) ?? sequence.clip(.single))?.frames ?? []
-        for frame in frames { _ = try? catalog.texture(for: frame) }
+    @discardableResult
+    func preparePerformance(_ name: String) -> Bool {
+        guard let action = performanceCatalog?.action(name), let catalog else { return false }
+        for stage in action.stages {
+            guard let clip = catalog.sequence(named: stage.asset)?.clip(stage.phase) else { return false }
+            // Warm only the first source frame of each stage; the texture cache
+            // remains bounded and the full pack is never decoded at once.
+            if let frame = clip.frames.first { _ = try? catalog.texture(for: frame) }
+        }
+        return true
+    }
+
+    func requestPerformance(_ name: String) {
+        if onRequestPerformance?(name) == true {
+            performanceReserved = true; manualActivityActive = true; idleElapsed = 0
+            return
+        }
+        if name == "all", let catalog = performanceCatalog {
+            localSuite = catalog.all
+            if !localSuite.isEmpty { playPerformance(localSuite.removeFirst(), remote: false) }
+        } else { localSuite = []; playPerformance(name, remote: false) }
+    }
+
+    func positionContext() -> [String: Double] {
+        ["width": Double(size.width), "height": Double(canvasHeight), "originX": Double(actor.position.x), "dropX": Double(dropX)]
+    }
+
+    func entryOffsetMs(_ name: String) -> Double {
+        guard let approach = performanceCatalog?.action(name)?.approach else { return 0 }
+        let destination = anchor(approach.anchor)
+        // Same contact anchor, including height: being above the edge is not arrival.
+        let tolerance = max(3, canvasHeight * 0.025)
+        return hypot(actor.position.x-destination.x, actor.position.y-destination.y) <= tolerance ? approach.endMs : 0
+    }
+
+    func playPerformance(_ name: String, remote: Bool = true, startAtMs: Double? = nil) {
+        guard preparePerformance(name), let action = performanceCatalog?.action(name) else { return }
+        manualActivityActive = true
+        performanceOrigin = actor.position
+        performanceElapsed = (startAtMs ?? entryOffsetMs(name)) / 1000
+        performanceEvents = Set(action.events.filter { $0.atMs < performanceElapsed * 1000 }.map { $0.id })
+        performanceFrame = nil; performanceTexture = nil
+        performanceRemote = remote
+        performanceReserved = false
+        performanceAction = action
+        children.filter { $0.name == "edge-effect" }.forEach { $0.removeFromParent() }
+        manualActivityActive = true; player.cancel(); lastUpdate = nil
+        renderPerformance()
+    }
+
+    func freezePerformance() {
+        performanceFrame = performanceFrame ?? player.frame
+        performanceAction = nil; performanceReserved = true
+        player.cancel(); manualActivityActive = true
+        children.filter { $0.name == "edge-effect" }.forEach { $0.removeFromParent() }
+    }
+
+    func stopPerformance() {
+        #if DEBUG
+        // The offline snapshot launch has no live lease. Ignore the connection
+        // object's initial reset while inspecting a fixed native source frame.
+        if ProcessInfo.processInfo.environment["ROBOT_OFFLINE"] == "1",
+           ProcessInfo.processInfo.environment["ROBOT_TEST_TIME"] != nil { return }
+        #endif
+        pressedPoint = nil; dragged = false
+        guard performanceAction != nil || performanceFrame != nil || performanceReserved else { return }
+        performanceReserved = false
+        performanceAction = nil; performanceFrame = nil; performanceTexture = nil
+        performanceEvents = []; localSuite = []
+        children.filter { $0.name == "edge-effect" }.forEach { $0.removeFromParent() }
+        setActivity(.idle)
     }
 
     func setActivity(_ activity: PetActivity) {
+        if performanceAction != nil || performanceReserved {
+            performanceReserved = false
+            performanceAction = nil; performanceFrame = nil; performanceTexture = nil
+            onCancelPerformance?()
+        }
         let chosen: PetActivity
         if reducedMotion && [.walkLeft, .walkRight, .climb].contains(activity) {
             chosen = .idle
@@ -201,6 +317,12 @@ final class PetScene: SKScene {
         let interval = max(0, currentTime - previous)
         // A foreground stall is treated as a pause; never jump across the room on return.
         guard interval.isFinite, interval <= 0.5 else { return }
+        if pressedPoint != nil, !dragged, ProcessInfo.processInfo.systemUptime - pressedAt >= 0.4 { beginDrag() }
+        if performanceAction != nil {
+            performanceElapsed += interval
+            renderPerformance()
+            return
+        }
         elapsedActivity += interval
         player.advance(by: interval)
         moveActor(by: interval)
@@ -217,36 +339,54 @@ final class PetScene: SKScene {
         if player.state == .finished {
             if climbStage == .approaching { beginClimbing() }
             else { resumeBackgroundActivity() }
-        } else if activity == .idle, autonomyEnabled, attentionPoint == nil, externalActivity == nil {
+        } else if activity == .idle, !manualActivityActive, autonomyEnabled, attentionPoint == nil, externalActivity == nil {
             idleElapsed += interval
             if idleElapsed >= nextIdleDecision { chooseIdleActivity() }
         }
-        let head = [0.0, 5.44, 10.4, 10.4, 5.44, 0, -2.27, -7.78, -9.42, -9.42, -9.42, -2.27, 0]
-        let roll = activity == .happy && head.indices.contains(player.frameIndex) ? head[player.frameIndex] : 0
-        var pitch = 0.0
-        if activity == .ropeSkipping {
-            let landings = [1.125,1.75,2.25,2.625,3.25,3.75,4.125,4.75,5.625]
-            for landing in landings {
-                let t = (elapsedActivity-landing)/0.3
-                if t >= 0 && t <= 1 {
-                    let u = t < 0.23 ? t/0.23 : (1-t)/0.77
-                    pitch = max(pitch, 3*u*u*(3-2*u))
-                }
-            }
-        }
-        onPerformancePose?(activity.rawValue, elapsedActivity, roll, pitch)
+        onPerformancePose?(activity.rawValue, elapsedActivity, 0, 0)
+        onPerformanceState?(activity.rawValue, elapsedActivity, 0, 0, "idle")
         publishStatus()
     }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let touch = touches.first else { return }
+        // Pausing animation must leave the menu reachable.
+        guard active else { onBackgroundTap?(); return }
         let point = touch.location(in: actor)
-        guard loadError == nil, touchIsOnPet(point) else {
-            onBackgroundTap?()
-            return
+        guard loadError == nil, touchIsOnPet(point) else { onBackgroundTap?(); return }
+        pressedAt = ProcessInfo.processInfo.systemUptime
+        pressedPoint = touch.location(in: self); dragged = false
+        let scale = canvasHeight / 1000
+        let sourceY = (970 - point.y / scale) / 2
+        pressedRegion = sourceY < 200 ? "head" : "body"
+    }
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard let touch = touches.first, let start = pressedPoint else { return }
+        let p = touch.location(in: self)
+        if !dragged, hypot(p.x-start.x, p.y-start.y) > 12 { beginDrag() }
+        if dragged {
+            dragPoint = CGPoint(x: min(size.width, max(0, p.x)), y: min(size.height, max(0, p.y)))
+            dropX = min(0.8, max(0.2, p.x / max(1, size.width)))
+            renderPerformance()
         }
-        guard active else { return }
-        setActivity(.touch)
+    }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard pressedPoint != nil else { return }
+        pressedPoint = nil
+        if dragged {
+            dragged = false
+            requestPerformance("put-down")
+        } else { requestPerformance(pressedRegion == "head" ? "touch-head" : "touch-body") }
+    }
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        pressedPoint = nil; dragged = false; onCancelPerformance?(); stopPerformance()
+    }
+    private func beginDrag() {
+        guard let pressedPoint, !dragged else { return }
+        dragged = true; dragPoint = pressedPoint
+        dropX = min(0.8, max(0.2, pressedPoint.x / max(1, size.width)))
+        // The director acquires a stationary lease. No gesture positions go to BLE.
+        requestPerformance("drag")
     }
 
     private func configureScene() {
@@ -271,6 +411,7 @@ final class PetScene: SKScene {
             actor.position = CGPoint(x: size.width / 2, y: groundY)
             hasPlacedActor = true
         }
+        if performanceAction != nil { renderPerformance(); return }
         actor.position.x = boundedX(actor.position.x)
         actor.position.y = groundY
         if climbStage == .climbing { updateClimbPose() }
@@ -321,7 +462,8 @@ final class PetScene: SKScene {
     }
 
     private func layoutSprite() {
-        guard let frame = player.frame, let pixelSize = catalog?.pixelSize(for: frame) else { return }
+        guard let frame = performanceFrame ?? player.frame, let pixelSize = catalog?.pixelSize(for: frame) else { return }
+        sprite.shader = frame.texture.hasPrefix("textures/bubbles/") ? bubbleEdgeShader : nil
         let scale = canvasHeight / frame.sourceSize.y
         sprite.size = CGSize(width: pixelSize.width * scale, height: pixelSize.height * scale)
         // Fixed pose/phase baselines preserve the original canvas coordinates.
@@ -407,7 +549,7 @@ final class PetScene: SKScene {
     }
 
     private func touchIsOnPet(_ point: CGPoint) -> Bool {
-        guard let frame = player.frame else { return false }
+        guard let frame = performanceFrame ?? player.frame else { return false }
         let logical = catalog?.manifest.coordinateSystem?.logicalSize ?? PetVector(500, 500)
         let scale = canvasHeight / frame.sourceSize.y
         guard scale > 0 else { return false }
@@ -425,7 +567,10 @@ final class PetScene: SKScene {
 
     private func chooseIdleActivity() {
         let options: [PetActivity] = reducedMotion ? [.think, .happy, .sleep] : [.walkLeft, .walkRight, .think, .happy, .sleep]
-        start(options.randomElement() ?? .think, autonomous: true)
+        let choice = options.randomElement() ?? .think
+        if [.walkLeft, .walkRight, .happy].contains(choice) {
+            requestPerformance(choice == .walkLeft ? "walk-left" : choice == .walkRight ? "walk-right" : "happy")
+        } else { start(choice, autonomous: true) }
     }
 
     private func fail(_ error: Error) {
@@ -441,7 +586,7 @@ final class PetScene: SKScene {
         let next = PetSceneStatus(
             state: loadError != nil ? .failed : !active ? .paused : catalog == nil ? .loading : .playing,
             activity: activity,
-            message: loadError != nil ? "角色素材暂时不可用" : !active ? "已暂停" : catalog == nil ? "正在准备角色" : activity.label,
+            message: loadError != nil ? "角色素材暂时不可用" : !active ? "已暂停" : catalog == nil ? "正在准备角色" : performanceAction?.label ?? activity.label,
             phase: player.phase?.rawValue,
             isActive: active,
             isReducedMotion: reducedMotion,
@@ -451,5 +596,86 @@ final class PetScene: SKScene {
         guard next != status else { return }
         status = next
         onStatusChange?(next)
+    }
+}
+
+extension PetScene {
+    private func anchor(_ name: String) -> CGPoint {
+        if name == "current" { return performanceOrigin }
+        guard let data = performanceCatalog?.anchors[name] else { return performanceOrigin }
+        let scale = canvasHeight / 1000
+        var x = CGFloat(data[0]) * size.width, y = CGFloat(data[1]) * size.height
+        if name == "drag", let dragPoint { x = dragPoint.x; y = dragPoint.y }
+        if name == "drop-ground" { x = dropX * size.width }
+        return CGPoint(x: x - (CGFloat(data[2])-500)*scale,
+                       y: y - (970-CGFloat(data[3]))*scale)
+    }
+    private func renderPerformance() {
+        guard let action = performanceAction, let catalog else { return }
+        let ms = min(action.durationMs, performanceElapsed * 1000)
+        guard let stage = action.stages.last(where: { ms >= $0.atMs }) else { return }
+        let asset = action.id == "walk-center" && performanceOrigin.x > size.width / 2 ? "walk-left" : stage.asset
+        guard let clip = catalog.sequence(named: asset)?.clip(stage.phase) else { return }
+        let holding = action.id == "drag" && dragged
+        let local = holding ? max(0, performanceElapsed*1000-stage.atMs)
+                            : min(stage.durationMs - 0.0001, max(0, ms-stage.atMs))
+        let clipMs = clip.duration * 1000
+        var remaining = local.truncatingRemainder(dividingBy: clipMs)
+        var frame = clip.frames.last!
+        for candidate in clip.frames {
+            if remaining < candidate.durationMs { frame = candidate; break }
+            remaining -= candidate.durationMs
+        }
+        var u = min(1, max(0, (ms-stage.atMs)/stage.durationMs))
+        if stage.easing == "smooth" { u = u*u*(3-2*u) }
+        if stage.easing == "fall" { u *= u }
+        let a = anchor(stage.start), b = anchor(stage.end)
+        actor.position = CGPoint(x: a.x+(b.x-a.x)*u, y: a.y+(b.y-a.y)*u)
+        if let baseline = stage.floorBaseline, baseline.count == 2 {
+            actor.position.y += CGFloat(baseline[0]+(baseline[1]-baseline[0])*u-970) * canvasHeight/1000
+        }
+        performanceFrame = frame
+        if performanceTexture != frame.texture {
+            do { sprite.texture = try catalog.texture(for: frame); performanceTexture = frame.texture }
+            catch { fail(error); onCancelPerformance?(); return }
+        }
+        sprite.isHidden = false; layoutSprite()
+        for event in action.events where event.atMs <= ms && !performanceEvents.contains(event.id) {
+            performanceEvents.insert(event.id)
+            if ms-event.atMs < 150 { showBoundaryEffect(event) }
+        }
+        let finished = ms >= action.durationMs && !holding
+        onPerformanceState?(action.id, ms/1000, action.target("roll", seconds: ms/1000),
+                            action.target("pitch", seconds: ms/1000), finished ? "finished" : holding && ms >= action.durationMs ? "holding" : "playing")
+        if finished && !performanceRemote {
+            if !localSuite.isEmpty { playPerformance(localSuite.removeFirst(), remote: false) }
+            else { stopPerformance() }
+        }
+        publishStatus()
+    }
+    private func showBoundaryEffect(_ event: PetPerformanceEvent) {
+        guard event.kind == "edge-bubble" || event.kind == "glass-drop" else { return }
+        let bubble = event.kind == "edge-bubble"
+        // Boundary-only remnants: do not duplicate the bubbles/pool baked into PNGs.
+        let radius: CGFloat = bubble ? 9 : 3
+        let node = SKShapeNode(ellipseOf: CGSize(width: radius*2, height: bubble ? radius*2 : radius*3))
+        node.name = "edge-effect"; node.zPosition = 10
+        node.strokeColor = bubble ? .white.withAlphaComponent(0.6) : .cyan.withAlphaComponent(0.5)
+        node.lineWidth = 1; node.fillColor = .clear
+        let index = performanceEvents.count
+        if bubble {
+            // Continue above the PNG's bubble field, then burst on the window
+            // edge. Do not draw another bubble over the baked-in source effects.
+            node.position = CGPoint(x: actor.position.x + CGFloat((index%3)-1)*canvasHeight*0.2,
+                                    y: min(size.height-20, actor.position.y + canvasHeight*0.99))
+            addChild(node)
+            let contact = CGPoint(x: min(size.width-10,max(10,node.position.x+24)), y: size.height-3)
+            node.run(.sequence([.move(to: contact,duration: 0.55),
+                .group([.scale(to:1.7,duration:0.2),.fadeOut(withDuration:0.2)]),.removeFromParent()]))
+        } else {
+            node.position = CGPoint(x: actor.position.x + CGFloat((index%3)-1)*30, y: 16)
+            addChild(node)
+            node.run(.sequence([.group([.moveBy(x:0,y:-13,duration:0.6),.fadeOut(withDuration:0.6)]),.removeFromParent()]))
+        }
     }
 }

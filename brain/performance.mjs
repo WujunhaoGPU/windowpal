@@ -1,137 +1,95 @@
+import {readMotionProfileForStartup} from './motion-profile.mjs';
 import {createServer} from 'node:http';
 import {spawn} from 'node:child_process';
 import {createInterface} from 'node:readline';
-import {randomUUID,timingSafeEqual} from 'node:crypto';
+import {timingSafeEqual} from 'node:crypto';
+import {pathToFileURL,fileURLToPath} from 'node:url';
 import {WebSocketServer,WebSocket} from 'ws';
 import {getToken} from './config.mjs';
-import {happyCurve,ropeCurve} from './performance-curve.mjs';
+import {catalog} from './performance-catalog.mjs';
+import {PerformanceDirector} from './performance-director.mjs';
+import {TuningStore} from './performance-tuning.mjs';
+import {createReviewServer} from './performance-review.mjs';
+import {GimbalTelemetry} from './gimbal-telemetry.mjs';
 
-const credential=Buffer.from('Bearer '+getToken());
-const authorized=req=>{const b=Buffer.from(req.headers.authorization||'');return b.length===credential.length&&timingSafeEqual(b,credential)};
-const log=x=>console.log(JSON.stringify({at:new Date().toISOString(),...x}));
-const device=process.env.OM6_DEVICE;
-if(!device) throw Error('OM6_DEVICE required');
-const driver=spawn('./tools/om6/run-servo',[device],{stdio:['pipe','pipe','pipe']});
-let phone, phase='connecting', bleReady=false, sample, lastSample=0, id='', seq=0, lastPhoneSeq=-1;
-let action='happy', started=0, stageAt=0, rawGain=10, sign=1, calibrationStart=0, stableSince=0, last, requested=false;
-let history=[]; let previousPose, velocity=0, lastDesired=0, lastControlTime=0, lastAnimationProgress=0;
-driver.stdin.on('error',error=>log({type:'driver-input-closed',message:error.message}));
-const command=x=>{if(driver.exitCode===null&&!driver.stdin.destroyed&&driver.stdin.writable)driver.stdin.write(JSON.stringify(x)+'\n')};
-const tell=x=>{if(phone?.readyState===WebSocket.OPEN)phone.send(JSON.stringify(x))};
-const speed=(roll=0,pitch=0)=>command({op:'speed',id,seq:seq++,roll,pitch});
-function stop(reason,failed=true){
-  command({op:'stop'});tell({op:'stop',id});
-  last={action,id,reason,failed,samples:history.length};
-  if(history.length){last.maxError=Math.max(...history.map(x=>Math.abs(x.target-x.actual)));last.rmsError=Math.sqrt(history.reduce((s,x)=>s+(x.target-x.actual)**2,0)/history.length)}
-  log({type:'result',...last});phase='stopping';requested=false;
-}
-function start(which){
-  if(!['happy','ropeSkipping'].includes(which)||!phone||!bleReady||phase!=='idle'||!sample||performance.now()-lastSample>200||sample.flat)return false;
-  id=randomUUID();seq=0;lastPhoneSeq=-1;action=which;history=[];sample=null;
-  velocity=0;previousPose=null;stableSince=0;phase='preparing';stageAt=performance.now();started=stageAt;requested=true;tell({op:'prepare',id,action});
-  log({type:'prepare',id,action});return true;
-}
-createInterface({input:driver.stdout}).on('line',line=>{
-  let e;try{e=JSON.parse(line)}catch{return}log({driver:e});
-  if(e.type==='stopped'){
-    bleReady=true;
-    if(phase==='connecting'||phase==='stopping')phase='idle';
+export function createPerformanceServer({token,driver,log=()=>{},now,review=false,telemetryMounting={},motionProfile=null}) {
+  const credential=Buffer.from('Bearer '+token);
+  const authorized=req=>{const b=Buffer.from(req.headers.authorization||'');return b.length===credential.length&&timingSafeEqual(b,credential)};
+  let phone;
+  const command=x=>{
+    if(driver.exitCode!==null||driver.stdin.destroyed||!driver.stdin.writable)return;
+    // Never queue a stream of old velocities behind a blocked child pipe.
+    if(x.op==='speed'&&driver.stdin.writableLength>0)return;
+    const packet=['speed','arm','renew'].includes(x.op)?{...x,validUntilUnixMs:Date.now()+250}:x;
+    driver.stdin.write(JSON.stringify(packet)+'\n');
+  };
+  const tell=x=>{if(phone?.readyState===WebSocket.OPEN)phone.send(JSON.stringify(x))};
+  const tuning=review?new TuningStore(review.tuningPath??fileURLToPath(new URL('../.runtime/performance-tuning.json',import.meta.url))):null;
+  const director=new PerformanceDirector({sendPhone:tell,sendDriver:command,log,now,motionProfile,...(tuning?{getTuning:id=>tuning.get(id)}:{})});
+  const telemetry=new GimbalTelemetry(now,telemetryMounting);director.telemetry=telemetry;
+  const reviewApp=review?createReviewServer({director,tuning}):null;
+  if(reviewApp){
+    reviewApp.server.listen(review.port??18767,'127.0.0.1',()=>log({type:'review-listening',port:reviewApp.server.address().port}));
+    reviewApp.server.on('error',error=>log({type:'review-error',message:error.message}));
   }
-  if(e.type==='error'||e.type==='expired'||e.type==='rejected'){bleReady=false;stop(e.message||e.type);phase='fault'}
-});
-createInterface({input:driver.stderr}).on('line',message=>log({driverError:message}));
-driver.on('exit',(code)=>{bleReady=false;stop('BLE service exited '+code);phase='fault'});
-driver.on('error',error=>{bleReady=false;log({error:error.message});phase='fault'});
-const ws=new WebSocketServer({noServer:true,maxPayload:4096});
-const server=createServer(async(req,res)=>{
-  const reply=(code,obj)=>{res.writeHead(code,{'Content-Type':'application/json'});res.end(JSON.stringify(obj))};
-  if(!authorized(req))return reply(401,{error:'unauthorized'});
-  if(req.method==='GET'&&req.url==='/status')return reply(200,{phase,bleReady,phone:!!phone,sample,last,rawGain,sign});
-  if(!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress))return reply(403,{});
-  if(req.method==='POST'&&req.url==='/stop'){stop('user stopped');return reply(200,{phase})}
-  if(req.method==='POST'&&req.url==='/happy')return reply(start('happy')?200:409,{phase});
-  if(req.method==='POST'&&req.url==='/rope')return reply(start('ropeSkipping')?200:409,{phase});
-  reply(404,{});
-});
-server.on('upgrade',(req,socket,head)=>{
-  if(req.url!=='/face'||!authorized(req)||phone){socket.destroy();return}
-  ws.handleUpgrade(req,socket,head,client=>{
-    phone=client;lastPhoneSeq=-1;sample=null;log({type:'phone-connected'});
-    client.on('message',bytes=>{
-      try{
-        const s=JSON.parse(bytes);
-        if(s.type==='request'){start(s.action);return}
-        if(s.type!=='pose'||!['time','sampleTime','roll','pitch','progress','targetRoll','targetPitch','seq'].every(k=>Number.isFinite(s[k]))||s.time-s.sampleTime>0.15||s.time<s.sampleTime)return;
-        if(phase!=='idle'&&phase!=='connecting'&&s.id!==id)return;
-        if(s.seq<=lastPhoneSeq)return;lastPhoneSeq=s.seq;
-        if(previousPose && s.id===previousPose.id && s.time>previousPose.time){const key=action==='happy'?'roll':'pitch';const v=(s[key]-previousPose[key])/(s.time-previousPose.time);velocity=0.5*velocity+0.5*v}
-        previousPose=s;sample=s;lastSample=performance.now();
-      }catch{client.close(1008,'invalid sample')}
-    });
-    client.on('error',()=>client.terminate());
-    client.on('close',()=>{if(phone===client){phone=null;sample=null;if(requested)stop('phone disconnected')}});
+  driver.stdin.on('error',()=>director.fault('driver input closed'));
+  createInterface({input:driver.stdout}).on('line',line=>{
+    try {const e=JSON.parse(line);log({driver:e});telemetry.consume(e);director.driver(e);}catch{ /* non-protocol output */ }
   });
-});
-const tick=setInterval(()=>{
-  const now=performance.now();
-  if(!requested)return;
-  if(now-started>18000)return stop('performance deadline');
-  if(!sample){if(now-stageAt>2000)stop('no phone pose after prepare');return}
-  if(now-lastSample>600||sample.flat||Math.abs(sample.roll)>22||Math.abs(sample.pitch)>15){log({type:'pose-stop',age:now-lastSample,roll:sample.roll,pitch:sample.pitch,flat:sample.flat});return stop('pose stale or outside envelope')}
-  if(now-lastSample>150){speed();return;}
-  if(phase==='preparing'){
-    if(now-stageAt<350)return;
-    command({op:'arm',id});phase='calibrating';stageAt=now;calibrationStart=action==='happy'?sample.roll:sample.pitch;speed(action==='happy'?100:0,action==='happy'?0:100);return;
-  }
-  if(phase==='calibrating'){
-    if(now-stageAt<450){speed(action==='happy'?100:0,action==='happy'?0:100);return}
-    speed();phase='calibrationObserve';stageAt=now;return;
-  }
-  if(phase==='calibrationObserve'){
-    speed();if(now-stageAt<300)return;
-    const delta=(action==='happy'?sample.roll:sample.pitch)-calibrationStart;
-    if(Math.abs(delta)<0.7||Math.abs(delta)>9)return stop('roll calibration did not observe expected phone motion');
-    sign=Math.sign(delta);rawGain=Math.max(5,Math.min(25,45/Math.abs(delta)));
-    log({type:'calibration',delta,rawGain,sign});phase='settling';stageAt=now;
-  }
-  if(phase==='settling'){
-    const angle=action==='happy'?sample.roll:sample.pitch;
-    const raw=Math.abs(angle)<0.7 ? 0 : Math.max(-100,Math.min(100,(-angle*3-velocity*0.8)*rawGain*sign));speed(action==='happy'?raw:0,action==='happy'?0:raw);
-    if(Math.abs(angle)<0.7){if(!stableSince)stableSince=now;if(now-stableSince>250){speed();phase='starting';stageAt=now;stableSince=0;tell({op:'play',id,action})}}else stableSince=0;
-    if(now-stageAt>5000)stop('baseline did not settle');return;
-  }
-  if(phase==='starting'){
-    speed();
-    if(sample.activity===action){phase='playing';stageAt=now;lastDesired=0;lastControlTime=now;lastAnimationProgress=0;log({type:'playing',id,action})}
-    else if(now-stageAt>1500)stop('phone did not start animation');return;
-  }
-  if(phase==='playing'){
-    if(sample.activity!==action){if(lastAnimationProgress<(action==='happy'?5.4:5.8))return stop('animation interrupted');phase='returning';stageAt=now;stableSince=0;return}
-    lastAnimationProgress=sample.progress;
-    // Current source-frame target, not a separately timed sine/gesture.
-    const target=action==='happy'?sample.targetRoll:sample.targetPitch;
-    const actual=action==='happy'?sample.roll:sample.pitch;
-    const error=target-actual;
-    const curve=action==='happy'?happyCurve:ropeCurve;
-    const predicted=curve(sample.progress+(now-lastSample)/1000+0.10);
-    const current=curve(sample.progress);
-    const dt=Math.max(.025,(now-lastControlTime)/1000);
-    const feedforward=(predicted.angle-lastDesired)/dt;
-    lastDesired=predicted.angle;lastControlTime=now;
-    let physicalSpeed=(action==='happy'?predicted.velocity*0.95:feedforward)+(current.angle-actual)*1.5-velocity*0.1;
-    const limit=action==='happy'?10.8:3.5;
-    const brakingPose=actual+velocity*0.12;
-    if((brakingPose>limit&&physicalSpeed>0)||(brakingPose< -limit&&physicalSpeed<0))physicalSpeed=0;
-    const roll=Math.max(-500,Math.min(500,physicalSpeed*rawGain*sign));
-    speed(action==='happy'?roll:0,action==='happy'?0:Math.max(-400,Math.min(400,roll)));
-    const record={type:'tracking',id,t:sample.progress,target,actual,raw:roll};history.push(record);log(record);
-  }
-  if(phase==='returning'){
-    const angle=action==='happy'?sample.roll:sample.pitch;
-    const raw=Math.abs(angle)<0.7 ? 0 : Math.max(-100,Math.min(100,(-angle*3-velocity*0.8)*rawGain*sign));speed(action==='happy'?raw:0,action==='happy'?0:raw);
-    if(Math.abs(angle)<0.8){if(!stableSince)stableSince=now;if(now-stableSince>300)stop('completed',false)}else stableSince=0;
-    if(now-stageAt>4000)stop('return did not settle');
-  }
-},50);
-server.listen(18766,'0.0.0.0',()=>log({type:'listening',port:18766}));
-for(const sig of ['SIGINT','SIGTERM'])process.on(sig,()=>{stop('server shutting down');command({op:'shutdown'});clearInterval(tick);server.close();phone?.close();setTimeout(()=>process.exit(),2500)});
+  createInterface({input:driver.stderr}).on('line',message=>log({driverError:message}));
+  driver.on('exit',code=>{telemetry.consume({type:'exit'});director.fault('BLE service exited '+code);});
+  driver.on('error',()=>director.fault('BLE service failed'));
+  const ws=new WebSocketServer({noServer:true,maxPayload:8192});
+  const server=createServer({requestTimeout:5000,headersTimeout:5000},(req,res)=>{
+    const reply=(code,obj)=>{res.writeHead(code,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(obj))};
+    if(!authorized(req))return reply(401,{error:'unauthorized'});
+    if(req.method==='GET'&&req.url==='/status')return reply(200,director.status());
+    if(req.method==='GET'&&req.url==='/telemetry')return reply(200,telemetry.snapshot(true));
+    if(req.method==='GET'&&req.url==='/actions')return reply(200,{revision:catalog.revision,actions:catalog.actions.filter(a=>!a.hidden).map(({id,label,group,durationMs,strategy})=>({id,label,group,durationMs,strategy}))});
+    if(!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress))return reply(403,{});
+    if(req.method==='POST'&&req.url==='/stop'){director.pending=null;director.suite=[];director.stop('user stopped',true);return reply(200,director.status())}
+    if(req.method==='POST'&&req.url==='/cancel'){director.cancel();return reply(200,director.status())}
+    if(req.method==='POST') {
+      let action;
+      try {action=req.url.startsWith('/play/')?decodeURIComponent(req.url.slice(6)):req.url.slice(1);} catch {return reply(400,{error:'invalid action path'});}
+      const result=director.request(action);return reply(result.accepted?202:409,result);
+    }
+    reply(404,{});
+  });
+  server.on('upgrade',(req,socket,head)=>{
+    if(req.url!=='/face'||!authorized(req)||phone){socket.destroy();return}
+    ws.handleUpgrade(req,socket,head,client=>{
+      phone=client;telemetry.phoneState(true);director.attach();tell({op:'hello',revision:catalog.revision});
+      client.on('message',bytes=>{
+        if(phone!==client)return;
+        try{
+          const s=JSON.parse(bytes);
+          if(s.type==='request'&&typeof s.requestID==='string') {
+            tell({op:'request-result',requestID:s.requestID,...director.request(s.action,s.requestID)});return;
+          }
+          if(s.type==='cancel' && (!s.id||s.id===director.id)){director.cancel(s.reason||'cancelled');return;}
+          if(s.type==='emergency-stop'){director.pending=null;director.suite=[];director.stop('phone stopped',true);return;}
+          if(s.type==='unavailable'&&s.id===director.id){director.stop(s.reason||'phone unavailable',true);return;}
+          if(s.type==='pose'&&director.sample(s))telemetry.consumePhone(s);
+        }catch{client.close(1008,'invalid message')}
+      });
+      client.on('error',()=>client.terminate());
+      client.on('close',()=>{if(phone===client){phone=null;telemetry.phoneState(false);director.detach();}});
+    });
+  });
+  let heartbeats=0;
+  const tick=setInterval(()=>{director.tick();reviewApp?.observe();if(++heartbeats%10===0)tell({op:'heartbeat',revision:catalog.revision,phase:director.phase});},50);
+  return {server,director,review:reviewApp,close(){director.pending=null;director.suite=[];director.stop('server shutting down',true);command({op:'shutdown'});clearInterval(tick);reviewApp?.server.close();phone?.close();ws.close();server.close();}};
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href) {
+  if(!process.env.OM6_DEVICE)throw Error('OM6_DEVICE required');
+  if(process.env.OM6_READY!=='1')throw Error('Confirm the phone is securely mounted and the gimbal is clear, then set OM6_READY=1.');
+  const log=x=>console.log(JSON.stringify({at:new Date().toISOString(),...x}));
+  const {profile:motionProfile,warning:profileWarning}=readMotionProfileForStartup(process.env.OM6_MOTION_PROFILE||fileURLToPath(new URL('../.runtime/om6-motion-profile.json',import.meta.url)),process.env.OM6_DEVICE);
+  if(profileWarning)log({type:'motion-profile-unavailable',message:profileWarning,motionEnabled:false});
+  const driver=spawn('./tools/om6/run-servo',[process.env.OM6_DEVICE],{stdio:['pipe','pipe','pipe']});
+  const app=createPerformanceServer({token:getToken(),driver,log,motionProfile,review:{port:Number(process.env.REVIEW_PORT||18767)}});
+  app.server.listen(Number(process.env.PERFORMANCE_PORT||18766),'0.0.0.0',()=>log({type:'listening',port:Number(process.env.PERFORMANCE_PORT||18766)}));
+  app.server.on('error',error=>{log({type:'server-error',message:error.message});app.close();});
+  for(const sig of ['SIGINT','SIGTERM','SIGHUP'])process.once(sig,()=>{app.close();setTimeout(()=>process.exit(),2500)});
+}

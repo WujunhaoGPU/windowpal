@@ -117,6 +117,220 @@
         "loop": "WORK/RopeSkipping/Nomal/B/1",
         "end": "WORK/RopeSkipping/Nomal/C"
       }
+    },
+    {
+      "id": "climb-top-left",
+      "semantic": "climb-top-left",
+      "graph": "climb-top-left",
+      "mood": "Nomal",
+      "phases": {
+        "start": "MOVE/climb.top.left/A_Nomal",
+        "loop": "MOVE/climb.top.left/B/Nomal",
+        "end": "MOVE/climb.top.left/C_Nomal"
+      }
+    },
+    {
+      "id": "fall-left",
+      "semantic": "fall-left",
+      "graph": "fall-left",
+      "mood": "Nomal",
+      "phases": {
+        "start": "MOVE/fall.left/A_Nomal",
+        "loop": "MOVE/fall.left/B_Nomal",
+        "end": "MOVE/fall.left/C_Nomal"
+      },
+      "frameGroups": {
+        "end": [
+          "FLA",
+          "FLB"
+        ]
+      }
+    },
+    {
+      "id": "walk-fast-left",
+      "semantic": "walk-fast-left",
+      "graph": "walk-fast-left",
+      "mood": "Happy",
+      "phases": {
+        "start": "MOVE/walk.left.faster/A_Happy",
+        "loop": "MOVE/walk.left.faster/B_Happy",
+        "end": "MOVE/walk.left.faster/C_Happy"
+      }
+    },
+    {
+      "id": "hide-left-main",
+      "semantic": "hide-left-main",
+      "graph": "hide-left-main",
+      "mood": "Nomal",
+      "phases": {
+        "start": "SideHide_Left_Main/Nomal/A",
+        "loop": "SideHide_Left_Main/Nomal/B_1",
+        "end": "SideHide_Left_Main/Nomal/C"
+      }
+    },
+    {
+      "id": "hide-left-rise",
+      "semantic": "hide-left-rise",
+      "graph": "hide-left-rise",
+      "mood": "Nomal",
+      "phases": {
+        "start": "SideHide_Left_Rise/Nomal/A",
+        "loop": "SideHide_Left_Rise/Nomal/B",
+        "end": "SideHide_Left_Rise/Nomal/C"
+      }
+    },
+    {
+      "id": "climb-top-right",
+      "semantic": "climb-top-right",
+      "graph": "climb-top-right",
+      "mood": "Nomal",
+      "phases": {
+        "start": "MOVE/climb.top.right/A_Nomal",
+        "loop": "MOVE/climb.top.right/B/Nomal",
+        "end": "MOVE/climb.top.right/C_Nomal"
+      }
+    },
+    {
+      "id": "fall-right",
+      "semantic": "fall-right",
+      "graph": "fall-right",
+      "mood": "Nomal",
+      "phases": {
+        "start": "MOVE/fall.right/A_Nomal",
+        "loop": "MOVE/fall.right/B_Nomal",
+        "end": "MOVE/fall.right/C_Nomal"
+      },
+      "frameGroups": {
+        "end": [
+          "FRA",
+          "FRB"
+        ]
+      }
+    },
+    {
+      "id": "walk-fast-right",
+      "semantic": "walk-fast-right",
+      "graph": "walk-fast-right",
+      "mood": "Happy",
+      "phases": {
+        "start": "MOVE/walk.right.faster/A_Happy",
+        "loop": "MOVE/walk.right.faster/B_Happy",
+        "end": "MOVE/walk.right.faster/C_Happy"
+      }
+    },
+    {
+      "id": "hide-right-main",
+      "semantic": "hide-right-main",
+      "graph": "hide-right-main",
+      "mood": "Nomal",
+      "phases": {
+        "start": "SideHide_Right_Main/Nomal/A",
+        "loop": "SideHide_Right_Main/Nomal/B_1",
+        "end": "SideHide_Right_Main/Nomal/C"
+      }
+    },
+    {
+      "id": "hide-right-rise",
+      "semantic": "hide-right-rise",
+      "graph": "hide-right-rise",
+      "mood": "Nomal",
+      "phases": {
+        "start": "SideHide_Right_Rise/Nomal/A",
+        "loop": "SideHide_Right_Rise/Nomal/B",
+        "end": "SideHide_Right_Rise/Nomal/C"
+      }
+    },
+    {
+      "id": "squat",
+      "semantic": "squat",
+      "graph": "squat",
+      "mood": "Nomal",
+      "phases": {
+        "start": "IDEL/Squat/A_Nomal",
+        "loop": "IDEL/Squat/B_Nomal/1",
+        "end": "IDEL/Squat/C_Nomal"
+      }
+    },
+    {
+      "id": "clean",
+      "semantic": "clean",
+      "graph": "clean",
+      "mood": "Nomal",
+      "phases": {
+        "start": "WORK/WorkClean/Nomal/A",
+        "loop": "WORK/WorkClean/Nomal/B_1",
+        "end": "WORK/WorkClean/Nomal/C"
+      }
+    },
+    {
+      "id": "water",
+      "semantic": "water",
+      "graph": "water",
+      "mood": "Nomal",
+      "phases": {
+        "start": "WORK/PlayWater/Nomal/A",
+        "loop": "WORK/PlayWater/Nomal/B",
+        "end": "WORK/PlayWater/Nomal/C"
+      }
+    },
+    {
+      "id": "bubbles",
+      "semantic": "bubbles",
+      "graph": "bubbles",
+      "mood": "Nomal",
+      "phases": {
+        "start": "IDEL/Bubbles/A",
+        "loop": "IDEL/Bubbles/B",
+        "end": "IDEL/Bubbles/C"
+      }
+    },
+    {
+      "id": "touch-body",
+      "semantic": "touch-body",
+      "graph": "touch-body",
+      "mood": "Happy",
+      "phases": {
+        "start": "Touch_Body/A_Happy/tb2",
+        "loop": "Touch_Body/B_Happy/tb2",
+        "end": "Touch_Body/C_Happy/tb2"
+      }
+    },
+    {
+      "id": "raised",
+      "semantic": "raised",
+      "graph": "raised",
+      "mood": "Nomal",
+      "phases": {
+        "start": "Raise/Raised_Static/A_Nomal",
+        "loop": "Raise/Raised_Static/B_Nomal",
+        "end": "Raise/Raised_Static/C_Nomal"
+      },
+      "frameGroups": {
+        "end": [
+          "FLA",
+          "FLB"
+        ]
+      }
+    },
+    {
+      "id": "raised-moving",
+      "semantic": "raised-moving",
+      "graph": "raised-moving",
+      "mood": "Nomal",
+      "phases": {
+        "single": "Raise/Raised_Dynamic/Nomal/1"
+      }
+    },
+    {
+      "id": "music",
+      "semantic": "music",
+      "graph": "music",
+      "mood": "Nomal",
+      "phases": {
+        "start": "Music/A/Nomal",
+        "loop": "Music/B/Nomal/3",
+        "end": "Music/C/Nomal_1"
+      }
     }
   ]
 }
